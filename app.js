@@ -505,6 +505,239 @@
     d.addEventListener('ajw:mode', render); render();
   }
 
+  /* ================= v3 · Operator Gate + Live AJOS telemetry ================= */
+  var MODE_KEY = 'ajworld_mode';
+  function sget() { try { return sessionStorage.getItem(MODE_KEY); } catch (e) { return null; } }
+  function sset(v) { try { if (v === null) sessionStorage.removeItem(MODE_KEY); else sessionStorage.setItem(MODE_KEY, v); } catch (e) {} }
+  var liveData = null, liveErr = null, gateEl = null;
+
+  var lockBtn = el('button', { type: 'button', class: 'lock-btn mono', 'data-portal-lock': '', 'aria-label': 'Lock portal', title: 'Lock portal' },
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lock-txt">LOCK</span>');
+  var hr = $('.hud-right'); if (hr) hr.insertBefore(lockBtn, $('[data-menu-toggle]', hr) || null);
+  lockBtn.addEventListener('click', function () { lockPortal(); });
+
+  var MARK = '<svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>';
+  function buildGate() {
+    if (gateEl) return gateEl;
+    gateEl = el('div', { class: 'ajw-gate', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'gateTitle' });
+    gateEl.innerHTML = '<form class="gate-card" novalidate autocomplete="off">' +
+      '<div class="gate-mark">' + MARK + '</div>' +
+      '<p class="gate-eyebrow mono">AJ WORLD · OPERATOR GATE</p>' +
+      '<h1 class="gate-title" id="gateTitle">Private <span class="serif">command layer.</span></h1>' +
+      '<p class="gate-sub">Enter your 4-digit operator PIN to open Live AJOS Mode.</p>' +
+      '<div class="gate-pin" data-pin-wrap><input id="gatePin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4-digit operator PIN" aria-describedby="gateMsg">' +
+      '<span class="pin-cell" aria-hidden="true"><i></i></span><span class="pin-cell" aria-hidden="true"><i></i></span><span class="pin-cell" aria-hidden="true"><i></i></span><span class="pin-cell" aria-hidden="true"><i></i></span></div>' +
+      '<p class="gate-msg mono" id="gateMsg" data-gate-msg aria-live="polite">4 DIGITS · ENTER TO UNLOCK</p>' +
+      '<button type="submit" class="btn btn-primary gate-unlock">Unlock Live Mode</button>' +
+      '<div class="gate-divider mono"><span>OR</span></div>' +
+      '<button type="button" class="gate-demo" data-gate-demo>Open Investor Demo</button>' +
+      '<p class="gate-foot mono">AJOS v2.0 · ONE HUMAN · SIX LANES<br>SESSION UNLOCK · LOCK ANYTIME FROM THE TOP BAR</p></form>';
+    body.appendChild(gateEl);
+    var inp = $('#gatePin', gateEl), wrap = $('[data-pin-wrap]', gateEl), msg = $('[data-gate-msg]', gateEl), card = $('.gate-card', gateEl);
+    function paint() {
+      var v = inp.value.replace(/\D/g, '').slice(0, 4); if (v !== inp.value) inp.value = v;
+      $$('.pin-cell', wrap).forEach(function (c, i) { c.classList.toggle('filled', i < v.length); c.classList.toggle('active', i === Math.min(v.length, 3)); });
+    }
+    inp.addEventListener('input', function () { wrap.classList.remove('err'); msg.classList.remove('err'); msg.textContent = '4 DIGITS · ENTER TO UNLOCK'; paint(); if (inp.value.length === 4) setTimeout(function () { if (inp.value.length === 4) tryPin(); }, 120); });
+    wrap.addEventListener('click', function () { inp.focus(); });
+    card.addEventListener('submit', function (e) { e.preventDefault(); tryPin(); });
+    $('[data-gate-demo]', gateEl).addEventListener('click', function () { enterMode('demo'); });
+    gateEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') { var f = $$('input,button', gateEl); var i = f.indexOf(d.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    });
+    gateEl._paint = paint; gateEl._reset = function () { inp.value = ''; paint(); };
+    return gateEl;
+  }
+  function tryPin() {
+    var inp = $('#gatePin', gateEl), wrap = $('[data-pin-wrap]', gateEl), msg = $('[data-gate-msg]', gateEl);
+    if (inp.value === '6969') { $('.gate-card', gateEl).classList.add('ok'); msg.textContent = 'VERIFIED · OPENING LIVE AJOS MODE'; enterMode('live'); return; }
+    wrap.classList.remove('err'); void wrap.offsetWidth; wrap.classList.add('err');
+    msg.classList.add('err'); msg.textContent = inp.value.length < 4 ? 'ENTER ALL 4 DIGITS' : 'INCORRECT PIN · TRY AGAIN';
+    setTimeout(function () { inp.value = ''; gateEl._paint(); inp.focus(); }, 380);
+  }
+  function showGate() {
+    buildGate(); gateEl.hidden = false; gateEl._reset();
+    $('.gate-card', gateEl).classList.remove('ok');
+    root.classList.add('ajw-locked'); lockBtn.hidden = true;
+    setTimeout(function () { var i = $('#gatePin', gateEl); if (i) i.focus(); }, 30);
+  }
+  function hideGate() { if (gateEl) gateEl.hidden = true; root.classList.remove('ajw-locked'); lockBtn.hidden = false; }
+  function lockPortal() { sset(null); removeLive(); setRibbon('locked'); showGate(); }
+  function enterMode(m) { sset(m); hideGate(); applyMode(m, true); }
+
+  function setRibbon(m) {
+    var rb = $('.demo-ribbon'); if (!rb) return;
+    rb.classList.toggle('is-live', m === 'live');
+    if (m === 'live') {
+      var stamp = liveData ? (liveData.updated_at_label || liveData.updated_at_et) : (liveErr ? 'FEED UNAVAILABLE' : 'SYNCING…');
+      rb.innerHTML = '<span class="tag">LIVE AJOS TELEMETRY · SYNCED ' + esc(stamp).toUpperCase() + '</span><span>AJ’s own operational counts<span class="txt-long"> · sanitized: no third-party names, contacts, legal or deal identifiers.</span></span>';
+    } else {
+      rb.innerHTML = '<span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. Live data stays private.</span></span>' +
+        (m === 'demo' ? '<button type="button" class="ribbon-act mono" data-switch-live>Switch to Live</button>' : '');
+      var sw = $('[data-switch-live]', rb); if (sw) sw.addEventListener('click', function () { showGate(); });
+    }
+    var ft = $('.foot-inner > span.mono'); if (ft) ft.textContent = m === 'live' ? 'AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED' : 'AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA';
+  }
+
+  function fetchLive() {
+    return fetch('/data/live.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { liveData = j; liveErr = null; return j; })
+      .catch(function (e) { liveErr = e; liveData = null; return null; });
+  }
+
+  function removeLive() { $$('[data-live-panel]').forEach(function (n) { n.remove(); }); root.classList.remove('ajw-live'); restoreDemoBits(); }
+  var demoBits = [];
+  function remember(node, prop) { if (node && !demoBits.some(function (x) { return x.n === node && x.p === prop; })) demoBits.push({ n: node, p: prop, v: prop === 'html' ? node.innerHTML : node.textContent }); }
+  function restoreDemoBits() { demoBits.forEach(function (x) { if (x.p === 'html') x.n.innerHTML = x.v; else x.n.textContent = x.v; }); demoBits = []; }
+
+  function kpi(k, v, s, small) { return '<div class="live-kpi"><div class="k mono">' + k + '</div><div class="v">' + v + (small ? '<small>' + small + '</small>' : '') + '</div><div class="s">' + s + '</div></div>'; }
+  function stat(k, v, s) { return '<div class="live-stat"><div class="k mono">' + k + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+  function pill(s) { return '<span class="st-pill ' + esc(s) + '">' + esc(s) + '</span>'; }
+  function laneName(l) { return ({ chaos_capital: 'CHAOS CAPITAL', wellness: 'WELLNESS', legal: 'LEGAL', warehouse: 'WAREHOUSE', network: 'NETWORK', social: 'SOCIAL' })[l] || String(l).toUpperCase(); }
+  function decisionsHTML(D, lane) {
+    var list = D.open_decisions.filter(function (x) { return !lane || x.lane === lane; });
+    if (!list.length) return '<p class="live-note">No open decisions in this lane.</p>';
+    var done = load('ajw-live-decisions', {});
+    return '<ul class="live-list" data-live-decisions>' + list.map(function (x, i) {
+      var on = !!done[x.id];
+      return '<li><button type="button" class="live-check" data-dec="' + esc(x.id) + '" aria-pressed="' + on + '" aria-label="Mark decision handled locally">' + (on ? '✓' : '') + '</button><div><div class="t' + (on ? ' live-done' : '') + '">' + esc(x.title) + ' <span class="tier ' + x.gate.toLowerCase() + '">' + esc(x.gate) + '</span></div><div class="m">' + esc(x.detail) + '</div></div><span class="lane mono">' + laneName(x.lane) + '</span></li>';
+    }).join('') + '</ul><p class="live-note">Check-offs are saved in this browser only.</p>';
+  }
+  function routinesHTML(D) {
+    return '<ul class="live-list">' + D.routines.map(function (r) {
+      return '<li><span class="n">◷</span><div><div class="t">' + esc(r.name) + '</div><div class="m">' + esc(r.schedule) + (r.last_run_et ? ' · last run ' + esc(r.last_run_et) : '') + ' · ' + esc(r.note) + '</div></div>' + pill(r.status) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function card(ix, title, tag, inner) { return '<article class="card spot"><div class="card-head"><div class="card-title"><span class="ix">' + ix + '</span>' + title + '</div>' + (tag ? '<span class="demo-tag">' + tag + '</span>' : '') + '</div>' + inner + '</article>'; }
+
+  function laneLive(D, r) {
+    var L = D.lanes, S = D.summary, out = '';
+    if (r === 'wellness') {
+      var w = L.wellness;
+      out = '<div class="live-stats">' + stat('LOGGED DAYS', w.logged_days, 'since baseline Dec 23') + stat('PERFECT DAY STREAK', w.perfect_day_streak + ' d', 'best tracked') + stat('SLEEP TARGET', w.sleep_target_set ? 'SET' : 'GAP', 'AJ to set') + stat('HYDRATION TARGET', w.hydration_target_set ? 'SET' : 'GAP', 'AJ to set') + stat('LOW-ENERGY MODE', String(w.low_energy_mode).toUpperCase(), 'per protocol') + '</div>' +
+        '<table class="live-table" style="margin-top:12px">' + w.streaks.map(function (s) { return '<tr><td>' + esc(s.kpi) + '</td><td>' + s.current + ' d · best ' + s.best + '</td></tr>'; }).join('') + '</table>' +
+        '<p class="live-note">' + esc(w.level) + ' · weekly targets: ' + w.weekly_targets.workouts + ' workouts, ' + w.weekly_targets.sauna_cold_plunge + ' sauna/cold plunge, ' + w.weekly_targets.reading + ' reading. Logged in the 10:30 AM ET Morning Brief.</p>';
+      return [card('LIVE', 'Wellness scoreboard · AJOS', 'LIVE', out), card('DECIDE', 'Open wellness decisions', '', decisionsHTML(D, 'wellness'))];
+    }
+    if (r === 'warehouse') {
+      var h = L.warehouse;
+      out = '<div class="live-stats">' + stat('TICKETS', h.tickets_total, 'on shared board') + stat('TO-DO', h.todo) + stat('IN PROGRESS', h.in_progress) + stat('DONE', h.done) + stat('STALLED 72H', h.stalled_72h) + '</div>' +
+        '<table class="live-table" style="margin-top:12px">' + h.tickets.map(function (t) { return '<tr><td class="mono">' + esc(t.id) + ' · Warehouse ticket</td><td>' + esc(t.status) + '</td></tr>'; }).join('') + '</table>' +
+        '<p class="live-note">' + esc(h.sync) + '. Ticket titles stay in private AJOS.</p>';
+      return [card('LIVE', 'Warehouse board · AJOS', 'LIVE', out), card('DECIDE', 'Open warehouse decisions', '', decisionsHTML(D, 'warehouse'))];
+    }
+    if (r === 'chaos-capital') {
+      var c = L.chaos_capital, pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
+      out = '<div class="live-stats">' + stat('ACTIVE ROOMS', c.data_rooms_active, 'of ' + c.target_rooms + ' target') + stat('POPULATED', c.rooms_populated, 'rooms with ≥1 file') + stat('EMPTY', c.rooms_empty, 'rooms with 0 files') + stat('FILES IN ROOMS', c.files_in_rooms) + stat('PRIVATE ARCHIVE', c.private_archive_pdfs, 'PDFs') + stat('WAVE 5 PENDING', c.wave5_pending, 'awaiting AJ') + '</div>' +
+        '<div class="live-bars" style="margin-top:14px"><div class="live-bar"><div class="bl"><span>Rooms built toward ' + c.target_rooms + '-room target</span><span class="mono">' + c.data_rooms_active + '/' + c.target_rooms + '</span></div><div class="bt"><i style="width:' + pct(c.data_rooms_active, c.target_rooms) + '%"></i></div></div>' +
+        '<div class="live-bar"><div class="bl"><span>Active rooms populated</span><span class="mono">' + c.rooms_populated + '/' + c.data_rooms_active + '</span></div><div class="bt"><i style="width:' + pct(c.rooms_populated, c.data_rooms_active) + '%"></i></div></div></div>' +
+        '<p class="live-note">' + esc(c.status) + ' · company names, documents and amounts stay in private AJOS.</p>';
+      return [card('LIVE', 'Data-room telemetry · AJOS', 'LIVE', out), card('DECIDE', 'Open capital decisions', '', decisionsHTML(D, 'chaos_capital'))];
+    }
+    if (r === 'legal') {
+      var g = L.legal;
+      out = '<div class="live-stats">' + stat('OPEN MATTERS', g.open_matters, 'anonymized') + stat('EVIDENCE FILES', g.evidence_files_archived, 'archived privately') + stat('COUNSEL', g.counsel_assigned ? 'ASSIGNED' : 'UNASSIGNED', 'AJ to assign') + stat('HANDOFF BRIEF', 'READY', esc(g.counsel_brief)) + '</div>' +
+        '<p class="live-note">' + esc(g.status) + ' · ' + esc(g.gate) + '. Matter identifiers stay in private AJOS.</p>';
+      return [card('LIVE', 'Legal lane · AJOS', 'LIVE', out), card('DECIDE', 'Open legal decisions', '', decisionsHTML(D, 'legal'))];
+    }
+    if (r === 'network') {
+      var n = L.network;
+      out = '<div class="live-stats">' + stat('CONTACTS INDEXED', n.contacts_indexed, 'register') + stat('TIERS UNASSIGNED', n.tiers_unassigned, 'AJ assigns A/B/C') + stat('TIER A / B / C', n.tiers.A + ' / ' + n.tiers.B + ' / ' + n.tiers.C) + stat('PHASE 2 SAM.GOV', String(n.phase2_sam_gov).toUpperCase(), 'plan only') + '</div>' +
+        '<div class="live-bars" style="margin-top:14px"><div class="live-bar"><div class="bl"><span>Contacts tiered</span><span class="mono">' + (n.contacts_indexed - n.tiers_unassigned) + '/' + n.contacts_indexed + '</span></div><div class="bt"><i style="width:' + (n.contacts_indexed ? (n.contacts_indexed - n.tiers_unassigned) / n.contacts_indexed * 100 : 0) + '%"></i></div></div></div>' +
+        '<p class="live-note">' + esc(n.status) + ' · ' + esc(n.outreach_gate) + '. Contact names stay in private AJOS.</p>';
+      return [card('LIVE', 'Network register · AJOS', 'LIVE', out), card('DECIDE', 'Open network decisions', '', decisionsHTML(D, 'network'))];
+    }
+    if (r === 'social') {
+      var s = L.social;
+      out = '<div class="live-stats">' + stat('ISOLATED', s.isolated ? 'YES' : 'NO') + stat('PUBLISHED METRICS', s.published_metrics) + '</div><p class="live-note">' + esc(s.status) + '. ' + esc(s.rule) + '.</p>';
+      return [card('LIVE', 'Social lane · isolation status', 'LIVE', out)];
+    }
+    return [];
+  }
+
+  function renderLive() {
+    removeLive();
+    root.classList.add('ajw-live');
+    var main = $('#main'); if (!main) return;
+    var sec = el('section', { class: 'wrap live-sec' + (route === 'home' ? ' home-live' : ''), 'data-live-panel': '', 'aria-label': 'Live AJOS telemetry' });
+    if (!liveData) {
+      sec.innerHTML = '<div class="live-head"><h2>Live AJOS <span class="serif">telemetry.</span></h2></div><article class="card"><p class="live-note">Live feed could not be loaded' + (liveErr ? ' (' + esc(liveErr.message) + ')' : '') + '. The interactive demo below still works.</p></article>';
+    } else {
+      var D = liveData, S = D.summary;
+      if (route === 'home') {
+        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live AJOS · synced ' + esc(D.updated_at_label) + '</p><h2>AJ’s real operating picture. <span class="serif">Sanitized.</span></h2></div><span class="live-stamp mono">LAST AJOS ACTIVITY · ' + esc(String(D.last_ajos_activity_et || '—')).toUpperCase() + '</span></div>' +
+          '<div class="live-kpis">' +
+          kpi('SPECIALIST AGENTS', S.specialist_agents_live, 'one per lane · live') +
+          kpi('ACTIVE ROUTINES', S.active_routines, 'scheduled across the week') +
+          kpi('TO DO DRAINED', S.todo_drained_pass1, 'pass 1 · ' + S.todo_open_remaining + ' still open', '/ 40') +
+          kpi('DATA ROOMS', S.data_rooms_active, 'active · ' + S.wave5_candidates_pending + ' Wave 5 pending') +
+          kpi('NETWORK CONTACTS', S.network_contacts_indexed, 'indexed · tiers pending') +
+          kpi('WAREHOUSE BOARD', S.warehouse_board_todo, 'tickets to-do') +
+          kpi('EVIDENCE FILES', S.evidence_files_archived, 'archived privately') +
+          kpi('PRIVATE ARCHIVE', S.private_archive_pdfs, 'PDFs') +
+          kpi('OPEN TO DO', S.todo_open_remaining, 'remaining after pass 1') +
+          kpi('LEDGER RUNS', D.ops.ledger_runs, D.ops.ledger_ok + ' ok · ' + D.ops.ledger_partial + ' partial · ' + D.ops.ledger_blocked + ' blocked') +
+          '</div><div class="live-grid">' + card('DECIDE', 'Open decisions for AJ', D.open_decisions.length + ' OPEN', decisionsHTML(D)) + card('ROUTINES', 'Routine status', S.active_routines + ' ACTIVE', routinesHTML(D)) + '</div>';
+      } else {
+        var parts = laneLive(D, route);
+        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live AJOS · synced ' + esc(D.updated_at_label) + '</p><h2>Live lane <span class="serif">telemetry.</span></h2></div><span class="live-privacy mono">SANITIZED · NO THIRD-PARTY DATA</span></div><div class="live-grid' + (parts.length < 2 ? ' one' : '') + '">' + parts.join('') + '</div>';
+      }
+    }
+    var anchor = route === 'home' ? $('.home-bento', main) : $('.page-hero', main);
+    if (anchor && route === 'home') main.insertBefore(sec, anchor); else if (anchor) anchor.insertAdjacentElement('afterend', sec); else main.insertBefore(sec, main.firstChild);
+    sec.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dec]'); if (!b) return;
+      var done = load('ajw-live-decisions', {}); var id = b.getAttribute('data-dec'); done[id] = !done[id]; save('ajw-live-decisions', done);
+      renderLive();
+    });
+    if (liveData) applyLiveBits();
+  }
+  function applyLiveBits() {
+    var D = liveData, S = D.summary, L = D.lanes;
+    if (route === 'home') {
+      var hk = $('.hero-kpis');
+      if (hk) { remember(hk, 'html'); hk.innerHTML = '<div><dt>' + S.specialist_agents_live + '</dt><dd>Specialist agents live</dd></div><div><dt>' + S.data_rooms_active + '</dt><dd>Active data rooms · ' + S.wave5_candidates_pending + ' pending</dd></div><div><dt>' + S.todo_drained_pass1 + '/' + S.todo_open_remaining + '</dt><dd>To Do drained / still open</dd></div><div><dt>' + S.active_routines + '</dt><dd>Active routines</dd></div>'; }
+      var tag = $('.b-streak .demo-tag'); if (tag) { remember(tag, 'text'); tag.textContent = 'BASELINE · DEC 23'; }
+      var bn = $('.b-streak .big-num'); if (bn) { remember(bn, 'html'); bn.innerHTML = L.wellness.perfect_day_streak + '<small>days</small>'; }
+      var dl = $('.b-streak .delta'); if (dl) { remember(dl, 'text'); dl.textContent = L.wellness.logged_days + ' days logged · baseline'; }
+    }
+    liveLaneMetrics();
+  }
+  function liveLaneMetrics() {
+    if (!liveData || sget() !== 'live') return;
+    var D = liveData, S = D.summary, L = D.lanes;
+    var M = {
+      wellness: 'Perfect Day streak ' + L.wellness.perfect_day_streak + 'd · ' + L.wellness.logged_days + ' logged',
+      warehouse: L.warehouse.todo + ' to-do · ' + L.warehouse.done + ' done',
+      'chaos-capital': S.data_rooms_active + ' active rooms · ' + S.wave5_candidates_pending + ' Wave 5 pending',
+      legal: L.legal.open_matters + ' open matter · ' + L.legal.evidence_files_archived + ' evidence files',
+      network: S.network_contacts_indexed + ' contacts · ' + L.network.tiers_unassigned + ' untiered',
+      social: 'Lane isolated · nothing published'
+    };
+    $$('[data-lane-metric]').forEach(function (s) { var id = s.getAttribute('data-lane-metric'); if (M[id]) { remember(s, 'text'); s.textContent = M[id]; } });
+  }
+  d.addEventListener('ajw:mode', function () { setTimeout(liveLaneMetrics, 0); });
+
+  function applyMode(m, announce) {
+    if (m === 'live') {
+      setRibbon('live');
+      fetchLive().then(function () { if (sget() !== 'live') return; setRibbon('live'); renderLive(); if (announce) toast('LIVE AJOS', liveData ? 'Synced ' + (liveData.updated_at_label || '') : 'Live feed unavailable'); });
+    } else { removeLive(); setRibbon('demo'); if (announce) toast('INVESTOR DEMO', 'Sanitized sample view'); }
+  }
+
+  /* command palette: portal controls */
+  var _commands = commands;
+  commands = function () {
+    var list = _commands(), m = sget();
+    if (m === 'live') list.push({ g: 'Portal', ic: 'DM', t: 'Switch to Investor Demo', sub: 'Show the sanitized sample view', hint: 'portal', kw: 'demo investor switch mode', run: function () { closeK(); enterMode('demo'); } });
+    else list.push({ g: 'Portal', ic: 'LV', t: 'Switch to Live', sub: 'Enter the operator PIN for Live AJOS Mode', hint: 'portal', kw: 'live pin unlock switch', run: function () { closeK(); showGate(); } });
+    list.push({ g: 'Portal', ic: 'LK', t: 'Lock Portal', sub: 'Return to the operator gate', hint: 'portal', kw: 'lock logout gate pin', run: function () { closeK(); lockPortal(); } });
+    return list;
+  };
+  d.addEventListener('keydown', function (e) { if (root.classList.contains('ajw-locked') && (e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+  (function boot() { var m = sget(); if (m === 'live' || m === 'demo') { hideGate(); applyMode(m, false); } else { setRibbon('locked'); showGate(); } })();
+
   var INIT = { home: initHome, wellness: initWellness, warehouse: initWarehouse, 'chaos-capital': initChaos, legal: initLegal, network: initNetwork, social: initSocial };
   if (INIT[route]) INIT[route]();
   if (location.hash === '#cmdk') openK();

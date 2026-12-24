@@ -1,0 +1,227 @@
+{
+  "schema": "ajworld-live/1",
+  "mode": "live",
+  "sanitized": true,
+  "updated_at_et": "2026-12-24T00:35:15-05:00",
+  "updated_at_label": "Dec 24, 12:35 AM ET",
+  "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
+  "last_ajos_activity_et": "Dec 23, 9:16 PM ET",
+  "summary": {
+    "specialist_agents_live": 6,
+    "active_routines": 5,
+    "todo_drained_pass1": 40,
+    "todo_open_remaining": 857,
+    "data_rooms_active": 35,
+    "wave5_candidates_pending": 5,
+    "network_contacts_indexed": 53,
+    "warehouse_board_todo": 4,
+    "evidence_files_archived": 5,
+    "private_archive_pdfs": 18
+  },
+  "ops": {
+    "ledger_runs": 23,
+    "ledger_ok": 19,
+    "ledger_partial": 3,
+    "ledger_blocked": 1,
+    "todo_drain_batches": 4
+  },
+  "routines": [
+    {
+      "id": "morning_brief",
+      "name": "Morning Brief",
+      "schedule": "Daily · 10:30 AM ET",
+      "status": "ok",
+      "last_run_et": "Dec 23, 4:32 PM ET",
+      "note": "Last run completed"
+    },
+    {
+      "id": "evening_sweep",
+      "name": "Evening Sweep",
+      "schedule": "Weekdays · 6:00 PM ET",
+      "status": "partial",
+      "last_run_et": "Dec 23, 6:10 PM ET",
+      "note": "Last run completed with a partial result"
+    },
+    {
+      "id": "plaud_sync",
+      "name": "Plaud Transcript Sync",
+      "schedule": "Weekdays · 7:00 PM ET",
+      "status": "blocked",
+      "last_run_et": "Dec 23, 6:53 PM ET",
+      "note": "Needs a fresh sign-in before it can run"
+    },
+    {
+      "id": "wellness",
+      "name": "Wellness Scoreboard",
+      "schedule": "Wednesdays · 5:00 PM ET",
+      "status": "ok",
+      "last_run_et": "Dec 23, 5:12 PM ET",
+      "note": "Last run completed"
+    },
+    {
+      "id": "https_cert_watch",
+      "name": "HTTPS Cert Watch",
+      "schedule": "Every 15 min · bounded 24h",
+      "status": "watching",
+      "last_run_et": null,
+      "note": "Checks the TLS certificate and enables HTTPS once issued"
+    }
+  ],
+  "open_decisions": [
+    {
+      "id": "d1",
+      "lane": "chaos_capital",
+      "title": "Approve Wave 5 final 5 rooms",
+      "detail": "5 candidate slots awaiting AJ's yes/no",
+      "gate": "T1"
+    },
+    {
+      "id": "d2",
+      "lane": "network",
+      "title": "Tag Network contacts Tier A/B/C",
+      "detail": "53 of 53 contacts unassigned",
+      "gate": "T0"
+    },
+    {
+      "id": "d3",
+      "lane": "wellness",
+      "title": "Set sleep & hydration targets",
+      "detail": "Targets are gaps until AJ sets them",
+      "gate": "T0"
+    },
+    {
+      "id": "d4",
+      "lane": "legal",
+      "title": "Assign personal counsel",
+      "detail": "Open equity matter · counsel handoff brief prepared privately",
+      "gate": "T2"
+    },
+    {
+      "id": "d5",
+      "lane": "warehouse",
+      "title": "Review Warehouse operator portal",
+      "detail": "4 tickets on the shared board · intro message held for approval",
+      "gate": "T1"
+    }
+  ],
+  "lanes": {
+    "wellness": {
+      "agent": "Agent · Wellness & Discipline",
+      "status": "Baseline · tracking started Dec 23",
+      "logged_days": 0,
+      "daily_max_points": 6,
+      "streaks": [
+        {
+          "kpi": "Sleep",
+          "current": 0,
+          "best": 0
+        },
+        {
+          "kpi": "Training / Movement",
+          "current": 0,
+          "best": 0
+        },
+        {
+          "kpi": "Supplements & Peptides Stack",
+          "current": 0,
+          "best": 0
+        },
+        {
+          "kpi": "Hydration / Recovery",
+          "current": 0,
+          "best": 0
+        },
+        {
+          "kpi": "Daily Top-2 Wins",
+          "current": 0,
+          "best": 0
+        },
+        {
+          "kpi": "Perfect Day",
+          "current": 0,
+          "best": 0
+        }
+      ],
+      "perfect_day_streak": 0,
+      "sleep_target_set": false,
+      "hydration_target_set": false,
+      "low_energy_mode": "off",
+      "level": "L1 · Baseline (awaiting first log)",
+      "weekly_targets": {
+        "workouts": 4,
+        "sauna_cold_plunge": 3,
+        "reading": 4
+      }
+    },
+    "warehouse": {
+      "agent": "Agent · Warehouse Ops",
+      "status": "Shared operator board live",
+      "tickets_total": 4,
+      "todo": 4,
+      "in_progress": 0,
+      "done": 0,
+      "stalled_72h": 0,
+      "tickets": [
+        {
+          "id": "WH-001",
+          "status": "To-Do"
+        },
+        {
+          "id": "WH-002",
+          "status": "To-Do"
+        },
+        {
+          "id": "WH-003",
+          "status": "To-Do"
+        },
+        {
+          "id": "WH-004",
+          "status": "To-Do"
+        }
+      ],
+      "sync": "One-way drain from the operator's shared sheet"
+    },
+    "chaos_capital": {
+      "agent": "Agent · Chaos Capital",
+      "status": "Wave 4 complete · Wave 5 awaiting AJ",
+      "data_rooms_active": 35,
+      "rooms_populated": 13,
+      "rooms_empty": 22,
+      "files_in_rooms": 23,
+      "private_archive_pdfs": 18,
+      "target_rooms": 41,
+      "wave5_pending": 5,
+      "wave5_built": 0,
+      "rooms_missing_cap_table": 35
+    },
+    "legal": {
+      "agent": "Agent · Legal & Equity",
+      "status": "Open equity matter · awaiting counsel assignment",
+      "open_matters": 1,
+      "evidence_files_archived": 5,
+      "counsel_assigned": false,
+      "counsel_brief": "prepared (private)",
+      "gate": "T2 · nothing leaves without AJ"
+    },
+    "network": {
+      "agent": "Agent · Network & Arbitrage",
+      "status": "Register indexed · tiers pending AJ",
+      "contacts_indexed": 53,
+      "tiers_unassigned": 53,
+      "tiers": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "outreach_gate": "T1 · any outreach needs AJ",
+      "phase2_sam_gov": "parked"
+    },
+    "social": {
+      "agent": "Agent · Social & Dating — Isolated",
+      "status": "Isolated lane · no telemetry published",
+      "isolated": true,
+      "published_metrics": 0,
+      "rule": "Never copied into business, legal or Warehouse surfaces"
+    }
+  }
+}
