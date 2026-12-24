@@ -1,31 +1,25 @@
 # AJ World — ajworld.ai
 
-The public-facing portal for **AJ World**, powered by **AJOS v2.0**: an executive operating system organized around six pillars.
+Public shell for **AJ World**, a founder life & empire operating system (AJOS v2.0).
+**Architecture demo:** every metric, task and chart on this site is illustrative telemetry. No live or private data lives in this repository.
 
 ## Routes
 
 | Route | Page |
 | --- | --- |
-| `/` | AJ World Home — executive landing, interactive Command Preview, and navigation to every route |
-| `/pillars/` | AJOS v2.0 Architecture & Pillars — six pillars, T0/T1/T2 approval gates, Low-Energy Mode protocol, Zero Split-Brain principles |
-| `/ventures/` | Ventures & Capital — public investment thesis, evaluation lens, process, and operating posture |
-| `/ops/` | Operations Portal Preview — interactive operator task board prototype with sample items and To-Do / In Progress / Done filters |
-| `/access/` | Private Command Access — how the live command center stays separate and private |
-| `404.html` | Styled fallback for unknown routes |
+| `/` | Command — founder HUD, 6-pillar operating radar, today's leverage, 14-day streak heatmap + velocity sparkline |
+| `/pillars/` | OS blueprint, T0/T1/T2 Approval Gate Simulator, Zero Split-Brain diagram, Low-Energy protocol |
+| `/ventures/` | Thesis grid, diligence pipeline architecture, allocation framework, operating discipline |
+| `/ops/` | Operator portal prototype — kanban/list, status transitions, priority + Low-Energy focus filters |
+| `/access/` | Public shell vs. private core security architecture |
+| `404.html` | Recovery page with command palette |
 
-Each route is a directory with its own `index.html`, so clean URLs load directly on GitHub Pages. All pages share `/styles.css` and `/app.js`, one navigation bar with active-route highlighting, and a mobile menu.
+## System
 
-## The six pillars
+- `styles.css` — obsidian surface system, hairline borders, pointer spotlight, Inter / JetBrains Mono / Instrument Serif
+- `app.js` — ⌘K / Ctrl+K command palette (fuzzy search, arrow keys), live Miami (ET) clock + daily rhythm, persisted Low-Energy Mode (`localStorage`), inline SVG visualizations, simulators. No dependencies.
+- Static only: no backend, no cookies, no credentials.
 
-Wellness & Discipline, Operations, Venture Capital, Legal & Governance, Network, and Personal CRM.
+## Deployment
 
-## Privacy
-
-This repository is public. Every preview uses illustrative sample data only. It contains no operational, personal, financial, or legal data.
-
-## Deployment (GitHub Pages)
-
-- Source: `main` branch, root (`/`)
-- `CNAME` sets the custom domain to `ajworld.ai`
-- `.nojekyll` serves the files as-is, without Jekyll processing
-- Custom domain DNS is configured at the domain registrar; HTTPS enforcement becomes available once GitHub provisions the TLS certificate for the custom domain
+GitHub Pages from `main` (root). `CNAME` → `ajworld.ai`; `.nojekyll` serves files as-is.

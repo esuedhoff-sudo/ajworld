@@ -1,134 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ops Portal Preview · AJ World</title>
-  <meta name="description" content="A public prototype of the AJ World operator task board with sample items and To-Do, In Progress, and Done filters.">
-  <meta name="theme-color" content="#0a0b0d">
-  <meta name="color-scheme" content="dark">
-  <meta property="og:title" content="Ops Portal Preview · AJ World">
-  <meta property="og:description" content="A public prototype of the AJ World operator task board with sample items and To-Do, In Progress, and Done filters.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ajworld.ai/ops/">
-  <link rel="canonical" href="https://ajworld.ai/ops/">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Cpath d='M14 46 32 14l18 32' fill='none' stroke='%23c9a96e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 37h18' stroke='%23c9a96e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operator Portal — AJ World</title>
+<meta name="description" content="Interactive operator portal prototype with kanban and list views, priority filters and Low-Energy focus. Sample data.">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Operator Portal — AJ World">
+<meta property="og:description" content="Interactive operator portal prototype with kanban and list views, priority filters and Low-Energy focus. Sample data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ajworld.ai/ops/">
+<link rel="canonical" href="https://ajworld.ai/ops/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38h18' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem("ajw-mode")==="le")document.documentElement.classList.add("le")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
 </head>
 <body data-route="ops">
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud" id="top"><div class="hud-inner"><a class="brand" href="/" aria-label="AJ World — Command"><span class="brand-mark"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="brand-word">AJ<em>World</em></span><span class="brand-tag mono">AJOS 2.0</span></a><nav class="hud-nav" aria-label="Primary"><a href="/">Command</a><a href="/pillars/">Pillars</a><a href="/ventures/">Ventures</a><a href="/ops/" aria-current="page">Ops Portal</a><a href="/access/">Access</a></nav><div class="hud-right"><div class="hud-clock mono" title="Miami · Eastern Time"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock aria-live="off">--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" title="Daily Execution Rhythm · position in today’s operating cycle"><span class="lbl mono">RHYTHM</span><span class="rhythm-track" aria-hidden="true"><i data-rhythm-fill></i></span><span class="mono" data-rhythm-phase>—</span></div><button type="button" class="mode-pill mono" data-mode-toggle aria-pressed="false" aria-label="Toggle Low-Energy Mode"><span class="mode-dot" aria-hidden="true"></span><span data-mode-label>FULL CAPACITY</span></button><button type="button" class="cmdk-btn" data-cmdk-open aria-label="Open command palette"><span class="mono" data-cmdk-key>⌘K</span><span class="cmdk-txt">Command</span></button><button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button></div></div><div class="mobile-menu" id="mobileMenu" hidden><nav aria-label="Mobile"><a href="/"><span>Command</span><span class="mono">01</span></a><a href="/pillars/"><span>Pillars</span><span class="mono">02</span></a><a href="/ventures/"><span>Ventures</span><span class="mono">03</span></a><a href="/ops/" aria-current="page"><span>Ops Portal</span><span class="mono">04</span></a><a href="/access/"><span>Access</span><span class="mono">05</span></a></nav><div class="mobile-hud"><div class="hud-clock mono" style="display:flex"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" style="display:flex"><span class="lbl mono">RHYTHM</span><span class="mono" data-rhythm-phase>—</span></div></div></div></header>
+<div class="demo-ribbon mono" role="note"><span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. No live records.</span></span></div>
+<main id="main">
 
-  <header class="nav" id="top">
-    <div class="wrap nav-inner">
-      <a class="brand" href="/" aria-label="AJ World home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="28" height="28"><path d="M14 46 32 14l18 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 37h18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-        </span>
-        <span class="brand-text">AJ <span>World</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/pillars/">Pillars</a>
-        <a href="/ventures/">Ventures</a>
-        <a href="/ops/" aria-current="page" class="is-active">Ops Portal</a>
-        <a href="/access/">Access</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-ghost nav-access" href="/access/"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Private Access</span></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-menu-toggle>
-          <span></span><span></span><span></span>
-        </button>
+<section class="wrap page-hero">
+  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Operator Portal · Prototype</p>
+  <h1>Every operator.<br><span class="serif">One clean board.</span></h1>
+  <p class="lede">What a partner or operator sees when they’re plugged into the OS: clear owners, clear priorities, one-click status. Sample data — state stays in your browser.</p>
+</section>
+
+<section class="wrap section" style="padding-top:48px">
+  <div class="ops-stats">
+    <div class="card stat"><div class="k">TO-DO</div><div class="v" data-stat="todo">0</div></div>
+    <div class="card stat"><div class="k">IN PROGRESS</div><div class="v" data-stat="doing" style="color:var(--accent)">0</div></div>
+    <div class="card stat"><div class="k">DONE</div><div class="v" data-stat="done" style="color:var(--sig)">0</div></div>
+    <div class="card stat"><div class="k">COMPLETION</div><div class="v" data-stat="pct">0%</div></div>
+  </div>
+  <div class="card">
+    <div class="ops-bar">
+      <div class="l">
+        <div class="seg" role="group" aria-label="View"><button type="button" data-view="kanban" aria-pressed="true">Kanban</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
+        <div class="seg" role="group" aria-label="Priority filter"><button type="button" data-prio="all" aria-pressed="true">All</button><button type="button" data-prio="P1" aria-pressed="false">P1</button><button type="button" data-prio="P2" aria-pressed="false">P2</button><button type="button" data-prio="P3" aria-pressed="false">P3</button></div>
+      </div>
+      <div class="r">
+        <button type="button" class="chip" data-focus aria-pressed="false">◎ Low-Energy focus</button>
+        <button type="button" class="chip" data-reset>↺ Reset</button>
       </div>
     </div>
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <nav class="wrap" aria-label="Mobile">
-        <a href="/">Home</a>
-        <a href="/pillars/">Pillars</a>
-        <a href="/ventures/">Ventures</a>
-        <a href="/ops/" aria-current="page" class="is-active">Ops Portal</a>
-        <a href="/access/">Access</a>
-      </nav>
-    </div>
-  </header>
+    <div class="progress"><div class="progress-track" role="progressbar" aria-label="Board completion"><i data-prog-fill></i></div><span class="mono" data-prog-txt>—</span></div>
+    <div class="board" data-board></div>
+  </div>
+  <p class="dim mono" style="font-size:11px;margin-top:14px">SAMPLE OPERATORS &amp; TASKS · ILLUSTRATIVE ONLY · NOTHING IS SAVED TO A SERVER</p>
+</section>
 
-  <main id="main">
-    <section class="hero hero-page">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <p class="eyebrow"><span class="dot"></span> Operations Portal · Preview</p>
-        <h1>The operator board,<br><span class="grad">before private access.</span></h1>
-        <p class="lede">A public, interactive prototype of how partner operations portals will look. Every item below is sample data. Private authentication will be added later.</p>
-        <div class="hero-cta"><span class="chip chip-demo">Prototype · Sample data only</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="board">
-      <div class="wrap">
-        <div class="board" id="opsBoard">
-          <div class="board-bar">
-            <div>
-              <h2 class="board-title">Operator Task Board</h2>
-              <p class="muted board-sub">Tap a task to move it forward. Changes stay in your browser and are not saved.</p>
-            </div>
-            <div class="board-summary" id="opsSummary" aria-live="polite"></div>
-          </div>
-
-          <div class="board-tools">
-            <div class="segmented filters" role="group" aria-label="Filter by status" id="opsFilters">
-              <button type="button" data-filter="all" aria-pressed="true">All</button>
-              <button type="button" data-filter="todo" aria-pressed="false">To-Do</button>
-              <button type="button" data-filter="progress" aria-pressed="false">In Progress</button>
-              <button type="button" data-filter="done" aria-pressed="false">Done</button>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="opsLowEnergy" role="switch">
-              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-              <span class="switch-label">Low-Energy Mode</span>
-            </label>
-          </div>
-
-          <div class="calm-note" id="opsCalm" hidden><strong>Low-Energy Mode is on.</strong> Showing only the 1–2 highest-leverage open items. Everything else waits — no guilt.</div>
-
-          <div class="board-columns" id="opsColumns" aria-live="polite"></div>
-
-          <div class="board-foot">
-            <span><span class="lock-ico" aria-hidden="true">●</span> Sample items · No operational data</span>
-            <button class="link-btn" type="button" id="opsReset">Reset sample board</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="portal-design">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Portal Design</p>
-          <h2>Built mobile-first for operators</h2>
-        </div>
-        <div class="arch-grid">
-          <article class="card"><span class="card-kicker">01 · Clear status</span><h3>Three simple states</h3><p>To-Do, In Progress, and Done. One tap moves a task forward.</p></article>
-          <article class="card"><span class="card-kicker">02 · Focus</span><h3>Low-Energy Mode</h3><p>Narrows the board to the highest-leverage open items on heavy days.</p></article>
-          <article class="card"><span class="card-kicker">03 · Private later</span><h3>Auth comes next</h3><p>Partner portals will sit behind private authentication. This preview holds no real tasks.</p></article>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="/" aria-label="AJ World home"><span class="brand-text small">AJ <span>World</span></span></a>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="/">Home</a>
-        <a href="/pillars/">Pillars</a>
-        <a href="/ventures/">Ventures</a>
-        <a href="/ops/" aria-current="page" class="is-active">Ops Portal</a>
-        <a href="/access/">Access</a>
-      </nav>
-      <span class="muted">Public preview · No operational data</span>
-    </div>
-  </footer>
+</main>
+<footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA</span><nav aria-label="Footer"><a href="/">Command</a><a href="/pillars/">Pillars</a><a href="/ventures/">Ventures</a><a href="/ops/">Ops Portal</a><a href="/access/">Access</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
 </body>
 </html>
