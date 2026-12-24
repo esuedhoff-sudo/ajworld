@@ -1,23 +1,27 @@
 # AJ World — ajworld.ai
 
-Public shell for **AJ World**, a founder life & empire operating system (AJOS v2.0).
-**Architecture demo:** every metric, task and chart on this site is illustrative telemetry. No live or private data lives in this repository.
+Public shell for **AJ World**: one human (AJ) at the center, six lanes around him, each owned by a specialist agent.
+**Architecture demo:** every metric, task, entity and contact on this site is illustrative. Live data stays private and never touches this repository.
 
-## Routes
+## Tabs
 
-| Route | Page |
-| --- | --- |
-| `/` | Command — founder HUD, 6-pillar operating radar, today's leverage, 14-day streak heatmap + velocity sparkline |
-| `/pillars/` | OS blueprint, T0/T1/T2 Approval Gate Simulator, Zero Split-Brain diagram, Low-Energy protocol |
-| `/ventures/` | Thesis grid, diligence pipeline architecture, allocation framework, operating discipline |
-| `/ops/` | Operator portal prototype — kanban/list, status transitions, priority + Low-Energy focus filters |
-| `/access/` | Public shell vs. private core security architecture |
-| `404.html` | Recovery page with command palette |
+| Route | Tab | Mechanics |
+| --- | --- | --- |
+| `/` | AJ | Life-balance radar, top moves, 14-day streak, lane launch cards with live demo metrics |
+| `/wellness/` | Wellness | Habit check-offs → live discipline score + streak ring, weekly adherence, Low-Energy survival protocol |
+| `/warehouse/` | Warehouse | Operator board: kanban/list, status moves, progress, P1–P3 + Low-Energy focus filters, reset |
+| `/chaos-capital/` | Chaos Capital | Anonymized pipeline with stage filters, clickable data-room completeness, allocation donut |
+| `/legal/` | Legal | Anonymized matter tracker, evidence-readiness checklist, T0/T1/T2 approval gate simulator |
+| `/network/` | Network | Tier A/B/C filter, follow-up cadence queue with Mark Touched, touchpoint score, warm-intro pipeline |
+| `/social/` | Social | Isolated lane with Privacy Lock, energy budget, outing cadence planner, boundary rules |
+
+Legacy routes `/pillars/`, `/ventures/`, `/ops/`, `/access/` redirect to `/`, `/chaos-capital/`, `/warehouse/`, `/legal/`.
 
 ## System
 
-- `styles.css` — obsidian surface system, hairline borders, pointer spotlight, Inter / JetBrains Mono / Instrument Serif
-- `app.js` — ⌘K / Ctrl+K command palette (fuzzy search, arrow keys), live Miami (ET) clock + daily rhythm, persisted Low-Energy Mode (`localStorage`), inline SVG visualizations, simulators. No dependencies.
+- `styles.css` — obsidian + champagne-gold surface system; Inter / JetBrains Mono / Instrument Serif
+- `app.js` — ⌘K / Ctrl+K command palette (every tab and mechanic), Miami (ET) clock, persisted Low-Energy Mode, inline SVG charts, demo state in `localStorage`. No dependencies.
+- `og-card.png` — 1200×630 social preview
 - Static only: no backend, no cookies, no credentials.
 
 ## Deployment

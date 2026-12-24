@@ -2,62 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Operator Portal — AJ World</title>
-<meta name="description" content="Interactive operator portal prototype with kanban and list views, priority filters and Low-Energy focus. Sample data.">
-<meta name="theme-color" content="#07080B">
-<meta name="color-scheme" content="dark">
-<meta property="og:title" content="Operator Portal — AJ World">
-<meta property="og:description" content="Interactive operator portal prototype with kanban and list views, priority filters and Low-Energy focus. Sample data.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ajworld.ai/ops/">
-<link rel="canonical" href="https://ajworld.ai/ops/">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38h18' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>try{if(localStorage.getItem("ajw-mode")==="le")document.documentElement.classList.add("le")}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/styles.css">
-<script src="/app.js" defer></script>
+<title>Moved to Warehouse — AJ World</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/warehouse/">
+<link rel="canonical" href="https://ajworld.ai/warehouse/">
+<script>location.replace("/warehouse/" + location.hash);</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07080B;color:#9098AA;font:14px ui-monospace,Menlo,monospace}a{color:#D9B77E}</style>
 </head>
-<body data-route="ops">
-<a class="skip" href="#main">Skip to content</a>
-<header class="hud" id="top"><div class="hud-inner"><a class="brand" href="/" aria-label="AJ World — Command"><span class="brand-mark"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="brand-word">AJ<em>World</em></span><span class="brand-tag mono">AJOS 2.0</span></a><nav class="hud-nav" aria-label="Primary"><a href="/">Command</a><a href="/pillars/">Pillars</a><a href="/ventures/">Ventures</a><a href="/ops/" aria-current="page">Ops Portal</a><a href="/access/">Access</a></nav><div class="hud-right"><div class="hud-clock mono" title="Miami · Eastern Time"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock aria-live="off">--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" title="Daily Execution Rhythm · position in today’s operating cycle"><span class="lbl mono">RHYTHM</span><span class="rhythm-track" aria-hidden="true"><i data-rhythm-fill></i></span><span class="mono" data-rhythm-phase>—</span></div><button type="button" class="mode-pill mono" data-mode-toggle aria-pressed="false" aria-label="Toggle Low-Energy Mode"><span class="mode-dot" aria-hidden="true"></span><span data-mode-label>FULL CAPACITY</span></button><button type="button" class="cmdk-btn" data-cmdk-open aria-label="Open command palette"><span class="mono" data-cmdk-key>⌘K</span><span class="cmdk-txt">Command</span></button><button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button></div></div><div class="mobile-menu" id="mobileMenu" hidden><nav aria-label="Mobile"><a href="/"><span>Command</span><span class="mono">01</span></a><a href="/pillars/"><span>Pillars</span><span class="mono">02</span></a><a href="/ventures/"><span>Ventures</span><span class="mono">03</span></a><a href="/ops/" aria-current="page"><span>Ops Portal</span><span class="mono">04</span></a><a href="/access/"><span>Access</span><span class="mono">05</span></a></nav><div class="mobile-hud"><div class="hud-clock mono" style="display:flex"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" style="display:flex"><span class="lbl mono">RHYTHM</span><span class="mono" data-rhythm-phase>—</span></div></div></div></header>
-<div class="demo-ribbon mono" role="note"><span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. No live records.</span></span></div>
-<main id="main">
-
-<section class="wrap page-hero">
-  <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Operator Portal · Prototype</p>
-  <h1>Every operator.<br><span class="serif">One clean board.</span></h1>
-  <p class="lede">What a partner or operator sees when they’re plugged into the OS: clear owners, clear priorities, one-click status. Sample data — state stays in your browser.</p>
-</section>
-
-<section class="wrap section" style="padding-top:48px">
-  <div class="ops-stats">
-    <div class="card stat"><div class="k">TO-DO</div><div class="v" data-stat="todo">0</div></div>
-    <div class="card stat"><div class="k">IN PROGRESS</div><div class="v" data-stat="doing" style="color:var(--accent)">0</div></div>
-    <div class="card stat"><div class="k">DONE</div><div class="v" data-stat="done" style="color:var(--sig)">0</div></div>
-    <div class="card stat"><div class="k">COMPLETION</div><div class="v" data-stat="pct">0%</div></div>
-  </div>
-  <div class="card">
-    <div class="ops-bar">
-      <div class="l">
-        <div class="seg" role="group" aria-label="View"><button type="button" data-view="kanban" aria-pressed="true">Kanban</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
-        <div class="seg" role="group" aria-label="Priority filter"><button type="button" data-prio="all" aria-pressed="true">All</button><button type="button" data-prio="P1" aria-pressed="false">P1</button><button type="button" data-prio="P2" aria-pressed="false">P2</button><button type="button" data-prio="P3" aria-pressed="false">P3</button></div>
-      </div>
-      <div class="r">
-        <button type="button" class="chip" data-focus aria-pressed="false">◎ Low-Energy focus</button>
-        <button type="button" class="chip" data-reset>↺ Reset</button>
-      </div>
-    </div>
-    <div class="progress"><div class="progress-track" role="progressbar" aria-label="Board completion"><i data-prog-fill></i></div><span class="mono" data-prog-txt>—</span></div>
-    <div class="board" data-board></div>
-  </div>
-  <p class="dim mono" style="font-size:11px;margin-top:14px">SAMPLE OPERATORS &amp; TASKS · ILLUSTRATIVE ONLY · NOTHING IS SAVED TO A SERVER</p>
-</section>
-
-</main>
-<footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA</span><nav aria-label="Footer"><a href="/">Command</a><a href="/pillars/">Pillars</a><a href="/ventures/">Ventures</a><a href="/ops/">Ops Portal</a><a href="/access/">Access</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
-</body>
+<body><p>This page moved to <a href="/warehouse/">Warehouse</a>.</p></body>
 </html>
