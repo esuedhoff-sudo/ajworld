@@ -2,10 +2,10 @@
   "schema": "ajworld-live/1",
   "mode": "live",
   "sanitized": true,
-  "updated_at_et": "2026-12-24T00:46:31-05:00",
-  "updated_at_label": "Dec 24, 12:46 AM ET",
+  "updated_at_et": "2026-12-24T12:46:37-05:00",
+  "updated_at_label": "Dec 24, 12:46 PM ET",
   "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
-  "last_ajos_activity_et": "Dec 23, 9:16 PM ET",
+  "last_ajos_activity_et": "Dec 24, 12:42 PM ET",
   "summary": {
     "specialist_agents_live": 6,
     "active_routines": 5,
@@ -19,8 +19,8 @@
     "private_archive_pdfs": 18
   },
   "ops": {
-    "ledger_runs": 23,
-    "ledger_ok": 19,
+    "ledger_runs": 25,
+    "ledger_ok": 21,
     "ledger_partial": 3,
     "ledger_blocked": 1,
     "todo_drain_batches": 4
@@ -170,47 +170,87 @@
       }
     ]
   },
+  "wellness_kpis": {
+    "tracking_start": "2026-12-24",
+    "today": "2026-12-24",
+    "kpis": [
+      {
+        "id": "workout",
+        "label": "Workout"
+      },
+      {
+        "id": "diet",
+        "label": "Diet"
+      },
+      {
+        "id": "cardio",
+        "label": "Cardio"
+      },
+      {
+        "id": "peptides_test",
+        "label": "Peptides / Test"
+      },
+      {
+        "id": "supplements",
+        "label": "Supplements"
+      }
+    ],
+    "streak_rule": "Streak day = logged day with at least 4 of 5 checks",
+    "days": [
+      {
+        "date": "2026-12-24",
+        "logged": false,
+        "workout": null,
+        "diet": null,
+        "cardio": null,
+        "peptides_test": null,
+        "supplements": null,
+        "shot_test": null,
+        "cold_plunge": null,
+        "personal_dev": null,
+        "back_extensions": null,
+        "done": null
+      }
+    ],
+    "summary": {
+      "logged_days": 0,
+      "current_streak": 0,
+      "best_streak": 0,
+      "perfect_days": 0,
+      "rate_30d": null,
+      "tier": null,
+      "month": {
+        "logged_days": 0,
+        "overall": null,
+        "workout": null,
+        "diet": null,
+        "cardio": null,
+        "peptides_test": null,
+        "supplements": null,
+        "key": "2026-12"
+      },
+      "year": {
+        "logged_days": 0,
+        "overall": null,
+        "workout": null,
+        "diet": null,
+        "cardio": null,
+        "peptides_test": null,
+        "supplements": null,
+        "key": "2026"
+      }
+    }
+  },
   "lanes": {
     "wellness": {
       "agent": "Agent · Wellness & Discipline",
       "status": "Baseline · tracking started Dec 23",
       "logged_days": 0,
       "daily_max_points": 6,
-      "streaks": [
-        {
-          "kpi": "Sleep",
-          "current": 0,
-          "best": 0
-        },
-        {
-          "kpi": "Training / Movement",
-          "current": 0,
-          "best": 0
-        },
-        {
-          "kpi": "Supplements & Peptides Stack",
-          "current": 0,
-          "best": 0
-        },
-        {
-          "kpi": "Hydration / Recovery",
-          "current": 0,
-          "best": 0
-        },
-        {
-          "kpi": "Daily Top-2 Wins",
-          "current": 0,
-          "best": 0
-        },
-        {
-          "kpi": "Perfect Day",
-          "current": 0,
-          "best": 0
-        }
-      ],
+      "streaks": [],
       "perfect_day_streak": 0,
-      "sleep_target_set": false,
-      "hydration_target_set": false,
+      "sleep_target_set": true,
+      "hydration_target_set": true,
       "low_energy_mode": "off",
       "level": "L1 · Baseline (awaiting first log)",
       "weekly_targets": {

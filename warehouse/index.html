@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
+<script src="/warehouse-tickets.js" defer></script>
 </head>
 <body data-route="warehouse">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,12 +37,34 @@
 <div class="demo-ribbon mono" role="note"><span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. Live data stays private.</span></span></div>
 <main id="main">
 
+<section class="wrap section wh-compose-sec" id="addTicket" style="padding-top:28px">
+  <article class="card spot wh-compose">
+    <div class="card-head"><div class="card-title"><span class="ix">NEW</span>Add New Ticket</div><span class="demo-tag" data-wc-tag>LOCAL PREVIEW</span></div>
+    <form class="wc-form" data-wc-form autocomplete="off">
+      <label class="wc-f wc-title"><span>Title</span><input name="title" type="text" maxlength="140" required placeholder="e.g. Restock pallet wrap before Friday"></label>
+      <label class="wc-f"><span>Priority</span><select name="prio"><option value="P1">P1 · urgent</option><option value="P2" selected>P2 · normal</option><option value="P3">P3 · low</option></select></label>
+      <label class="wc-f"><span>Due Date</span><input name="due" type="date"></label>
+      <label class="wc-f wc-notes"><span>Notes</span><textarea name="notes" rows="2" maxlength="500" placeholder="Details, owner, anything the operator needs"></textarea></label>
+      <div class="wc-actions"><button type="submit" class="btn btn-primary btn-sm">+ Add to board preview</button></div>
+    </form>
+    <div class="wc-out" data-wc-out hidden>
+      <div class="wc-out-h mono">COPY THIS INTO GROK BOT CHAT TO WRITE THE REAL TICKET</div>
+      <pre class="wc-pre mono" data-wc-text></pre>
+      <div class="wc-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-wc-copy>⧉ Copy for Grok Bot / Warehouse Ops Bot</button>
+        <a class="btn btn-ghost btn-sm" data-wc-sheet href="https://docs.google.com/spreadsheets/d/1QMX4mrj7jwnqGhb8K0Yaq71rplBUF2byn_EdoZLoctI/edit" target="_blank" rel="noopener noreferrer" hidden>↗ Open Live Larry Sheet</a>
+      </div>
+    </div>
+    <p class="wc-note" data-wc-note>Adding a ticket here only puts it on this browser’s board preview. Nothing is written to the Warehouse board from this page. To save a real ticket, copy it and paste it into Grok Bot chat, where the Warehouse Ops Bot writes the row to the live Larry board.</p>
+  </article>
+</section>
 <section class="wrap page-hero">
   <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Lane 02 · Warehouse Ops</p>
   <h1>Every task owned.<br><span class="serif">Every dock clear.</span></h1>
   <p class="lede">The operator board for the warehouse: clear owners, clear priorities, one-click status. Sample tasks and placeholder operators only — state stays in your browser.</p>
   <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Warehouse Ops<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Drains operator updates one-way from the shared board into AJ’s ops view — one owner per task. This public shell runs on illustrative demo data.</div></div><span class="agent-live mono"><i></i>PRIVATE FEED · DEMO VIEW</span></div></div>
 </section>
+
 <section class="wrap section" style="padding-top:48px">
   <div class="ops-stats">
     <div class="card stat"><div class="k">TO-DO</div><div class="v" data-stat="todo">0</div></div>

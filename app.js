@@ -176,11 +176,11 @@
   $$('[data-cmdk-key]').forEach(function (k) { k.textContent = isMac ? '⌘K' : 'Ctrl K'; });
   function here(r, fn, href) { return function () { if (route === r && fn) { closeK(); fn(); } else go(href); }; }
   function commands() {
-    var list = [{ g: 'Tabs', ic: 'AJ', t: 'Go to AJ', sub: 'The human at the center · radar, top moves, lanes', hint: '/', kw: 'home', run: function () { go('/'); } }];
+    var list = [{ g: 'Tabs', ic: 'AJ', t: 'Go to AJ', sub: 'The human at the center · wellness KPIs, top moves, lanes', hint: '/', kw: 'home', run: function () { go('/'); } }];
     LANES.forEach(function (l, i) { list.push({ g: 'Tabs', ic: '0' + (i + 1), t: 'Go to ' + l.name, sub: l.agent, hint: l.href, kw: l.label + ' tab lane', run: function () { go(l.href); } }); });
     list.push({ g: 'Mode', ic: isLE() ? 'FC' : 'LE', t: isLE() ? 'Switch to Full Capacity' : 'Switch to Low-Energy Mode', sub: isLE() ? 'Restore all telemetry' : 'Surgical focus · only the 2 highest-leverage moves', hint: 'mode', kw: 'low energy toggle calm surgical full', run: function () { closeK(); setMode(!isLE()); } });
-    list.push({ g: 'Wellness', ic: '✓', t: 'Check off Training', sub: 'Updates the live discipline score', hint: '/wellness/', kw: 'habit workout gym', run: here('wellness', function () { window.ajwHabit && window.ajwHabit('train', true); }, '/wellness/#train') });
-    list.push({ g: 'Wellness', ic: '↺', t: 'Reset today’s habits', sub: 'Clear check-offs', hint: '/wellness/', kw: 'habits reset', run: here('wellness', function () { window.ajwHabitReset && window.ajwHabitReset(); }, '/wellness/') });
+    list.push({ g: 'Wellness', ic: '✓', t: 'Open today’s 5 KPI check-marks', sub: 'Workout · Diet · Cardio · Peptides / Test · Supplements', hint: '/wellness/', kw: 'habit workout gym kpi check diet cardio supplements', run: function () { go('/wellness/'); } });
+    list.push({ g: 'Wellness', ic: '▦', t: 'Wellness weekly / monthly / yearly rates', sub: 'Completion matrix, calendar and success rate', hint: '/wellness/', kw: 'weekly monthly yearly rate streak', run: function () { go('/wellness/#matrix'); } });
     list.push({ g: 'Warehouse', ic: 'OB', t: 'Open operator board', sub: 'Kanban · status moves · filters', hint: '/warehouse/', kw: 'ops tasks kanban', run: function () { go('/warehouse/'); } });
     list.push({ g: 'Warehouse', ic: 'P1', t: 'Show P1 warehouse tasks', sub: 'Priority filter', hint: '/warehouse/', kw: 'priority urgent', run: here('warehouse', function () { window.ajwPrio && window.ajwPrio('P1'); }, '/warehouse/#P1') });
     list.push({ g: 'Warehouse', ic: '↺', t: 'Reset warehouse board', sub: 'Restore sample tasks', hint: '/warehouse/', kw: 'reset', run: here('warehouse', function () { window.ajwResetBoard && window.ajwResetBoard(); }, '/warehouse/') });
@@ -249,46 +249,7 @@
 
   /* ================= HOME ================= */
   function initHome() {
-    var host = $('[data-radar]'); if (!host) return;
-    var S = 440, C = S / 2, R = 150, n = LANES.length, PADX = 70;
-    var svg = sv('svg', { viewBox: (-PADX) + ' -8 ' + (S + 2 * PADX) + ' ' + (S + 16), class: 'radar-svg', role: 'group', 'aria-label': 'AJ’s six-lane balance radar, illustrative demo scores' });
-    function pt(i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [C + r * Math.cos(a), C + r * Math.sin(a)]; }
-    svg.appendChild(sv('circle', { cx: C, cy: C, r: R + 48, class: 'orbit' }));
-    svg.appendChild(sv('circle', { cx: C, cy: C, r: R + 20, class: 'ring-outer' }));
-    [0.25, 0.5, 0.75, 1].forEach(function (f) { svg.appendChild(sv('polygon', { points: LANES.map(function (_, i) { return pt(i, R * f).join(','); }).join(' '), class: 'ring' })); });
-    var spokes = LANES.map(function (_, i) { var p = pt(i, R); var l = sv('line', { x1: C, y1: C, x2: p[0], y2: p[1], class: 'spoke' }); svg.appendChild(l); return l; });
-    svg.appendChild(sv('polygon', { points: LANES.map(function (p, i) { return pt(i, R * p.prev / 100).join(','); }).join(' '), class: 'area-prev' }));
-    var area = sv('polygon', { points: LANES.map(function () { return C + ',' + C; }).join(' '), class: 'area' }); svg.appendChild(area);
-    var avg = Math.round(LANES.reduce(function (a, p) { return a + p.score; }, 0) / n);
-    var cs = sv('text', { x: C, y: C + 8, 'text-anchor': 'middle', class: 'center-score' }); cs.textContent = avg; svg.appendChild(cs);
-    var cl = sv('text', { x: C, y: C + 30, 'text-anchor': 'middle', class: 'center-lbl' }); cl.textContent = 'AJ · BALANCE'; svg.appendChild(cl);
-    var labels = [];
-    var nodes = LANES.map(function (p, i) {
-      var g = sv('g', { class: 'node', tabindex: '0', role: 'button', 'aria-label': p.name + ', demo score ' + p.score });
-      var q = pt(i, R * p.score / 100);
-      g.appendChild(sv('circle', { cx: q[0], cy: q[1], r: 16, class: 'hit' }));
-      g.appendChild(sv('circle', { cx: q[0], cy: q[1], r: 5, class: 'dot' }));
-      var lp = pt(i, R + 34), side = Math.abs(lp[0] - C) < 5 ? 'middle' : (lp[0] > C ? 'start' : 'end');
-      var t = sv('text', { x: lp[0], y: lp[1] + (i === 0 ? -2 : i === 3 ? 12 : 5), 'text-anchor': side, class: 'rlabel' }); t.textContent = p.label; g.appendChild(t); labels.push(t);
-      g.appendChild(sv('circle', { cx: lp[0] + (side === 'start' ? 40 : side === 'end' ? -40 : 0), cy: lp[1], r: 26, class: 'hit' }));
-      g.addEventListener('mouseenter', function () { select(p.id); }); g.addEventListener('click', function () { select(p.id); }); g.addEventListener('focus', function () { select(p.id); });
-      g.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(p.href); if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); nodes[(i + 1) % n].focus(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); nodes[(i + n - 1) % n].focus(); } });
-      svg.appendChild(g); return g;
-    });
-    host.appendChild(svg);
-    function sizeLabels() { var r = svg.getBoundingClientRect(); if (!r.width) return; var k = (S + 2 * PADX) / r.width; var px = Math.max(13, Math.min(14.5, r.width / 32)); labels.forEach(function (t) { t.setAttribute('font-size', (px * k).toFixed(2)); }); cl.setAttribute('font-size', (10.5 * k).toFixed(2)); cs.setAttribute('font-size', (30 * Math.min(k, 1.4)).toFixed(1)); }
-    sizeLabels(); window.addEventListener('resize', sizeLabels);
-    setTimeout(function () { area.setAttribute('points', LANES.map(function (p, i) { return pt(i, R * p.score / 100).join(','); }).join(' ')); }, 120);
-    var det = $('[data-pillar-detail]'), chips = $('[data-pillar-chips]');
-    chips.innerHTML = LANES.map(function (p) { return '<button type="button" class="chip" data-p="' + p.id + '" aria-pressed="false">' + p.label.charAt(0) + p.label.slice(1).toLowerCase() + '</button>'; }).join('');
-    chips.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) select(b.getAttribute('data-p')); });
-    function select(id) {
-      var i = LANES.findIndex(function (p) { return p.id === id; }); if (i < 0) return; var p = LANES[i];
-      nodes.forEach(function (g, j) { g.classList.toggle('on', j === i); }); spokes.forEach(function (l, j) { l.classList.toggle('on', j === i); });
-      $$('[data-p]', chips).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === id)); });
-      det.innerHTML = '<div class="code">' + p.code + ' · ' + p.label + '</div><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p><div class="agent agent-sm" style="margin-top:12px"><span class="agent-ic">●</span><span class="agent-name mono">' + esc(p.agent) + '</span></div><div class="pd-bar" aria-hidden="true"><i style="width:' + p.score + '%"></i></div><dl class="pd-metrics"><div><dt>Demo balance</dt><dd>' + p.score + '</dd></div><div><dt>Δ 30 days</dt><dd style="color:var(--sig)">+' + (p.score - p.prev) + '</dd></div><div><dt>Live demo</dt><dd>' + esc(laneMetric(p.id)) + '</dd></div><div><dt>Cadence</dt><dd>' + esc(p.cadence) + '</dd></div></dl><a class="btn btn-ghost btn-sm" style="margin-top:14px" href="' + p.href + '">Open ' + esc(p.label.charAt(0) + p.label.slice(1).toLowerCase()) + ' →</a>';
-    }
-    select('wellness');
+    /* Life Balance Radar removed (AJ, Dec 24 2026). */
     function metrics() { $$('[data-lane-metric]').forEach(function (s) { s.textContent = laneMetric(s.getAttribute('data-lane-metric')); }); }
     metrics(); d.addEventListener('ajw:mode', metrics);
     var heat = $('[data-heat]');
@@ -304,40 +265,13 @@
   }
 
   /* ================= WELLNESS ================= */
-  function initWellness() {
-    var host = $('[data-habits]'); if (!host) return;
-    var st = load('ajw-habits', HABIT_SEED), ring = $('[data-ring]');
-    ring.innerHTML = '<svg viewBox="0 0 200 200" class="ring-svg" role="img" aria-label="Discipline score and streak rings"><circle cx="100" cy="100" r="84" class="rg-bg"/><circle cx="100" cy="100" r="84" class="rg-fg" data-rg-score/><circle cx="100" cy="100" r="66" class="rg-bg rg-thin"/><circle cx="100" cy="100" r="66" class="rg-fg rg-streak" data-rg-streak/><text x="100" y="100" text-anchor="middle" class="rg-num" data-rg-num>0</text><text x="100" y="124" text-anchor="middle" class="rg-lbl">DISCIPLINE</text></svg><div class="ring-legend mono"><span><i style="background:var(--accent)"></i>Score</span><span><i style="background:var(--sig)"></i>Streak / 21d goal</span></div>';
-    var C1 = 2 * Math.PI * 84, C2 = 2 * Math.PI * 66;
-    var week = [82, 90, 76, 88, 94, 70, 0], days = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Today'];
-    try { var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }); days = [6, 5, 4, 3, 2, 1].map(function (k) { return wd.format(new Date(Date.now() - k * 864e5)); }).concat(['Today']); } catch (e) {}
-    function render() {
-      var le = isLE();
-      host.innerHTML = HABITS.map(function (h) { var on = !!st[h.id], off = le && !h.nn; return '<button type="button" class="habit' + (on ? ' on' : '') + (off ? ' deferred' : '') + '" id="' + h.id + '" data-h="' + h.id + '" aria-pressed="' + on + '"' + (off ? ' disabled' : '') + '><span class="hcheck" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="htext"><b>' + esc(h.t) + (h.nn ? ' <span class="nn mono">NON-NEGOTIABLE</span>' : '') + '</b><span>' + (off ? 'Deferred today — no guilt' : esc(h.sub)) + '</span></span><span class="hw mono">' + (le ? (h.nn ? '50%' : '—') : '+' + h.w) + '</span></button>'; }).join('');
-      var sc = habitScore(st, le), streak = sc >= 70 ? 15 : 14;
-      $('[data-rg-score]').style.strokeDasharray = (C1 * sc / 100) + ' ' + C1;
-      $('[data-rg-streak]').style.strokeDasharray = (C2 * Math.min(1, streak / 21)) + ' ' + C2;
-      $('[data-rg-num]').textContent = sc;
-      $('[data-w-score]').textContent = sc + ' / 100' + (le ? ' · survival' : '');
-      $('[data-w-streak]').textContent = streak + ' d' + (sc >= 70 ? ' · today counts ✓' : ' · need 70 today');
-      $('[data-habit-mode]').textContent = le ? '2 NON-NEGOTIABLES' : '5 HABITS';
-      week[6] = sc; sparkline($('[data-w-spark]'), week, days, { max: 100, h: 150, unit: '%', label: 'Weekly adherence, illustrative', lastOn: true });
-      $('[data-w-days]').innerHTML = days.map(function (x) { return '<span>' + x + '</span>'; }).join('');
-      $('[data-w-avg]').textContent = 'avg ' + Math.round(week.reduce(function (a, b) { return a + b; }, 0) / 7) + '%';
-    }
-    host.addEventListener('click', function (e) { var b = e.target.closest('[data-h]'); if (!b || b.disabled) return; var id = b.getAttribute('data-h'); st[id] = !st[id]; save('ajw-habits', st); render(); if (st[id]) toast('CHECKED', HABITS.filter(function (h) { return h.id === id; })[0].t); });
-    function reset() { st = {}; save('ajw-habits', st); render(); toast('RESET', 'Today’s habits cleared'); }
-    $('[data-habit-reset]').addEventListener('click', reset);
-    window.ajwHabit = function (id, v) { st[id] = v; save('ajw-habits', st); render(); toast('CHECKED', 'Training'); var n = $('#' + id); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-    window.ajwHabitReset = reset;
-    d.addEventListener('ajw:mode', render); render();
-    if (location.hash === '#train') window.ajwHabit('train', true);
-  }
+  /* Old habit/discipline-ring tracker replaced by /wellness.js (5-KPI Habit-style tracker, Dec 24 2026). */
+  function initWellness() {}
 
   /* ================= WAREHOUSE ================= */
   function initWarehouse() {
     var board = $('[data-board]'); if (!board) return;
-    var state = load('ajw-wh', WH_SEED); if (!Array.isArray(state) || state.length !== WH_SEED.length) state = clone(WH_SEED);
+    var state = load('ajw-wh', WH_SEED); if (!Array.isArray(state) || WH_SEED.some(function (x) { return !state.some(function (t) { return t.id === x.id; }); })) state = clone(WH_SEED).concat(Array.isArray(state) ? state.filter(function (t) { return t && t.custom; }) : []);
     var view = store('ajw-wh-view') || 'kanban', prio = /^#P[123]$/.test(location.hash) ? location.hash.slice(1) : 'all', focus = false;
     var NEXT = { todo: 'doing', doing: 'done', done: 'todo' }, PREV = { doing: 'todo', done: 'doing', todo: 'todo' }, LBL = { todo: 'Start', doing: 'Complete', done: 'Reopen' };
     var COLS = [['todo', 'To-Do'], ['doing', 'In Progress'], ['done', 'Done']];
@@ -351,7 +285,7 @@
       board.innerHTML = COLS.map(function (c) {
         var items = v.filter(function (t) { return t.s === c[0]; });
         return '<section class="col" data-col="' + c[0] + '" aria-label="' + c[1] + '"><div class="col-h"><span><span class="d"></span>' + c[1] + '</span><span class="mono">' + items.length + '</span></div><div class="tasks">' + (items.length ? items.map(function (t) {
-          return '<article class="task' + (t.s === 'done' ? ' is-done' : '') + '"><div><div class="task-top"><span class="t">' + esc(t.t) + '</span></div><div class="task-meta" style="margin-top:8px"><span class="prio ' + t.p.toLowerCase() + '">' + t.p + '</span><span>' + esc(t.o) + '</span><span>· due ' + esc(t.due) + '</span></div></div><div class="task-act">' + (t.s !== 'todo' ? '<button type="button" data-back="' + t.id + '" aria-label="Move back">←</button>' : '') + '<button type="button" class="fwd" data-fwd="' + t.id + '">' + LBL[t.s] + (t.s !== 'done' ? ' →' : '') + '</button></div></article>';
+          return '<article class="task' + (t.s === 'done' ? ' is-done' : '') + '"><div><div class="task-top"><span class="t">' + esc(t.t) + (t.custom ? ' <span class="nn mono wc-prev-tag">PREVIEW · NOT ON LIVE BOARD</span>' : '') + '</span></div><div class="task-meta" style="margin-top:8px"><span class="prio ' + t.p.toLowerCase() + '">' + t.p + '</span><span>' + esc(t.o) + '</span><span>· due ' + esc(t.due) + '</span></div></div><div class="task-act">' + (t.s !== 'todo' ? '<button type="button" data-back="' + esc(t.id) + '" aria-label="Move back">←</button>' : '') + '<button type="button" class="fwd" data-fwd="' + esc(t.id) + '">' + LBL[t.s] + (t.s !== 'done' ? ' →' : '') + '</button></div></article>';
         }).join('') : '<div class="empty">' + (focus || isLE() ? 'Focus filter active' : 'Nothing here') + '</div>') + '</div></section>';
       }).join('');
       var done = state.filter(function (t) { return t.s === 'done'; }).length, pct = Math.round(done / state.length * 100);
@@ -362,13 +296,15 @@
       $('[data-focus]').setAttribute('aria-pressed', String(focus || isLE()));
     }
     board.addEventListener('click', function (e) {
-      var f = e.target.closest('[data-fwd]'), b = e.target.closest('[data-back]'), id = f ? +f.getAttribute('data-fwd') : b ? +b.getAttribute('data-back') : 0; if (!id) return;
-      var t = state.filter(function (x) { return x.id === id; })[0]; t.s = f ? NEXT[t.s] : PREV[t.s]; save('ajw-wh', state); render(); if (t.s === 'done') toast('DONE', t.t);
+      var f = e.target.closest('[data-fwd]'), b = e.target.closest('[data-back]'), id = f ? f.getAttribute('data-fwd') : b ? b.getAttribute('data-back') : ''; if (!id) return;
+      var t = state.filter(function (x) { return String(x.id) === String(id); })[0]; if (!t) return; t.s = f ? NEXT[t.s] : PREV[t.s]; save('ajw-wh', state); render(); if (t.s === 'done') toast('DONE', t.t);
     });
     $$('[data-view]').forEach(function (b) { b.addEventListener('click', function () { view = b.getAttribute('data-view'); store('ajw-wh-view', view); render(); }); });
     $$('[data-prio]').forEach(function (b) { b.addEventListener('click', function () { prio = b.getAttribute('data-prio'); render(); }); });
     $('[data-focus]').addEventListener('click', function () { if (isLE()) { setMode(false); focus = false; } else focus = !focus; render(); });
-    function reset() { state = clone(WH_SEED); prio = 'all'; focus = false; save('ajw-wh', state); render(); toast('RESET', 'Sample board restored'); }
+    function reset() { state = clone(WH_SEED); prio = 'all'; focus = false; save('ajw-wh', state); save('ajw-wh-drafts', []); render(); toast('RESET', 'Sample board restored'); }
+    window.ajwWhAdd = function (t) { state.push(t); save('ajw-wh', state); render(); };
+    window.ajwWhRemoveCustom = function () { state = state.filter(function (t) { return !t.custom; }); save('ajw-wh', state); render(); };
     $('[data-reset]').addEventListener('click', reset);
     window.ajwResetBoard = reset; window.ajwPrio = function (p) { prio = p; render(); };
     d.addEventListener('ajw:mode', render); render();
@@ -613,11 +549,10 @@
   function laneLive(D, r) {
     var L = D.lanes, S = D.summary, out = '';
     if (r === 'wellness') {
-      var w = L.wellness;
-      out = '<div class="live-stats">' + stat('LOGGED DAYS', w.logged_days, 'since baseline Dec 23') + stat('PERFECT DAY STREAK', w.perfect_day_streak + ' d', 'best tracked') + stat('SLEEP TARGET', w.sleep_target_set ? 'SET' : 'GAP', 'AJ to set') + stat('HYDRATION TARGET', w.hydration_target_set ? 'SET' : 'GAP', 'AJ to set') + stat('LOW-ENERGY MODE', String(w.low_energy_mode).toUpperCase(), 'per protocol') + '</div>' +
-        '<table class="live-table" style="margin-top:12px">' + w.streaks.map(function (s) { return '<tr><td>' + esc(s.kpi) + '</td><td>' + s.current + ' d · best ' + s.best + '</td></tr>'; }).join('') + '</table>' +
-        '<p class="live-note">' + esc(w.level) + ' · weekly targets: ' + w.weekly_targets.workouts + ' workouts, ' + w.weekly_targets.sauna_cold_plunge + ' sauna/cold plunge, ' + w.weekly_targets.reading + ' reading. Logged in the 10:30 AM ET Morning Brief.</p>';
-      return [card('LIVE', 'Wellness scoreboard · AJOS', 'LIVE', out), card('DECIDE', 'Open wellness decisions', '', decisionsHTML(D, 'wellness'))];
+      var wk = D.wellness_kpis, ws = wk ? wk.summary : null;
+      out = ws ? '<div class="live-stats">' + stat('LOGGED DAYS', ws.logged_days, 'since ' + esc(wk.tracking_start)) + stat('CURRENT STREAK', ws.current_streak + ' d', 'days with ≥ 4/5') + stat('BEST STREAK', ws.best_streak + ' d') + stat('PERFECT DAYS', ws.perfect_days, '5/5') + stat('MONTH RATE', ws.month.overall == null ? '—' : ws.month.overall + '%', 'Core 5') + stat('TIER', ws.tier || '—', '30-day rate') + '</div>' +
+        '<p class="live-note">Core 5 KPIs: Workout · Diet · Cardio · Peptides / Test · Supplements. The tracker below shows your real log. Check-marks tapped on this page are a local browser preview; tell Grok Bot “log today: workout, diet, supplements” to save permanently.</p>' : '<p class="live-note">Wellness log not in the live feed yet.</p>';
+      return [card('LIVE', 'Wellness & Discipline · AJOS log', 'LIVE', out)];
     }
     if (r === 'warehouse') {
       var h = L.warehouse;
@@ -724,7 +659,7 @@
     if (!liveData || sget() !== 'live') return;
     var D = liveData, S = D.summary, L = D.lanes;
     var M = {
-      wellness: 'Perfect Day streak ' + L.wellness.perfect_day_streak + 'd · ' + L.wellness.logged_days + ' logged',
+      wellness: D.wellness_kpis ? 'Streak ' + D.wellness_kpis.summary.current_streak + 'd · ' + D.wellness_kpis.summary.logged_days + ' logged · month ' + (D.wellness_kpis.summary.month.overall == null ? '—' : D.wellness_kpis.summary.month.overall + '%') : 'Wellness log pending',
       warehouse: L.warehouse.todo + ' to-do · ' + L.warehouse.done + ' done',
       'chaos-capital': S.data_rooms_active + ' active rooms · ' + S.wave5_candidates_pending + ' Wave 5 pending',
       legal: L.legal.open_matters + ' open matter · ' + L.legal.evidence_files_archived + ' evidence files',
