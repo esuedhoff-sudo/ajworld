@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pillars & Architecture · AJ World</title>
+  <meta name="description" content="AJOS v2.0 architecture and pillars: six life and work pillars, T0/T1/T2 approval gates, the Low-Energy Mode protocol, and Zero Split-Brain principles.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Pillars & Architecture · AJ World">
+  <meta property="og:description" content="AJOS v2.0 architecture and pillars: six life and work pillars, T0/T1/T2 approval gates, the Low-Energy Mode protocol, and Zero Split-Brain principles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ajworld.ai/pillars/">
+  <link rel="canonical" href="https://ajworld.ai/pillars/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Cpath d='M14 46 32 14l18 32' fill='none' stroke='%23c9a96e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 37h18' stroke='%23c9a96e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-route="pillars">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="AJ World home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28"><path d="M14 46 32 14l18 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 37h18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">AJ <span>World</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/pillars/" aria-current="page" class="is-active">Pillars</a>
+        <a href="/ventures/">Ventures</a>
+        <a href="/ops/">Ops Portal</a>
+        <a href="/access/">Access</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost nav-access" href="/access/"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Private Access</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" data-menu-toggle>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="wrap" aria-label="Mobile">
+        <a href="/">Home</a>
+        <a href="/pillars/" aria-current="page" class="is-active">Pillars</a>
+        <a href="/ventures/">Ventures</a>
+        <a href="/ops/">Ops Portal</a>
+        <a href="/access/">Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-page">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow"><span class="dot"></span> AJOS v2.0 · Architecture &amp; Pillars</p>
+        <h1>Six pillars. Clear rules.<br><span class="grad">One accountable system.</span></h1>
+        <p class="lede">How AJOS v2.0 organizes life and work: six pillars with their own lanes, three approval tiers, a Low-Energy Mode protocol, and one owner for every kind of information.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pillars">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Pillar Breakdown</p>
+          <h2>Explore each pillar</h2>
+          <p class="muted">Select a pillar to see its purpose, cadence, and boundaries. Use the arrow keys to move between pillars.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar-tabs" role="tablist" aria-label="AJOS pillars" id="pillarTabs"></div>
+          <article class="pillar-panel" role="tabpanel" id="pillarPanel" aria-live="polite" tabindex="0">
+            <div class="pillar-panel-head">
+              <span class="pillar-index" id="pillarIndex">01</span>
+              <div>
+                <h3 id="pillarName">Wellness &amp; Discipline</h3>
+                <p class="muted" id="pillarTagline"></p>
+              </div>
+            </div>
+            <p class="pillar-desc" id="pillarDesc"></p>
+            <ul class="pillar-points" id="pillarPoints"></ul>
+            <dl class="pillar-meta" id="pillarMeta"></dl>
+          </article>
+        </div>
+        <div class="pillar-cards" id="pillarCards" aria-label="All pillars at a glance"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="gates">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Approval Gates</p>
+          <h2>Nothing consequential leaves without approval</h2>
+          <p class="muted">Every action is tiered by how hard it is to undo. Pick a tier to see what it covers.</p>
+        </div>
+        <div class="gates" id="gateButtons" role="group" aria-label="Approval tiers"></div>
+        <div class="gate-detail" id="gateDetail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="low-energy">
+      <div class="wrap split">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">Low-Energy Mode Protocol</p>
+            <h2>On hard days, do less — better.</h2>
+            <p class="muted">Low-Energy Mode is a deliberate narrowing, not a failure. It protects momentum without guilt.</p>
+          </div>
+          <ol class="steps">
+            <li><strong>Switch it on.</strong> One toggle narrows every view.</li>
+            <li><strong>Keep 1–2 highest-leverage items.</strong> Chosen by impact, not by urgency noise.</li>
+            <li><strong>Park the rest.</strong> Everything else waits, visibly and without guilt.</li>
+            <li><strong>Protect the basics.</strong> Wellness targets flex instead of breaking streaks.</li>
+            <li><strong>Resume normally.</strong> Parked items return when energy does.</li>
+          </ol>
+        </div>
+        <div class="demo-card" id="lowEnergyDemo">
+          <div class="demo-head">
+            <span class="chip chip-demo">Sample data</span>
+            <label class="switch">
+              <input type="checkbox" id="lowEnergy" role="switch" aria-describedby="lowEnergyState">
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-label">Low-Energy Mode</span>
+            </label>
+            <span class="chip" id="lowEnergyState">Off</span>
+          </div>
+          <h3 id="demoTitle">Today</h3>
+          <p class="muted" id="demoCaption"></p>
+          <div id="demoList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Architecture</p>
+          <h2>How AJOS v2.0 is built</h2>
+          <p class="muted">A small live working layer, long-term records kept apart, and human approval before anything leaves the system.</p>
+        </div>
+        <div class="arch-grid">
+          <article class="card"><span class="card-kicker">01 · Hot State</span><h3>Live working layer</h3><p>The small set of things in motion right now: today's priorities, open decisions, and the current run. Kept lean so the day stays legible.</p></article>
+          <article class="card"><span class="card-kicker">02 · Cold Storage</span><h3>Long-term records</h3><p>Reference material and history live in separate, organized archives, away from the daily view and never exposed publicly.</p></article>
+          <article class="card"><span class="card-kicker">03 · Send Gate</span><h3>Approval before action</h3><p>Outbound messages, signatures, and transfers are tiered. Anything consequential waits for explicit human approval.</p></article>
+          <article class="card"><span class="card-kicker">04 · Proof of Run</span><h3>Accountable execution</h3><p>Every automated run leaves a record of what it did. Repeated failures trip a circuit breaker that pauses the work instead of looping.</p></article>
+          <article class="card"><span class="card-kicker">05 · Batch Limits</span><h3>Bounded by design</h3><p>Each run handles a capped amount of work. Limits keep automation predictable and reviewable.</p></article>
+          <article class="card"><span class="card-kicker">06 · Quiet Worker</span><h3>Silent unless needed</h3><p>Background work stays quiet and surfaces only decisions that need the owner.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="split-brain">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Zero Split-Brain</p>
+          <h2>One owner for every kind of information</h2>
+          <p class="muted">Conflicting copies are the quiet failure mode of any system. AJOS prevents them by design.</p>
+        </div>
+        <div class="principles principles-3">
+          <div class="principle"><span>01</span><h3>Single source of truth</h3><p>Each category of information lives in exactly one owner system.</p></div>
+          <div class="principle"><span>02</span><h3>One-way sync</h3><p>Data flows from the owner outward. Downstream copies are read or drained, never edited back.</p></div>
+          <div class="principle"><span>03</span><h3>Lane isolation</h3><p>Personal lanes stay separate from business, legal, and operations lanes.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="AJ World home"><span class="brand-text small">AJ <span>World</span></span></a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/pillars/" aria-current="page" class="is-active">Pillars</a>
+        <a href="/ventures/">Ventures</a>
+        <a href="/ops/">Ops Portal</a>
+        <a href="/access/">Access</a>
+      </nav>
+      <span class="muted">Public preview · No operational data</span>
+    </div>
+  </footer>
+</body>
+</html>
