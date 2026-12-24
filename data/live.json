@@ -1,9 +1,9 @@
 {
-  "schema": "ajworld-live/1",
+  "schema": "ajworld-live/2-staging",
   "mode": "live",
   "sanitized": true,
-  "updated_at_et": "2026-12-24T12:46:37-05:00",
-  "updated_at_label": "Dec 24, 12:46 PM ET",
+  "updated_at_et": "2026-12-24T13:20:56-05:00",
+  "updated_at_label": "Dec 24, 1:20 PM ET",
   "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
   "last_ajos_activity_et": "Dec 24, 12:42 PM ET",
   "summary": {
@@ -270,22 +270,50 @@
       "tickets": [
         {
           "id": "WH-001",
-          "status": "To-Do"
+          "status": "To-Do",
+          "owner": "Warehouse operator",
+          "priority": "Unset",
+          "due": "Unset — needs a date"
         },
         {
           "id": "WH-002",
-          "status": "To-Do"
+          "status": "To-Do",
+          "owner": "Warehouse operator",
+          "priority": "Unset",
+          "due": "Unset — needs a date"
         },
         {
           "id": "WH-003",
-          "status": "To-Do"
+          "status": "To-Do",
+          "owner": "Warehouse operator",
+          "priority": "Unset",
+          "due": "Unset — needs a date"
         },
         {
           "id": "WH-004",
-          "status": "To-Do"
+          "status": "To-Do",
+          "owner": "Warehouse operator",
+          "priority": "Unset",
+          "due": "Unset — needs a date"
         }
       ],
-      "sync": "One-way drain from the operator's shared sheet"
+      "sync": "One-way drain from the operator's shared sheet",
+      "sheet_check": {
+        "observed_et": "2026-12-24T13:03:21-05:00",
+        "observed_label": "Dec 24, 1:03 PM ET",
+        "rows": 4,
+        "todo": 4,
+        "ids_match": true,
+        "matches_feed": true
+      },
+      "priority_set": 0,
+      "due_set": 0,
+      "owner_label": "Warehouse operator",
+      "status_vocabulary": [
+        "To-Do",
+        "In Progress",
+        "Done"
+      ]
     },
     "chaos_capital": {
       "agent": "Agent · Chaos Capital",
@@ -298,7 +326,14 @@
       "target_rooms": 41,
       "wave5_pending": 5,
       "wave5_built": 0,
-      "rooms_missing_cap_table": 35
+      "rooms_missing_cap_table": 35,
+      "batch1": {
+        "rooms_with_tasks_doc": 10,
+        "rooms_with_open_items": 5,
+        "rooms_no_open_items": 5,
+        "rooms_remaining": 25,
+        "batch_size": 10
+      }
     },
     "legal": {
       "agent": "Agent · Legal & Equity",
@@ -307,7 +342,7 @@
       "evidence_files_archived": 5,
       "counsel_assigned": false,
       "counsel_brief": "prepared (private)",
-      "gate": "T2 · nothing leaves without AJ"
+      "gate": "T2 policy · AJ approval required (an instruction, not enforced by this site)"
     },
     "network": {
       "agent": "Agent · Network & Arbitrage",
@@ -319,15 +354,166 @@
         "B": 0,
         "C": 0
       },
-      "outreach_gate": "T1 · any outreach needs AJ",
+      "outreach_gate": "T1 policy · requires AJ review before sending",
       "phase2_sam_gov": "parked"
     },
     "social": {
-      "agent": "Agent · Social & Dating — Isolated",
-      "status": "Isolated lane · no telemetry published",
-      "isolated": true,
+      "agent": "Agent · Social & Dating — Separate lane",
+      "status": "Separate lane (instruction-only) · no telemetry published",
       "published_metrics": 0,
-      "rule": "Never copied into business, legal or Warehouse surfaces"
+      "rule": "Bots are instructed not to copy it into business, legal or Warehouse surfaces",
+      "isolation": "instruction-only · member connectors are shared across bots"
     }
-  }
+  },
+  "environment": "staging",
+  "stale_after_hours": 12,
+  "today_queue": [
+    {
+      "lane": "legal",
+      "title": "Confirm personal counsel + equity-protection next step",
+      "next_step": "Pick counsel and approve the next protective step",
+      "owner": "AJ",
+      "due": null,
+      "due_label": "Today / no date set",
+      "priority": "P0",
+      "status": "open",
+      "rank": 1,
+      "low_energy": "keep"
+    },
+    {
+      "lane": "personal",
+      "title": "Holiday gifts + operator year-end bonus",
+      "next_step": "Confirm gifts are handled and the bonus is paid",
+      "owner": "AJ",
+      "due": "2026-12-25",
+      "due_label": null,
+      "priority": null,
+      "status": "open",
+      "rank": 2,
+      "low_energy": "keep"
+    },
+    {
+      "lane": "personal",
+      "title": "Rewards points expiring",
+      "next_step": "Redeem or transfer the points before they lapse",
+      "owner": "AJ",
+      "due": "2026-12-26",
+      "due_label": null,
+      "priority": null,
+      "status": "open",
+      "rank": 3,
+      "low_energy": "defer"
+    }
+  ],
+  "low_energy": {
+    "cap": 2,
+    "keep_ranks": [
+      1,
+      2
+    ],
+    "rule": "Low-Energy Mode keeps at most 2 feasible moves; the rest are deferred without guilt.",
+    "source": "Low-Energy line in AJOS To Do Today bucket"
+  },
+  "blocked": [
+    {
+      "kind": "routine",
+      "name": "Plaud Transcript Sync",
+      "status": "blocked",
+      "needs": "AJ re-signs in to the recorder web app on the box",
+      "owner": "AJ",
+      "next_step": "Say 'reconnect Plaud' in Grok Bot chat"
+    },
+    {
+      "kind": "connection",
+      "name": "Email (Chaos Capital mailbox)",
+      "status": "needsAuth",
+      "needs": "AJ completes the connector sign-in in the Grok Bot app",
+      "owner": "AJ",
+      "next_step": "Approve the sign-in card when asked",
+      "observed_label": "Dec 24, 1:03 PM ET"
+    },
+    {
+      "kind": "connection",
+      "name": "Finance (Plaid)",
+      "status": "needsAuth",
+      "needs": "AJ completes the connector sign-in in the Grok Bot app",
+      "owner": "AJ",
+      "next_step": "Approve the sign-in card when asked",
+      "observed_label": "Dec 24, 1:03 PM ET"
+    },
+    {
+      "kind": "capability",
+      "name": "Two-way saves from the site",
+      "status": "blocked",
+      "needs": "An authenticated backend/webhook (not configured; static host is read-only)",
+      "owner": "AJ",
+      "next_step": "Approve a backend design before any writes are enabled"
+    },
+    {
+      "kind": "capability",
+      "name": "HTTPS certificate",
+      "status": "pending",
+      "needs": "Host still serves a generic certificate; HTTPS not enforced",
+      "owner": "AJ",
+      "next_step": "Authorize a Pages domain re-check, then enforce HTTPS"
+    }
+  ],
+  "feeds": [
+    {
+      "id": "wellness_log",
+      "label": "Wellness log (Core 5)",
+      "method": "AJOS file read",
+      "source_modified_et": "2026-12-24T12:43:55-05:00",
+      "source_modified_label": "Dec 24, 12:43 PM ET",
+      "status": "ok"
+    },
+    {
+      "id": "todo_today",
+      "label": "To Do Today bucket",
+      "method": "AJOS file read",
+      "source_modified_et": "2026-12-23T21:03:10-05:00",
+      "source_modified_label": "Dec 23, 9:03 PM ET",
+      "status": "ok"
+    },
+    {
+      "id": "run_ledger",
+      "label": "Routine run ledger",
+      "method": "AJOS file read",
+      "source_modified_et": "2026-12-24T12:42:46-05:00",
+      "source_modified_label": "Dec 24, 12:42 PM ET",
+      "status": "ok"
+    },
+    {
+      "id": "warehouse_board",
+      "label": "Warehouse board (AJOS copy)",
+      "method": "AJOS file read",
+      "source_modified_et": "2026-12-23T18:45:30-05:00",
+      "source_modified_label": "Dec 23, 6:45 PM ET",
+      "status": "ok"
+    },
+    {
+      "id": "room_matrix",
+      "label": "Data-room gap matrix",
+      "method": "AJOS file read",
+      "source_modified_et": "2026-12-24T12:42:44-05:00",
+      "source_modified_label": "Dec 24, 12:42 PM ET",
+      "status": "ok"
+    },
+    {
+      "id": "network_register",
+      "label": "Network register",
+      "method": "AJOS file read",
+      "source_modified_et": "2026-12-23T21:14:00-05:00",
+      "source_modified_label": "Dec 23, 9:14 PM ET",
+      "status": "ok"
+    },
+    {
+      "id": "warehouse_sheet",
+      "label": "Warehouse shared Sheet (read-only check)",
+      "method": "read-only Sheets range read (counts only)",
+      "source_modified_et": "2026-12-24T13:03:21-05:00",
+      "source_modified_label": "Dec 24, 1:03 PM ET",
+      "status": "ok"
+    }
+  ]
 }

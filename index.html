@@ -29,7 +29,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
+<script src="/persist.js" defer></script>
 <script src="/wellness.js" defer></script>
+<script src="/truth.js" defer></script>
 </head>
 <body data-route="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +43,7 @@
   <div class="hero-copy">
     <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>AJ · The human at the center</p>
     <h1>One human.<br>Six lanes.<br><span class="serif">Fully dialed.</span></h1>
-    <p class="lede">AJ World is how AJ runs his whole life and empire — body, warehouse, capital, legal, network and social — each lane owned by a specialist agent, ranked by leverage, and gated by AJ’s own sign-off.</p>
+    <p class="lede">AJ World is how AJ runs his whole life and empire — body, warehouse, capital, legal, network and social — each lane owned by a specialist agent, ranked by leverage, with AJ’s sign-off required by policy for anything external.</p>
     <div class="cta-row">
       <button type="button" class="btn btn-primary" data-cmdk-open>Open Command <kbd data-cmdk-key>⌘K</kbd></button>
       <button type="button" class="btn btn-ghost" data-mode-toggle><span class="mode-cta-full">Try Low-Energy Mode</span><span class="mode-cta-le">Back to Full Capacity</span></button>
@@ -49,7 +51,7 @@
     <dl class="hero-kpis">
       <div><dt>6</dt><dd>Lanes, one agent each</dd></div>
       <div><dt>1–2</dt><dd>Moves on Low-Energy days</dd></div>
-      <div><dt>T2</dt><dd>AJ signs off on anything external</dd></div>
+      <div><dt>T2</dt><dd>AJ sign-off rule for anything external · a policy, not enforced by this site</dd></div>
       <div><dt>0</dt><dd>Private records on this shell</dd></div>
     </dl>
   </div>
@@ -77,7 +79,7 @@
     <div class="streak-top"><div class="big-num">14<small>days</small></div><div class="delta mono">▲ 18% vs prior 14d</div></div>
     <div class="heat" data-heat role="group" aria-label="14-day execution heatmap, illustrative"></div>
     <div class="heat-legend"><span>LESS</span><i style="background:rgba(217,183,126,.16)"></i><i style="background:rgba(217,183,126,.32)"></i><i style="background:rgba(217,183,126,.55)"></i><i style="background:var(--accent)"></i><span>MORE</span></div>
-    <div class="spark-wrap"><div class="card-head" style="margin-bottom:8px"><span class="lbl mono">VELOCITY · MOVES CLOSED / DAY</span><span class="mono dim" style="font-size:11px">peak 12</span></div><div data-spark></div></div>
+    <div class="spark-wrap"><div class="card-head" style="margin-bottom:8px"><span class="lbl mono">VELOCITY · MOVES CLOSED / DAY</span><span class="mono dim" style="font-size:12px">peak 12</span></div><div data-spark></div></div>
   </article>
   <div class="le-note"><span>SECONDARY TELEMETRY COLLAPSED · LOW-ENERGY MODE</span><button type="button" class="chip" data-mode-toggle>Restore full capacity</button></div>
   <section class="b-lanes" aria-labelledby="lanesTitle">
@@ -88,7 +90,7 @@
       <a class="lane-card spot" href="/chaos-capital/" data-lane="chaos-capital"><div class="lane-top"><span class="lane-code mono">03 · CAPITAL</span><span class="lane-arr"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Chaos Capital</h3><p>Anonymized pipeline, data rooms, allocation.</p><div class="lane-metric mono"><span class="live-dot" aria-hidden="true"></span><span data-lane-metric="chaos-capital">2 active rooms · 4 in diligence</span></div><div class="agent agent-sm"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="agent-name mono">Agent · Chaos Capital</span></div></a>
       <a class="lane-card spot" href="/legal/" data-lane="legal"><div class="lane-top"><span class="lane-code mono">04 · GOVERN</span><span class="lane-arr"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Legal &amp; Equity</h3><p>Matter tracker, evidence readiness, T2 gate.</p><div class="lane-metric mono"><span class="live-dot" aria-hidden="true"></span><span data-lane-metric="legal">Counsel readiness 46%</span></div><div class="agent agent-sm"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="agent-name mono">Agent · Legal & Equity</span></div></a>
       <a class="lane-card spot" href="/network/" data-lane="network"><div class="lane-top"><span class="lane-code mono">05 · PEOPLE</span><span class="lane-arr"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Network &amp; Arbitrage</h3><p>Tiered cadence queue, warm intros.</p><div class="lane-metric mono"><span class="live-dot" aria-hidden="true"></span><span data-lane-metric="network">4 overdue · 4/10 touchpoints</span></div><div class="agent agent-sm"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="agent-name mono">Agent · Network & Arbitrage</span></div></a>
-      <a class="lane-card spot" href="/social/" data-lane="social"><div class="lane-top"><span class="lane-code mono">06 · ISOLATED</span><span class="lane-arr"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Social &amp; Dating</h3><p>Sealed lane: energy, cadence, boundaries.</p><div class="lane-metric mono"><span class="live-dot" aria-hidden="true"></span><span data-lane-metric="social">Energy 70% · lane isolated</span></div><div class="agent agent-sm"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="agent-name mono">Agent · Social & Dating — Isolated</span></div></a>
+      <a class="lane-card spot" href="/social/" data-lane="social"><div class="lane-top"><span class="lane-code mono">06 · SEPARATE</span><span class="lane-arr"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Social &amp; Dating</h3><p>Separate lane (by instruction): energy, cadence, boundaries.</p><div class="lane-metric mono"><span class="live-dot" aria-hidden="true"></span><span data-lane-metric="social">Energy 70% · demo</span></div><div class="agent agent-sm"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="agent-name mono">Agent · Social & Dating — Separate lane</span></div></a>
     </div>
   </section>
 </section>

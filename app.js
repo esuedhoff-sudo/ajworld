@@ -1,6 +1,7 @@
 /* AJ World · AJOS v2.0 public shell
-   Architecture demo only. Every metric, task, contact and chart is illustrative.
-   No live data, credentials or private records exist in this public bundle. */
+   Demo Mode: every metric, task, contact and chart is illustrative.
+   Live Mode: renders the sanitized /data/live.json feed (counts/statuses only; no credentials or private records in this bundle).
+   Staging additions (Dec 24 2026): provenance badges, loading/error/stale states, palette scope badges. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, body = d.body;
@@ -25,7 +26,7 @@
     { id: 'chaos-capital', href: '/chaos-capital/', code: 'L3', label: 'CAPITAL', name: 'Chaos Capital', agent: 'Agent · Chaos Capital', score: 81, prev: 74, cadence: 'Weekly · Mon', desc: 'A disciplined pipeline from watchlist to close. Every transfer is a T2 sign-off.' },
     { id: 'legal', href: '/legal/', code: 'L4', label: 'LEGAL', name: 'Legal & Equity', agent: 'Agent · Legal & Equity', score: 76, prev: 69, cadence: 'Weekly · Thu', desc: 'Matters stay counsel-ready with an evidence checklist and a full approval trail.' },
     { id: 'network', href: '/network/', code: 'L5', label: 'NETWORK', name: 'Network & Arbitrage', agent: 'Agent · Network & Arbitrage', score: 84, prev: 78, cadence: 'Weekly · Fri', desc: 'Tiered follow-up cadence. Warm touches are drafted and held for AJ’s approval.' },
-    { id: 'social', href: '/social/', code: 'L6', label: 'SOCIAL', name: 'Social & Dating', agent: 'Agent · Social & Dating — Isolated', score: 79, prev: 72, cadence: 'Weekly · Sun', desc: 'A sealed lane with an energy budget and boundaries. Zero business overlap.' }
+    { id: 'social', href: '/social/', code: 'L6', label: 'SOCIAL', name: 'Social & Dating', agent: 'Agent · Social & Dating — Separate lane', score: 79, prev: 72, cadence: 'Weekly · Sun', desc: 'A separate lane (by instruction) with an energy budget and boundaries.' }
   ];
   var HABITS = [
     { id: 'train', t: 'Training', sub: '45 min strength or conditioning', w: 25, nn: true },
@@ -91,7 +92,7 @@
     if (id === 'chaos-capital') { var c = load('ajw-cc', CC_SEED); var cnt = function (s) { return c.filter(function (e) { return e.st === s; }).length; }; return cnt('active') + ' active rooms · ' + cnt('diligence') + ' in diligence'; }
     if (id === 'legal') { var l = load('ajw-legal', LEGAL_SEED); return 'Counsel readiness ' + Math.round(l.reduce(function (a, m) { return a + checkPct(m); }, 0) / l.length) + '%'; }
     if (id === 'network') { var n = load('ajw-net', NET_SEED); return n.c.filter(function (x) { return x.last > x.cad; }).length + ' overdue · ' + n.score + '/10 touchpoints'; }
-    if (id === 'social') { return store('ajw-social-lock') === '1' ? 'Lane locked · masked' : 'Energy ' + socEnergy(load('ajw-social', SOC_SEED)) + '% · lane isolated'; }
+    if (id === 'social') { return store('ajw-social-lock') === '1' ? 'Masked on screen' : 'Energy ' + socEnergy(load('ajw-social', SOC_SEED)) + '% · demo'; }
     return '';
   }
 
@@ -183,13 +184,13 @@
     list.push({ g: 'Wellness', ic: '▦', t: 'Wellness weekly / monthly / yearly rates', sub: 'Completion matrix, calendar and success rate', hint: '/wellness/', kw: 'weekly monthly yearly rate streak', run: function () { go('/wellness/#matrix'); } });
     list.push({ g: 'Warehouse', ic: 'OB', t: 'Open operator board', sub: 'Kanban · status moves · filters', hint: '/warehouse/', kw: 'ops tasks kanban', run: function () { go('/warehouse/'); } });
     list.push({ g: 'Warehouse', ic: 'P1', t: 'Show P1 warehouse tasks', sub: 'Priority filter', hint: '/warehouse/', kw: 'priority urgent', run: here('warehouse', function () { window.ajwPrio && window.ajwPrio('P1'); }, '/warehouse/#P1') });
-    list.push({ g: 'Warehouse', ic: '↺', t: 'Reset warehouse board', sub: 'Restore sample tasks', hint: '/warehouse/', kw: 'reset', run: here('warehouse', function () { window.ajwResetBoard && window.ajwResetBoard(); }, '/warehouse/') });
+    list.push({ g: 'Warehouse', ic: '↺', t: 'Reset warehouse board', sub: 'Restore sample (demo) tasks in this browser', hint: '/warehouse/', kw: 'reset', run: here('warehouse', function () { window.ajwResetBoard && window.ajwResetBoard(); }, '/warehouse/') });
     ['active', 'diligence', 'watchlist', 'closed'].forEach(function (s) { list.push({ g: 'Chaos Capital', ic: s.slice(0, 2).toUpperCase(), t: 'Filter pipeline: ' + STAGES[s], sub: 'Anonymized entities in ' + STAGES[s], hint: '/chaos-capital/', kw: 'capital stage deals rooms', run: here('chaos-capital', function () { window.ajwStage && window.ajwStage(s); }, '/chaos-capital/#' + s) }); });
-    list.push({ g: 'Legal', ic: 'T2', t: 'Open Approval Gate Simulator', sub: 'T2 holds at “Awaiting AJ”', hint: '/legal/#gate', kw: 'gate approval send transfer sign', run: here('legal', function () { $('#gate').scrollIntoView({ behavior: 'smooth' }); }, '/legal/#gate') });
+    list.push({ g: 'Legal', ic: 'T2', t: 'Open Approval Gate Simulator (Demo Only)', sub: 'Illustrative only · does not send or block anything', hint: '/legal/#gate', kw: 'gate approval send transfer sign', run: here('legal', function () { $('#gate').scrollIntoView({ behavior: 'smooth' }); }, '/legal/#gate') });
     list.push({ g: 'Legal', ic: '%', t: 'Evidence readiness checklist', sub: 'Counsel handoff readiness', hint: '/legal/', kw: 'matter counsel evidence', run: function () { go('/legal/#matters'); } });
     list.push({ g: 'Network', ic: '✓', t: 'Mark next overdue contact touched', sub: 'Clears overdue · bumps touchpoint score', hint: '/network/', kw: 'follow up touch contact', run: here('network', function () { window.ajwTouchNext && window.ajwTouchNext(); }, '/network/#touch') });
     list.push({ g: 'Network', ic: 'A', t: 'Show Tier A relationships', sub: 'Tier filter', hint: '/network/', kw: 'tier vip', run: here('network', function () { window.ajwTier && window.ajwTier('A'); }, '/network/#A') });
-    list.push({ g: 'Social', ic: '🔒', t: store('ajw-social-lock') === '1' ? 'Unlock social lane' : 'Lock social lane (screen-share)', sub: 'Blur & mask the isolated lane', hint: '/social/', kw: 'privacy lock hide mask dating', run: function () { closeK(); setLock(store('ajw-social-lock') !== '1'); if (route !== 'social') go('/social/'); } });
+    list.push({ g: 'Social', ic: '🔒', t: store('ajw-social-lock') === '1' ? 'Unlock social lane' : 'Lock social lane (screen-share)', sub: 'Blur & mask this lane on screen only · no data access changes', hint: '/social/', kw: 'privacy lock hide mask dating', run: function () { closeK(); setLock(store('ajw-social-lock') !== '1'); if (route !== 'social') go('/social/'); } });
     list.push({ g: 'Actions', ic: '↑', t: 'Back to top', sub: 'Scroll to the top', kw: 'top scroll', run: function () { closeK(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
     return list;
   }
@@ -206,6 +207,17 @@
   K.innerHTML = '<div class="cmdk-back" data-k-close></div><div class="cmdk-panel"><div class="cmdk-in"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="text" placeholder="Jump to a lane or run a mechanic…" aria-label="Search commands" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdkList"><kbd>esc</kbd></div><div class="cmdk-list" id="cmdkList" role="listbox"></div><div class="cmdk-foot"><span class="mono">AJOS · COMMAND</span><span class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></span></div></div>';
   body.appendChild(K);
   var kin = $('input', K), klist = $('.cmdk-list', K), kItems = [], kSel = 0, lastFocus = null;
+  function scopeOf(c) {
+    if (c.scope) return c.scope;
+    var t = c.t || '';
+    if (c.g === 'Private links') return 'Google Drive (Owner)';
+    if (c.g === 'Portal') return 'Portal · this browser';
+    if (c.g === 'Mode') return 'Local setting';
+    if (/Simulator/.test(t)) return 'Demo Simulator';
+    if (/lane \(screen-share\)|Unlock social lane/.test(t)) return 'On-screen only';
+    if (/^(Show|Filter|Reset|Mark next)/.test(t)) return 'Local Preview';
+    return 'Navigate';
+  }
   function renderK() {
     var q = kin.value.trim(), res = [];
     commands().forEach(function (c, i) { var m = fuzzy(q, c.t), m2 = q ? fuzzy(q, c.t + ' ' + (c.sub || '') + ' ' + (c.kw || '') + ' ' + c.g) : null; if (m || m2) res.push({ c: c, s: m ? m.score + 20 : m2.score * 0.5, idx: m ? m.idx : [], o: i }); });
@@ -215,7 +227,7 @@
     var html = q ? '<div class="cmdk-group">' + res.length + ' result' + (res.length === 1 ? '' : 's') + '</div>' : '', g = null;
     res.forEach(function (r, i) {
       if (!q && r.c.g !== g) { g = r.c.g; html += '<div class="cmdk-group">' + g + '</div>'; }
-      html += '<button type="button" class="cmdk-item" role="option" id="ck' + i + '" data-i="' + i + '" aria-selected="' + (i === kSel) + '"><span class="ic">' + esc(r.c.ic) + '</span><span>' + hl(r.c.t, r.idx) + '<span class="sub">' + esc(r.c.sub || '') + '</span></span><span class="hint">' + esc(r.c.hint || r.c.g) + '</span></button>';
+      html += '<button type="button" class="cmdk-item" role="option" id="ck' + i + '" data-i="' + i + '" aria-selected="' + (i === kSel) + '"><span class="ic">' + esc(r.c.ic) + '</span><span>' + hl(r.c.t, r.idx) + '<span class="sub">' + esc(r.c.sub || '') + '</span></span><span class="hint scope" data-scope="' + esc(scopeOf(r.c)) + '">' + esc(scopeOf(r.c)) + '</span></button>';
     });
     klist.innerHTML = html; kin.setAttribute('aria-activedescendant', 'ck' + kSel);
   }
@@ -304,6 +316,7 @@
     $('[data-focus]').addEventListener('click', function () { if (isLE()) { setMode(false); focus = false; } else focus = !focus; render(); });
     function reset() { state = clone(WH_SEED); prio = 'all'; focus = false; save('ajw-wh', state); save('ajw-wh-drafts', []); render(); toast('RESET', 'Sample board restored'); }
     window.ajwWhAdd = function (t) { state.push(t); save('ajw-wh', state); render(); };
+    window.ajwWhRemove = function (id) { state = state.filter(function (t) { return String(t.id) !== String(id); }); save('ajw-wh', state); render(); };
     window.ajwWhRemoveCustom = function () { state = state.filter(function (t) { return !t.custom; }); save('ajw-wh', state); render(); };
     $('[data-reset]').addEventListener('click', reset);
     window.ajwResetBoard = reset; window.ajwPrio = function (p) { prio = p; render(); };
@@ -378,7 +391,7 @@
       at(s * 3, function () {
         if (cur.tier === 'T0') { setStage(2, 'ok', 'T0 · autonomous'); setStage(3, 'ok', 'not required'); line('ok', '  T0 internal & reversible → no sign-off needed'); at(s, done); }
         else if (cur.tier === 'T1') { setStage(2, 'ok', 'T1 · notify'); setStage(3, 'ok', 'AJ notified'); line('ok', '  T1 reversible → executes with notification + undo window'); at(s, done); }
-        else { setStage(2, 'block', 'T2 · HARD GATE'); setStage(3, 'hold', 'Awaiting AJ…'); line('warn', '  T2 external / irreversible → BLOCKED until AJ signs off'); line('warn', '  nothing leaves the system. Awaiting AJ…'); waiting = true; bA.disabled = false; bD.disabled = false; }
+        else { setStage(2, 'block', 'T2 · HARD GATE'); setStage(3, 'hold', 'Awaiting AJ…'); line('warn', '  T2 external / irreversible → BLOCKED until AJ signs off'); line('warn', '  [simulation] nothing is sent or blocked by this page. Awaiting AJ…'); waiting = true; bA.disabled = false; bD.disabled = false; }
       });
     }
     bR.addEventListener('click', run);
@@ -467,7 +480,7 @@
       '<button type="submit" class="btn btn-primary gate-unlock">Unlock Live Mode</button>' +
       '<div class="gate-divider mono"><span>OR</span></div>' +
       '<button type="button" class="gate-demo" data-gate-demo>Open Investor Demo</button>' +
-      '<p class="gate-foot mono">AJOS v2.0 · ONE HUMAN · SIX LANES<br>SESSION UNLOCK · LOCK ANYTIME FROM THE TOP BAR</p></form>';
+      '<p class="gate-foot mono">AJOS v2.0 · ONE HUMAN · SIX LANES<br>SESSION UNLOCK · LOCK ANYTIME FROM THE TOP BAR</p><p class="gate-foot gate-honest">The PIN is a convenience screen in this browser, not access control. The live feed is a public file, which is why it only carries sanitized counts.</p></form>';
     body.appendChild(gateEl);
     var inp = $('#gatePin', gateEl), wrap = $('[data-pin-wrap]', gateEl), msg = $('[data-gate-msg]', gateEl), card = $('.gate-card', gateEl);
     function paint() {
@@ -498,7 +511,7 @@
     setTimeout(function () { var i = $('#gatePin', gateEl); if (i) i.focus(); }, 30);
   }
   function hideGate() { if (gateEl) gateEl.hidden = true; root.classList.remove('ajw-locked'); lockBtn.hidden = false; }
-  function lockPortal() { sset(null); removeLive(); setRibbon('locked'); showGate(); }
+  function lockPortal() { sset(null); removeLive(); liveStatus = 'off'; emitLive(); setRibbon('locked'); showGate(); }
   function enterMode(m) { sset(m); hideGate(); applyMode(m, true); }
 
   function setRibbon(m) {
@@ -506,7 +519,8 @@
     rb.classList.toggle('is-live', m === 'live');
     if (m === 'live') {
       var stamp = liveData ? (liveData.updated_at_label || liveData.updated_at_et) : (liveErr ? 'FEED UNAVAILABLE' : 'SYNCING…');
-      rb.innerHTML = '<span class="tag">LIVE AJOS TELEMETRY · SYNCED ' + esc(stamp).toUpperCase() + '</span><span>AJ’s own operational counts<span class="txt-long"> · sanitized: no third-party names, contacts, legal or deal identifiers.</span></span>';
+      var stl = liveData && !feedFresh(liveData) ? 'STALE · ' + fmtAge(feedAgeH(liveData)) + ' OLD · LAST SYNC ' : 'LIVE AJOS · SYNCED ';
+      rb.innerHTML = '<span class="tag">' + (liveData ? stl : 'LIVE AJOS · ') + esc(stamp).toUpperCase() + '</span><span>AJ’s own operational counts<span class="txt-long"> · sanitized: no third-party names, contacts, legal or deal identifiers.</span></span>';
     } else {
       rb.innerHTML = '<span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. Live data stays private.</span></span>' +
         (m === 'demo' ? '<button type="button" class="ribbon-act mono" data-switch-live>Switch to Live</button>' : '');
@@ -515,13 +529,34 @@
     var ft = $('.foot-inner > span.mono'); if (ft) ft.textContent = m === 'live' ? 'AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED' : 'AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA';
   }
 
-  function fetchLive() {
-    return fetch('/data/live.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) { liveData = j; liveErr = null; return j; })
-      .catch(function (e) { liveErr = e; liveData = null; return null; });
+  var liveStatus = 'off';
+  function emitLive() {
+    window.AJW_LIVE = { status: liveStatus, data: liveData, err: liveErr ? String(liveErr.message || liveErr) : null, at: Date.now() };
+    d.dispatchEvent(new CustomEvent('ajw:live', { detail: window.AJW_LIVE }));
   }
+  function fetchLive() {
+    liveStatus = 'loading'; emitLive();
+    return fetch('/data/live.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { if (!j || !j.summary || !j.updated_at_et) throw new Error('Feed malformed'); liveData = j; liveErr = null; liveStatus = feedFresh(j) ? 'ok' : 'stale'; emitLive(); return j; })
+      .catch(function (e) { liveErr = e; liveData = null; liveStatus = 'err'; emitLive(); return null; });
+  }
+  /* ---------- provenance helpers (shared with /truth.js via window.AJWT) ---------- */
+  function feedAgeH(D) { var t = Date.parse(D && D.updated_at_et); return isNaN(t) ? Infinity : (Date.now() - t) / 36e5; }
+  function feedFresh(D) { return feedAgeH(D) <= ((D && D.stale_after_hours) || 12); }
+  function fmtAge(h) { if (!isFinite(h)) return 'unknown age'; if (h < 1) return Math.max(1, Math.round(h * 60)) + ' min'; if (h < 48) return Math.round(h) + 'h'; return Math.round(h / 24) + 'd'; }
+  var PV_IC = { live: '●', stale: '▲', local: '◐', demo: '◇', blocked: '⊘', unverified: '?', pending: '…' };
+  function pv(kind, txt, title) { return '<span class="pv pv-' + kind + ' mono"' + (title ? ' title="' + esc(title) + '"' : '') + '><span class="pv-ic" aria-hidden="true">' + PV_IC[kind] + '</span>' + esc(txt) + '</span>'; }
+  function liveBadge(D) { return feedFresh(D) ? pv('live', 'LIVE · synced ' + (D.updated_at_label || ''), 'Feed rebuilt from AJOS hot state at ' + (D.updated_at_label || '')) : pv('stale', 'STALE · ' + fmtAge(feedAgeH(D)) + ' old', 'Last synced ' + (D.updated_at_label || 'unknown') + '; numbers may be out of date'); }
+  window.AJWT = { pv: pv, liveBadge: liveBadge, feedFresh: feedFresh, feedAgeH: feedAgeH, fmtAge: fmtAge, esc: esc, retry: function () { applyMode('live', true); }, isLE: isLE, setMode: setMode, mode: function () { return sget(); } };
 
   function removeLive() { $$('[data-live-panel]').forEach(function (n) { n.remove(); }); root.classList.remove('ajw-live'); restoreDemoBits(); }
+  function renderLoading() {
+    removeLive(); var main = $('#main'); if (!main) return;
+    var sec = el('section', { class: 'wrap live-sec', 'data-live-panel': '', 'aria-label': 'Live AJOS telemetry', 'aria-busy': 'true' });
+    sec.innerHTML = '<article class="card live-skel" role="status"><span class="pv pv-pending mono"><span class="pv-ic" aria-hidden="true">…</span>LOADING</span><p class="live-note">Loading the live AJOS feed…</p><div class="skel-row"></div><div class="skel-row short"></div></article>';
+    var anchor = route === 'home' ? $('.home-bento', main) : $('.page-hero', main);
+    if (anchor && route === 'home') main.insertBefore(sec, anchor); else if (anchor) anchor.insertAdjacentElement('afterend', sec); else if (route === 'wellness' && $('#wellnessApp')) $('#wellnessApp').insertAdjacentElement('afterend', sec); else main.insertBefore(sec, main.firstChild);
+  }
   var demoBits = [];
   function remember(node, prop) { if (node && !demoBits.some(function (x) { return x.n === node && x.p === prop; })) demoBits.push({ n: node, p: prop, v: prop === 'html' ? node.innerHTML : node.textContent }); }
   function restoreDemoBits() { demoBits.forEach(function (x) { if (x.p === 'html') x.n.innerHTML = x.v; else x.n.textContent = x.v; }); demoBits = []; }
@@ -536,15 +571,15 @@
     var done = load('ajw-live-decisions', {});
     return '<ul class="live-list" data-live-decisions>' + list.map(function (x, i) {
       var on = !!done[x.id];
-      return '<li><button type="button" class="live-check" data-dec="' + esc(x.id) + '" aria-pressed="' + on + '" aria-label="Mark decision handled locally">' + (on ? '✓' : '') + '</button><div><div class="t' + (on ? ' live-done' : '') + '">' + esc(x.title) + ' <span class="tier ' + x.gate.toLowerCase() + '">' + esc(x.gate) + '</span></div><div class="m">' + esc(x.detail) + '</div></div><span class="lane mono">' + laneName(x.lane) + '</span></li>';
-    }).join('') + '</ul><p class="live-note">Check-offs are saved in this browser only.</p>';
+      return '<li><button type="button" class="live-check" data-dec="' + esc(x.id) + '" aria-pressed="' + on + '" aria-label="' + esc('Mark “' + x.title + '” handled (local preview only)') + '">' + (on ? '✓' : '') + '</button><div><div class="t' + (on ? ' live-done' : '') + '">' + esc(x.title) + ' <span class="tier ' + x.gate.toLowerCase() + '">' + esc(x.gate) + '</span></div><div class="m">' + esc(x.detail) + '</div></div><span class="lane mono">' + laneName(x.lane) + '</span></li>';
+    }).join('') + '</ul><p class="live-note">' + pv('local', 'LOCAL PREVIEW') + ' Check-offs are saved in this browser only; they do not update AJOS. Tell Grok Bot the decision to record it.</p>';
   }
   function routinesHTML(D) {
     return '<ul class="live-list">' + D.routines.map(function (r) {
       return '<li><span class="n">◷</span><div><div class="t">' + esc(r.name) + '</div><div class="m">' + esc(r.schedule) + (r.last_run_et ? ' · last run ' + esc(r.last_run_et) : '') + ' · ' + esc(r.note) + '</div></div>' + pill(r.status) + '</li>';
     }).join('') + '</ul>';
   }
-  function card(ix, title, tag, inner) { return '<article class="card spot"><div class="card-head"><div class="card-title"><span class="ix">' + ix + '</span>' + title + '</div>' + (tag ? '<span class="demo-tag">' + tag + '</span>' : '') + '</div>' + inner + '</article>'; }
+  function card(ix, title, tag, inner) { var b = tag === 'LIVE' ? liveBadge(liveData) : tag === 'LOCAL' ? pv('local', 'LOCAL PREVIEW', 'Saved in this browser only') : tag ? '<span class="demo-tag">' + tag + '</span>' : ''; return '<article class="card spot"><div class="card-head"><div class="card-title"><span class="ix">' + ix + '</span>' + title + '</div>' + b + '</div>' + inner + '</article>'; }
 
   function laneLive(D, r) {
     var L = D.lanes, S = D.summary, out = '';
@@ -557,7 +592,7 @@
     if (r === 'warehouse') {
       var h = L.warehouse;
       out = '<div class="live-stats">' + stat('TICKETS', h.tickets_total, 'on shared board') + stat('TO-DO', h.todo) + stat('IN PROGRESS', h.in_progress) + stat('DONE', h.done) + stat('STALLED 72H', h.stalled_72h) + '</div>' +
-        '<table class="live-table" style="margin-top:12px">' + h.tickets.map(function (t) { return '<tr><td class="mono">' + esc(t.id) + ' · Warehouse ticket</td><td>' + esc(t.status) + '</td></tr>'; }).join('') + '</table>' +
+        
         '<p class="live-note">' + esc(h.sync) + '. Ticket titles stay in private AJOS.</p>';
       return [card('LIVE', 'Warehouse board · AJOS', 'LIVE', out), card('DECIDE', 'Open warehouse decisions', '', decisionsHTML(D, 'warehouse'))];
     }
@@ -572,7 +607,7 @@
     if (r === 'legal') {
       var g = L.legal;
       out = '<div class="live-stats">' + stat('OPEN MATTERS', g.open_matters, 'anonymized') + stat('EVIDENCE FILES', g.evidence_files_archived, 'archived privately') + stat('COUNSEL', g.counsel_assigned ? 'ASSIGNED' : 'UNASSIGNED', 'AJ to assign') + stat('HANDOFF BRIEF', 'READY', esc(g.counsel_brief)) + '</div>' +
-        '<p class="live-note">' + esc(g.status) + ' · ' + esc(g.gate) + '. Matter identifiers stay in private AJOS.</p>';
+        '<p class="live-note">' + esc(g.status) + '. Approval policy: ' + esc(g.gate) + ' — an instruction AJ’s bots follow, not something this site enforces. Matter identifiers stay in private AJOS.</p>';
       return [card('LIVE', 'Legal lane · AJOS', 'LIVE', out), card('DECIDE', 'Open legal decisions', '', decisionsHTML(D, 'legal'))];
     }
     if (r === 'network') {
@@ -584,8 +619,8 @@
     }
     if (r === 'social') {
       var s = L.social;
-      out = '<div class="live-stats">' + stat('ISOLATED', s.isolated ? 'YES' : 'NO') + stat('PUBLISHED METRICS', s.published_metrics) + '</div><p class="live-note">' + esc(s.status) + '. ' + esc(s.rule) + '.</p>';
-      return [card('LIVE', 'Social lane · isolation status', 'LIVE', out)];
+      out = '<div class="live-stats">' + stat('LANE SEPARATION', 'INSTRUCTION-ONLY', 'not technically enforced') + stat('PUBLISHED METRICS', s.published_metrics, 'nothing from this lane is in the feed') + '</div><p class="live-note">' + esc(s.status) + '. ' + esc(s.rule) + '. Member connectors are shared across AJ’s bots, so this separation is a rule the bots follow, not an access control.</p>';
+      return [card('LIVE', 'Social lane · separation status', 'LIVE', out)];
     }
     return [];
   }
@@ -611,11 +646,11 @@
     var main = $('#main'); if (!main) return;
     var sec = el('section', { class: 'wrap live-sec' + (route === 'home' ? ' home-live' : ''), 'data-live-panel': '', 'aria-label': 'Live AJOS telemetry' });
     if (!liveData) {
-      sec.innerHTML = '<div class="live-head"><h2>Live AJOS <span class="serif">telemetry.</span></h2></div><article class="card"><p class="live-note">Live feed could not be loaded' + (liveErr ? ' (' + esc(liveErr.message) + ')' : '') + '. The interactive demo below still works.</p></article>';
+      sec.innerHTML = '<div class="live-head"><h2>Live AJOS <span class="serif">telemetry.</span></h2></div><article class="card live-err" role="alert"><div class="card-head"><div class="card-title"><span class="ix">ERROR</span>Live feed unavailable</div>' + pv('blocked', 'FEED ERROR') + '</div><p class="live-note">The live AJOS feed could not be loaded' + (liveErr ? ' (' + esc(liveErr.message) + ')' : '') + '. Nothing from AJOS is shown rather than guessing. Demo sections below are illustrative only.</p><button type="button" class="btn btn-sm btn-primary" data-live-retry>Retry live feed</button></article>';
     } else {
       var D = liveData, S = D.summary;
       if (route === 'home') {
-        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live AJOS · synced ' + esc(D.updated_at_label) + '</p><h2>AJ’s real operating picture. <span class="serif">Sanitized.</span></h2></div><span class="live-stamp mono">LAST AJOS ACTIVITY · ' + esc(String(D.last_ajos_activity_et || '—')).toUpperCase() + '</span></div>' +
+        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow">' + liveBadge(D) + '</p><h2>Operating telemetry. <span class="serif">Sanitized.</span></h2></div><span class="live-stamp mono">LAST AJOS ACTIVITY · ' + esc(String(D.last_ajos_activity_et || '—')).toUpperCase() + '</span></div>' +
           '<div class="live-kpis">' +
           kpi('SPECIALIST AGENTS', S.specialist_agents_live, 'one per lane · live') +
           kpi('ACTIVE ROUTINES', S.active_routines, 'scheduled across the week') +
@@ -627,17 +662,18 @@
           kpi('PRIVATE ARCHIVE', S.private_archive_pdfs, 'PDFs') +
           kpi('OPEN TO DO', S.todo_open_remaining, 'remaining after pass 1') +
           kpi('LEDGER RUNS', D.ops.ledger_runs, D.ops.ledger_ok + ' ok · ' + D.ops.ledger_partial + ' partial · ' + D.ops.ledger_blocked + ' blocked') +
-          '</div><div class="live-grid">' + card('DECIDE', 'Open decisions for AJ', D.open_decisions.length + ' OPEN', decisionsHTML(D)) + card('ROUTINES', 'Routine status', S.active_routines + ' ACTIVE', routinesHTML(D)) + '</div>' + driveBar(D, 'home', 'PRIVATE VAULT & DRIVE QUICK-OPEN');
+          '</div><div class="live-grid">' + card('ROUTINES', 'Routine status', 'LIVE', routinesHTML(D)) + '</div>' + driveBar(D, 'home', 'PRIVATE VAULT & DRIVE QUICK-OPEN');
       } else {
         var parts = laneLive(D, route);
         var BAR_TITLES = { 'chaos-capital': ['chaos_capital', 'GOOGLE DRIVE DATA ROOMS (OWNER LOGIN REQUIRED)'], warehouse: ['warehouse', 'LIVE OPERATIONS SOURCES'], legal: ['legal', 'PRIVATE EVIDENCE VAULT'] };
         var bt = BAR_TITLES[route];
-        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live AJOS · synced ' + esc(D.updated_at_label) + '</p><h2>Live lane <span class="serif">telemetry.</span></h2></div><span class="live-privacy mono">SANITIZED · NO THIRD-PARTY DATA</span></div>' + (bt ? driveBar(D, bt[0], bt[1]) : '') + '<div class="live-grid' + (parts.length < 2 ? ' one' : '') + '">' + parts.join('') + '</div>';
+        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow">' + liveBadge(D) + '</p><h2>Live lane <span class="serif">telemetry.</span></h2></div><span class="live-privacy mono">SANITIZED · NO THIRD-PARTY DATA</span></div>' + (bt ? driveBar(D, bt[0], bt[1]) : '') + '<div class="live-grid' + (parts.length < 2 ? ' one' : '') + '">' + parts.join('') + '</div>';
       }
     }
     var anchor = route === 'home' ? $('.home-bento', main) : $('.page-hero', main);
-    if (anchor && route === 'home') main.insertBefore(sec, anchor); else if (anchor) anchor.insertAdjacentElement('afterend', sec); else main.insertBefore(sec, main.firstChild);
+    if (anchor && route === 'home') main.insertBefore(sec, anchor); else if (anchor) anchor.insertAdjacentElement('afterend', sec); else if (route === 'wellness' && $('#wellnessApp')) $('#wellnessApp').insertAdjacentElement('afterend', sec); else main.insertBefore(sec, main.firstChild);
     sec.addEventListener('click', function (e) {
+      if (e.target.closest('[data-live-retry]')) { applyMode('live', true); return; }
       var b = e.target.closest('[data-dec]'); if (!b) return;
       var done = load('ajw-live-decisions', {}); var id = b.getAttribute('data-dec'); done[id] = !done[id]; save('ajw-live-decisions', done);
       renderLive();
@@ -664,7 +700,7 @@
       'chaos-capital': S.data_rooms_active + ' active rooms · ' + S.wave5_candidates_pending + ' Wave 5 pending',
       legal: L.legal.open_matters + ' open matter · ' + L.legal.evidence_files_archived + ' evidence files',
       network: S.network_contacts_indexed + ' contacts · ' + L.network.tiers_unassigned + ' untiered',
-      social: 'Lane isolated · nothing published'
+      social: 'Separate lane · nothing published'
     };
     $$('[data-lane-metric]').forEach(function (s) { var id = s.getAttribute('data-lane-metric'); if (M[id]) { remember(s, 'text'); s.textContent = M[id]; } });
   }
@@ -673,8 +709,9 @@
   function applyMode(m, announce) {
     if (m === 'live') {
       setRibbon('live');
+      renderLoading();
       fetchLive().then(function () { if (sget() !== 'live') return; setRibbon('live'); renderLive(); if (announce) toast('LIVE AJOS', liveData ? 'Synced ' + (liveData.updated_at_label || '') : 'Live feed unavailable'); });
-    } else { removeLive(); setRibbon('demo'); if (announce) toast('INVESTOR DEMO', 'Sanitized sample view'); }
+    } else { removeLive(); liveStatus = 'off'; emitLive(); setRibbon('demo'); if (announce) toast('INVESTOR DEMO', 'Sanitized sample view'); }
   }
 
   /* command palette: portal controls */

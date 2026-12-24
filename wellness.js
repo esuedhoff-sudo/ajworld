@@ -159,10 +159,17 @@
   if (/^#(weekly|monthly|yearly|today)$/.test(location.hash)) ui.view = location.hash.slice(1);
   var FILTERS = [['all', 'All'], ['core', 'Core 5'], ['sched', 'Scheduled'], ['quota', 'Weekly Quotas']];
 
+  function srcBadge(B) {
+    var T = window.AJWT, L = window.AJW_LIVE;
+    if (!T) return '';
+    if (!B.live) return T.pv('demo', 'DEMO · SAMPLE DATA');
+    var feed = L && L.data;
+    return (feed ? T.liveBadge(feed) : T.pv('unverified', 'LIVE FEED NOT LOADED')) + (previewCount() ? ' ' + T.pv('local', 'LOCAL PREVIEW · ' + previewCount() + ' day(s)') : '');
+  }
   function srcNote(B) {
     if (B.live) {
       var pc = previewCount();
-      return '<div class="wk-note" data-wk-note><span class="mono wk-note-tag">LIVE AJOS</span><span>Check-marks you tap here are a <b>local preview in this browser only</b>. To save permanently, tell Grok Bot e.g. <b>“log today: workout, diet, supplements”</b>; it writes AJOS and refreshes ajworld.ai.' + (pc ? ' <button type="button" class="wk-link" data-wk-clear>Clear ' + pc + ' local preview day' + (pc > 1 ? 's' : '') + '</button>' : '') + '</span></div>';
+      return '<div class="wk-note" data-wk-note><span class="mono wk-note-tag">LIVE AJOS</span><span>Source: AJOS wellness log via the sanitized live feed. Check-marks you tap here are a <b>local preview in this browser only</b> (Undo available) — production saves from this site are <b>blocked</b> until an authenticated backend exists. To save for real, use <b>Copy for Grok Bot</b> or tell Grok Bot e.g. <b>“log today: workout, diet, supplements”</b>.' + (pc ? ' <button type="button" class="wk-link" data-wk-clear>Clear ' + pc + ' local preview day' + (pc > 1 ? 's' : '') + '</button>' : '') + '</span></div>';
     }
     return '<div class="wk-note" data-wk-note><span class="mono wk-note-tag">INVESTOR DEMO</span><span>Illustrative 90-day sample history. Check-marks are saved in this browser only.</span></div>';
   }
@@ -358,7 +365,7 @@
       return;
     }
     var V = [['today', 'Today'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly']];
-    var h = '<div class="wk-views" role="tablist" aria-label="Wellness views">' + V.map(function (v) { return '<button type="button" role="tab" class="wk-view" data-wk-view="' + v[0] + '" aria-selected="' + (ui.view === v[0]) + '">' + v[1] + '</button>'; }).join('') + '<span class="wk-src mono">' + (B.live ? 'LIVE AJOS · YOUR LOG' : 'DEMO · SAMPLE DATA') + '</span></div>';
+    var h = '<div class="wk-viewbar"><div class="wk-views" role="tablist" aria-label="Wellness views" data-wk-tablist>' + V.map(function (v) { var on = ui.view === v[0]; return '<button type="button" role="tab" class="wk-view" id="wkv-' + v[0] + '" data-wk-view="' + v[0] + '" aria-selected="' + on + '" aria-controls="wk-panel" tabindex="' + (on ? '0' : '-1') + '">' + v[1] + '</button>'; }).join('') + '</div>' + srcBadge(B) + '</div><div id="wk-panel" role="tabpanel" aria-labelledby="wkv-' + ui.view + '">';
     var R;
     if (ui.view === 'today') {
       h += viewToday(M, B);
@@ -369,7 +376,7 @@
     } else {
       R = rangeInfo(B);
       var atNow = (ui.view === 'weekly' ? ui.wk : ui.view === 'monthly' ? ui.mo : ui.yr) >= 0;
-      h += '<div class="wk-range"><div class="wk-ul" role="tablist">' + [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly']].map(function (v) { return '<button type="button" role="tab" data-wk-view="' + v[0] + '" aria-selected="' + (ui.view === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
+      h += '<div class="wk-range">' + /* duplicate Weekly/Monthly/Yearly selector removed: the single view bar above is the only view switch */
         '<div class="wk-step"><button type="button" class="wk-nav" data-wk-range="-1" aria-label="Previous">‹</button><span class="mono">' + esc(R.label) + '</span><button type="button" class="wk-nav" data-wk-range="1" aria-label="Next"' + (atNow ? ' disabled' : '') + '>›</button></div>' +
         '<div class="wk-filterwrap"><button type="button" class="wk-filter" data-wk-menu aria-expanded="' + ui.menu + '">' + esc(FILTERS.filter(function (f) { return f[0] === ui.filter; })[0][1]) + ' <span aria-hidden="true">∨</span></button>' +
         (ui.menu ? '<div class="wk-menu right" role="menu">' + FILTERS.map(function (f) { return '<button type="button" role="menuitemradio" aria-checked="' + (ui.filter === f[0]) + '" data-wk-filter="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>' : '') + '</div></div>';
@@ -386,8 +393,14 @@
     }
     h += gameBlock(M, B);
     h += srcNote(B);
-    h += '<section class="wk-protocol"><b>Low-Energy Mode:</b> on low-capacity days the streak is protected. Hitting the day’s minimum keeps it alive, and nothing here uses guilt language.</section>';
+    h += '<section class="wk-protocol"><b>Low-Energy Mode:</b> on low-capacity days the streak is protected. Hitting the day’s minimum keeps it alive, and nothing here uses guilt language.</section></div>';
+    var fv = d.activeElement && d.activeElement.getAttribute && d.activeElement.getAttribute('data-wk-view');
+    var ft = d.activeElement && d.activeElement.getAttribute && d.activeElement.getAttribute('data-wk-toggle');
+    var fd = d.activeElement && d.activeElement.getAttribute && d.activeElement.getAttribute('data-wk-date');
     host.innerHTML = h;
+    /* keep keyboard focus stable across re-renders */
+    var keep = fv ? $('[data-wk-view="' + fv + '"]', host) : ft ? $('[data-wk-toggle="' + ft + '"][data-wk-date="' + fd + '"]', host) : null;
+    if (keep) keep.focus();
   }
   function isSelToday(sel, B) { return sel === B.today; }
   function yearHeat(M, B, R) {
@@ -408,7 +421,7 @@
   function renderHome() {
     var host = $('[data-home-kpi]'); if (!host) return;
     var B = baseData();
-    var tag = $('[data-hk-tag]'); if (tag) tag.textContent = B.live ? 'LIVE AJOS' : 'DEMO · SAMPLE';
+    var tag = $('[data-hk-tag]'); if (tag) { tag.className = 'pv ' + (B.live ? 'pv-live' : 'pv-demo') + ' mono'; tag.innerHTML = '<span class="pv-ic" aria-hidden="true">' + (B.live ? '●' : '◇') + '</span>' + (B.live ? 'LIVE AJOS LOG · TAPS = LOCAL PREVIEW' : 'DEMO · SAMPLE'); }
     if (B.live && liveState !== 'ok') { host.innerHTML = '<p class="dim" style="font-size:13px">' + (liveState === 'err' ? 'Live wellness feed unavailable.' : 'Loading today’s check-marks…') + '</p>'; if (liveState === 'idle') fetchLive(); return; }
     var M = merged(B), r = M[B.today], n = coreDone(r), st = streaks(M, B), mo = rates(M, B.today.slice(0, 7) + '-01', B.today), r30 = rates(M, add(B.today, -29), B.today), tier = tierOf(r30.overall);
     var h = '<div class="hk-main">' + ringSvg(96, 40, (n || 0) / 5, 'sm', (n || 0) + '/5', 'TODAY') + '<div class="hk-list">' +
@@ -444,11 +457,19 @@
       P[ds] = Object.assign({}, P[ds] || {});
       if (!P[ds]._seeded) { var base = B.days[ds] || {}; CORE_IDS.concat(['shot_test'], QUOTA.map(function (q) { return q.id; })).forEach(function (x) { if (P[ds][x] == null && base[x] != null) P[ds][x] = base[x] === true; }); P[ds]._seeded = true; }
       P[ds][id] = !cur;
-      lsSet(pkey(), P); render(); return;
+      var before = preview(), after = P, nm = (CORE.concat(SCHED, QUOTA).filter(function (h) { return h.id === id; })[0] || { name: id }).name;
+      var dayAfter = Object.assign({}, M[ds] || {}, after[ds]);
+      var doneNames = CORE.filter(function (c) { return dayAfter[c.id] === true; }).map(function (c) { return c.short.toLowerCase(); });
+      var copyText = 'log ' + (ds === todayET() ? 'today' : ds) + ': ' + (doneNames.length ? doneNames.join(', ') : 'nothing done yet');
+      var apply = function () { lsSet(pkey(), after); render(); }, revert = function () { lsSet(pkey(), Object.keys(before).length ? before : null); render(); };
+      if (window.AJWPersist) window.AJWPersist.commit({ kind: 'wellness', label: nm + ' ' + (cur ? 'unchecked' : 'checked') + ' for ' + fmtMD(ds), record: { date: ds, kpi: id, value: !cur }, apply: apply, revert: revert, copyText: copyText });
+      else apply();
+      return;
     }
   });
   d.addEventListener('ajw:mode', function () { if (mode() === 'live' && liveState !== 'ok') fetchLive(); render(); });
   window.addEventListener('storage', render);
+  d.addEventListener('ajw:live', function () { setTimeout(render, 0); });
   if (mode() === 'live') fetchLive();
   render();
 })();

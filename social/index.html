@@ -4,13 +4,13 @@
 <script>try{var _m=sessionStorage.getItem("ajworld_mode");if(_m!=="live"&&_m!=="demo")document.documentElement.classList.add("ajw-locked")}catch(e){document.documentElement.classList.add("ajw-locked")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Social — Isolated Lane — AJ World</title>
-<meta name="description" content="An isolated social lane with a privacy lock, energy budget, outing cadence planner and boundary rules. Illustrative only.">
+<title>Social — Separate Lane — AJ World</title>
+<meta name="description" content="A separate social lane with an on-screen privacy mask, energy budget, outing cadence planner and boundary rules. Illustrative only.">
 <meta name="theme-color" content="#07080B">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="AJ World">
-<meta property="og:title" content="Social — Isolated Lane — AJ World">
-<meta property="og:description" content="An isolated social lane with a privacy lock, energy budget, outing cadence planner and boundary rules. Illustrative only.">
+<meta property="og:title" content="Social — Separate Lane — AJ World">
+<meta property="og:description" content="A separate social lane with an on-screen privacy mask, energy budget, outing cadence planner and boundary rules. Illustrative only.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ajworld.ai/social/">
 <meta property="og:image" content="https://ajworld.ai/og-card.png">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AJ World — one human, six lanes. Founder life &amp; empire operating system.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Social — Isolated Lane — AJ World">
-<meta name="twitter:description" content="An isolated social lane with a privacy lock, energy budget, outing cadence planner and boundary rules. Illustrative only.">
+<meta name="twitter:title" content="Social — Separate Lane — AJ World">
+<meta name="twitter:description" content="A separate social lane with an on-screen privacy mask, energy budget, outing cadence planner and boundary rules. Illustrative only.">
 <meta name="twitter:image" content="https://ajworld.ai/og-card.png">
 <link rel="canonical" href="https://ajworld.ai/social/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38h18' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
+<script src="/persist.js" defer></script>
+<script src="/truth.js" defer></script>
 </head>
 <body data-route="social">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,15 +39,15 @@
 <main id="main">
 
 <section class="wrap page-hero">
-  <div class="iso-bar"><span class="iso-tag mono"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ISOLATED LANE · ZERO BUSINESS OVERLAP</span>
+  <div class="iso-bar"><span class="iso-tag mono"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>SEPARATE LANE · INSTRUCTION-ONLY ISOLATION</span>
   <button type="button" class="lock-toggle" data-lane-lock aria-pressed="false"><span class="lt-track"><i></i></span><span data-lock-label>Privacy Lock: Off</span></button></div>
   <p class="eyebrow" style="margin-top:28px"><span class="pulse" aria-hidden="true"></span>Lane 06 · Social &amp; Dating</p>
   <h1>A full life,<br><span class="serif">on its own terms.</span></h1>
-  <p class="lede">Social energy is budgeted like any other resource — and kept in a sealed lane. One click locks and masks this whole lane when the screen is shared.</p>
-  <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Social & Dating — Isolated<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Runs in a sealed lane: nothing here flows into business views, and none of it is public. This public shell runs on illustrative demo data.</div></div><span class="agent-live mono"><i></i>PRIVATE FEED · DEMO VIEW</span></div></div>
+  <p class="lede">Social energy is budgeted like any other resource — and kept in a separate lane. One click blurs and masks this lane on screen for screen-sharing — presentation only; it does not change data access. Member connectors are shared across AJ’s bots, so lane separation is an instruction, not an enforced boundary.</p>
+  <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Social & Dating — Separate lane<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Runs in a separate lane by instruction: the bots are told to keep it out of business views, and none of it is public. Connectors are shared, so this is not technically enforced. This public shell runs on illustrative demo data.</div></div><span class="agent-live mono"><i></i>PRIVATE FEED · DEMO VIEW</span></div></div>
 </section>
 <section class="wrap section lane-content" style="padding-top:48px">
-  <div class="lane-mask" aria-hidden="true"><div><div class="lock-ic" style="margin:0 auto 14px"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><b>Lane locked for screen-share</b><span class="mono">ISOLATED · MASKED · UNLOCK WITH THE TOGGLE ABOVE</span></div></div>
+  <div class="lane-mask" aria-hidden="true"><div><div class="lock-ic" style="margin:0 auto 14px"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><b>Lane locked for screen-share</b><span class="mono">MASKED ON SCREEN ONLY · DATA ACCESS UNCHANGED · UNLOCK WITH THE TOGGLE ABOVE</span></div></div>
   <div class="social-grid lane-body">
     <article class="card spot">
       <div class="card-head"><div class="card-title"><span class="ix">ENERGY</span>Social energy budget</div><button type="button" class="chip" data-soc-reset>↺ Reset</button></div>
@@ -62,7 +64,7 @@
       <div class="card-head"><div class="card-title"><span class="ix">RULES</span>Boundary rules</div></div>
       <ul class="bp-list">
         <li>Nothing from this lane ever flows into business, legal or warehouse views.</li>
-        <li>No names or logs leave the private layer — this page is illustrative only.</li>
+        <li>This page is illustrative only. Keeping names and logs out of other lanes is a rule AJ’s bots follow; connectors are shared, so it is not technically enforced.</li>
         <li>Phones away at dinner. Presence over posting.</li>
         <li>Low-Energy days cap plans at one easy outing.</li>
         <li>Sunday is a reset night by default.</li>

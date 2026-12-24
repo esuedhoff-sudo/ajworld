@@ -29,7 +29,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
+<script src="/persist.js" defer></script>
 <script src="/warehouse-tickets.js" defer></script>
+<script src="/truth.js" defer></script>
 </head>
 <body data-route="warehouse">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,10 +54,10 @@
       <pre class="wc-pre mono" data-wc-text></pre>
       <div class="wc-actions">
         <button type="button" class="btn btn-primary btn-sm" data-wc-copy>⧉ Copy for Grok Bot / Warehouse Ops Bot</button>
-        <a class="btn btn-ghost btn-sm" data-wc-sheet href="https://docs.google.com/spreadsheets/d/1QMX4mrj7jwnqGhb8K0Yaq71rplBUF2byn_EdoZLoctI/edit" target="_blank" rel="noopener noreferrer" hidden>↗ Open Live Larry Sheet</a>
+        <a class="btn btn-ghost btn-sm" data-wc-sheet href="https://docs.google.com/spreadsheets/d/1QMX4mrj7jwnqGhb8K0Yaq71rplBUF2byn_EdoZLoctI/edit" target="_blank" rel="noopener noreferrer" hidden>↗ Open live Warehouse Sheet</a>
       </div>
     </div>
-    <p class="wc-note" data-wc-note>Adding a ticket here only puts it on this browser’s board preview. Nothing is written to the Warehouse board from this page. To save a real ticket, copy it and paste it into Grok Bot chat, where the Warehouse Ops Bot writes the row to the live Larry board.</p>
+    <p class="wc-note" data-wc-note>Adding a ticket here only puts it on this browser’s board preview. Nothing is written to the Warehouse board from this page. To save a real ticket, copy it and paste it into Grok Bot chat, where the Warehouse Ops Bot writes the row to the shared Warehouse board.</p>
   </article>
 </section>
 <section class="wrap page-hero">
@@ -86,7 +88,7 @@
     <div class="progress"><div class="progress-track" role="progressbar" aria-label="Board completion"><i data-prog-fill></i></div><span class="mono" data-prog-txt>—</span></div>
     <div class="board" data-board></div>
   </div>
-  <p class="dim mono" style="font-size:11px;margin-top:14px">SAMPLE TASKS · PLACEHOLDER OPERATORS · NOTHING IS SAVED TO A SERVER</p>
+  <p class="dim mono" style="font-size:12px;margin-top:14px">SAMPLE TASKS · PLACEHOLDER OPERATORS · NOTHING IS SAVED TO A SERVER</p>
 </section>
 </main>
 <footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA</span><nav aria-label="Footer"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>

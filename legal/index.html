@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Legal & Equity — AJ World</title>
-<meta name="description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator. Illustrative only.">
+<meta name="description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator (demo only). Illustrative only.">
 <meta name="theme-color" content="#07080B">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="AJ World">
 <meta property="og:title" content="Legal & Equity — AJ World">
-<meta property="og:description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator. Illustrative only.">
+<meta property="og:description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator (demo only). Illustrative only.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ajworld.ai/legal/">
 <meta property="og:image" content="https://ajworld.ai/og-card.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="AJ World — one human, six lanes. Founder life &amp; empire operating system.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Legal & Equity — AJ World">
-<meta name="twitter:description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator. Illustrative only.">
+<meta name="twitter:description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator (demo only). Illustrative only.">
 <meta name="twitter:image" content="https://ajworld.ai/og-card.png">
 <link rel="canonical" href="https://ajworld.ai/legal/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38h18' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
+<script src="/persist.js" defer></script>
+<script src="/truth.js" defer></script>
 </head>
 <body data-route="legal">
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +41,7 @@
 <section class="wrap page-hero">
   <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Lane 04 · Legal &amp; Equity</p>
   <h1>Counsel-ready.<br><span class="serif">Before it’s urgent.</span></h1>
-  <p class="lede">Anonymized matters with an evidence-readiness checklist you can toggle, plus the approval gate that stops any external send, transfer or signature until AJ signs off.</p>
+  <p class="lede">Anonymized matters with an evidence-readiness checklist you can toggle, plus a teaching simulator of AJ’s approval rule (demo only — it does not stop, send or sign anything; real approvals are a rule AJ’s bots follow).</p>
   <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Legal & Equity<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Assembles evidence and deadlines privately and hands AJ a counsel-ready readiness score. This public shell runs on illustrative demo data.</div></div><span class="agent-live mono"><i></i>PRIVATE FEED · DEMO VIEW</span></div></div>
 </section>
 <section class="wrap section" id="matters" style="padding-top:48px">
@@ -55,7 +57,7 @@
 </section>
 
 <section class="wrap section" id="gate">
-  <div class="section-head"><h2>Approval Gate <span class="serif">Simulator.</span></h2><p>Pick an action and run it. T2 — external sends, transfers, signatures, new accounts — holds at “Awaiting AJ” until approved or denied.</p></div>
+  <div class="section-head"><h2>Approval Gate <span class="serif">Simulator</span> <span class="sim-tag mono">(Demo Only)</span></h2><p>Pick an action and run it. T2 — external sends, transfers, signatures, new accounts — holds at “Awaiting AJ” until approved or denied.</p></div>
   <div class="sim">
     <div class="sim-actions" data-sim-actions aria-label="Choose an action"></div>
     <div class="card spot" data-sim>
