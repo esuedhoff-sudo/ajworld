@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{var _m=sessionStorage.getItem("ajworld_mode");if(_m!=="live"&&_m!=="demo")document.documentElement.classList.add("ajw-locked")}catch(e){document.documentElement.classList.add("ajw-locked")}</script>
+<script>try{var _m=sessionStorage.getItem("ajworld_mode");if(_m!=="live")document.documentElement.classList.add("ajw-locked")}catch(e){document.documentElement.classList.add("ajw-locked")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Warehouse Ops — AJ World</title>
-<meta name="description" content="Interactive warehouse operator board: kanban and list, status moves, priority and Low-Energy focus filters. Sample tasks only.">
+<meta name="description" content="Live warehouse operator board: tickets WH-001 to WH-004 from the shared Warehouse Sheet, with owner, priority and due date.">
 <meta name="theme-color" content="#07080B">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="AJ World">
 <meta property="og:title" content="Warehouse Ops — AJ World">
-<meta property="og:description" content="Interactive warehouse operator board: kanban and list, status moves, priority and Low-Energy focus filters. Sample tasks only.">
+<meta property="og:description" content="Live warehouse operator board: tickets WH-001 to WH-004 from the shared Warehouse Sheet, with owner, priority and due date.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ajworld.ai/warehouse/">
 <meta property="og:image" content="https://ajworld.ai/og-card.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="AJ World — one human, six lanes. Founder life &amp; empire operating system.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Warehouse Ops — AJ World">
-<meta name="twitter:description" content="Interactive warehouse operator board: kanban and list, status moves, priority and Low-Energy focus filters. Sample tasks only.">
+<meta name="twitter:description" content="Live warehouse operator board: tickets WH-001 to WH-004 from the shared Warehouse Sheet, with owner, priority and due date.">
 <meta name="twitter:image" content="https://ajworld.ai/og-card.png">
 <link rel="canonical" href="https://ajworld.ai/warehouse/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38h18' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -30,67 +30,23 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
 <script src="/persist.js" defer></script>
-<script src="/warehouse-tickets.js" defer></script>
 <script src="/truth.js" defer></script>
 </head>
 <body data-route="warehouse">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hud" id="top"><div class="hud-inner"><a class="brand" href="/" aria-label="AJ World — AJ"><span class="brand-mark"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="brand-word">AJ<em>World</em></span><span class="brand-tag mono">AJOS 2.0</span></a><nav class="hud-nav" aria-label="AJ’s lanes"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/" aria-current="page">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><div class="hud-right"><div class="hud-clock mono" title="Miami · Eastern Time"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" title="Daily Execution Rhythm · position in today’s operating cycle"><span class="lbl mono">RHYTHM</span><span class="rhythm-track" aria-hidden="true"><i data-rhythm-fill></i></span><span class="mono" data-rhythm-phase>—</span></div><button type="button" class="mode-pill mono" data-mode-toggle aria-pressed="false" aria-label="Toggle Low-Energy Mode"><span class="mode-dot" aria-hidden="true"></span><span data-mode-label>FULL CAPACITY</span><span data-mode-short>FULL</span></button><button type="button" class="cmdk-btn" data-cmdk-open aria-label="Open command palette"><span class="mono" data-cmdk-key>⌘K</span><span class="cmdk-txt">Command</span></button><button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button></div></div><div class="mobile-menu" id="mobileMenu" hidden><nav aria-label="Mobile"><a href="/"><span>AJ</span><span class="mono">00</span></a><a href="/wellness/"><span>Wellness</span><span class="mono">01</span></a><a href="/warehouse/" aria-current="page"><span>Warehouse</span><span class="mono">02</span></a><a href="/chaos-capital/"><span>Chaos Capital</span><span class="mono">03</span></a><a href="/legal/"><span>Legal</span><span class="mono">04</span></a><a href="/network/"><span>Network</span><span class="mono">05</span></a><a href="/social/"><span>Social</span><span class="mono">06</span></a></nav><div class="mobile-hud"><div class="hud-clock mono" style="display:flex"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" style="display:flex"><span class="lbl mono">RHYTHM</span><span class="mono" data-rhythm-phase>—</span></div></div></div></header>
-<div class="demo-ribbon mono" role="note"><span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. Live data stays private.</span></span></div>
+<div class="demo-ribbon live-ribbon mono" role="status"><span class="tag">LIVE AJOS</span><span>AJ’s own operational counts<span class="txt-long"> · sanitized: no third-party names, contacts, legal or deal identifiers.</span></span></div>
 <main id="main">
 
-<section class="wrap section wh-compose-sec" id="addTicket" style="padding-top:28px">
-  <article class="card spot wh-compose">
-    <div class="card-head"><div class="card-title"><span class="ix">NEW</span>Add New Ticket</div><span class="demo-tag" data-wc-tag>LOCAL PREVIEW</span></div>
-    <form class="wc-form" data-wc-form autocomplete="off">
-      <label class="wc-f wc-title"><span>Title</span><input name="title" type="text" maxlength="140" required placeholder="e.g. Restock pallet wrap before Friday"></label>
-      <label class="wc-f"><span>Priority</span><select name="prio"><option value="P1">P1 · urgent</option><option value="P2" selected>P2 · normal</option><option value="P3">P3 · low</option></select></label>
-      <label class="wc-f"><span>Due Date</span><input name="due" type="date"></label>
-      <label class="wc-f wc-notes"><span>Notes</span><textarea name="notes" rows="2" maxlength="500" placeholder="Details, owner, anything the operator needs"></textarea></label>
-      <div class="wc-actions"><button type="submit" class="btn btn-primary btn-sm">+ Add to board preview</button></div>
-    </form>
-    <div class="wc-out" data-wc-out hidden>
-      <div class="wc-out-h mono">COPY THIS INTO GROK BOT CHAT TO WRITE THE REAL TICKET</div>
-      <pre class="wc-pre mono" data-wc-text></pre>
-      <div class="wc-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-wc-copy>⧉ Copy for Grok Bot / Warehouse Ops Bot</button>
-        <a class="btn btn-ghost btn-sm" data-wc-sheet href="https://docs.google.com/spreadsheets/d/1QMX4mrj7jwnqGhb8K0Yaq71rplBUF2byn_EdoZLoctI/edit" target="_blank" rel="noopener noreferrer" hidden>↗ Open live Warehouse Sheet</a>
-      </div>
-    </div>
-    <p class="wc-note" data-wc-note>Adding a ticket here only puts it on this browser’s board preview. Nothing is written to the Warehouse board from this page. To save a real ticket, copy it and paste it into Grok Bot chat, where the Warehouse Ops Bot writes the row to the shared Warehouse board.</p>
-  </article>
-</section>
 <section class="wrap page-hero">
   <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Lane 02 · Warehouse Ops</p>
   <h1>Every task owned.<br><span class="serif">Every dock clear.</span></h1>
-  <p class="lede">The operator board for the warehouse: clear owners, clear priorities, one-click status. Sample tasks and placeholder operators only — state stays in your browser.</p>
-  <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Warehouse Ops<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Drains operator updates one-way from the shared board into AJ’s ops view — one owner per task. This public shell runs on illustrative demo data.</div></div><span class="agent-live mono"><i></i>PRIVATE FEED · DEMO VIEW</span></div></div>
+  <p class="lede">The live operator board for the warehouse: every ticket on the shared Warehouse Sheet, with its owner, priority and due date.</p>
+  <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Warehouse Ops<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Drains operator updates one-way from the shared board into AJ’s ops view — one owner per task.</div></div><span class="agent-live mono"><i></i>LIVE FEED · SHARED SHEET</span></div></div>
 </section>
 
-<section class="wrap section" style="padding-top:48px">
-  <div class="ops-stats">
-    <div class="card stat"><div class="k">TO-DO</div><div class="v" data-stat="todo">0</div></div>
-    <div class="card stat"><div class="k">IN PROGRESS</div><div class="v" data-stat="doing" style="color:var(--accent)">0</div></div>
-    <div class="card stat"><div class="k">DONE</div><div class="v" data-stat="done" style="color:var(--sig)">0</div></div>
-    <div class="card stat"><div class="k">COMPLETION</div><div class="v" data-stat="pct">0%</div></div>
-  </div>
-  <div class="card">
-    <div class="ops-bar">
-      <div class="l">
-        <div class="seg" role="group" aria-label="View"><button type="button" data-view="kanban" aria-pressed="true">Kanban</button><button type="button" data-view="list" aria-pressed="false">List</button></div>
-        <div class="seg" role="group" aria-label="Priority filter"><button type="button" data-prio="all" aria-pressed="true">All</button><button type="button" data-prio="P1" aria-pressed="false">P1</button><button type="button" data-prio="P2" aria-pressed="false">P2</button><button type="button" data-prio="P3" aria-pressed="false">P3</button></div>
-      </div>
-      <div class="r">
-        <button type="button" class="chip" data-focus aria-pressed="false">◎ Low-Energy focus</button>
-        <button type="button" class="chip" data-reset>↺ Reset</button>
-      </div>
-    </div>
-    <div class="progress"><div class="progress-track" role="progressbar" aria-label="Board completion"><i data-prog-fill></i></div><span class="mono" data-prog-txt>—</span></div>
-    <div class="board" data-board></div>
-  </div>
-  <p class="dim mono" style="font-size:12px;margin-top:14px">SAMPLE TASKS · PLACEHOLDER OPERATORS · NOTHING IS SAVED TO A SERVER</p>
-</section>
 </main>
-<footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA</span><nav aria-label="Footer"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
+<footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED</span><nav aria-label="Footer"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
+<script src="/ask-aj.js" defer></script>
 </body>
 </html>

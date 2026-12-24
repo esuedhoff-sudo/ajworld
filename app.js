@@ -1,6 +1,5 @@
 /* AJ World · AJOS v2.0 public shell
-   Demo Mode: every metric, task, contact and chart is illustrative.
-   Live Mode: renders the sanitized /data/live.json feed (counts/statuses only; no credentials or private records in this bundle).
+   Live AJOS Mode only (no demo mode): renders the sanitized /data/live.json feed (counts/statuses only; no credentials or private records in this bundle).
    Staging additions (Dec 24 2026): provenance badges, loading/error/stale states, palette scope badges. */
 (function () {
   'use strict';
@@ -9,100 +8,13 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   var route = body.getAttribute('data-route') || 'home';
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  var NS = 'http://www.w3.org/2000/svg';
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function load(k, def) { try { var v = JSON.parse(store(k) || 'null'); return v == null ? clone(def) : v; } catch (e) { return clone(def); } }
   function save(k, v) { store(k, JSON.stringify(v)); }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
   function el(tag, attrs, html) { var n = d.createElement(tag); for (var k in (attrs || {})) n.setAttribute(k, attrs[k]); if (html != null) n.innerHTML = html; return n; }
-  function sv(tag, attrs) { var n = d.createElementNS(NS, tag); for (var k in (attrs || {})) n.setAttribute(k, attrs[k]); return n; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function go(href) { location.href = href; }
-
-  /* ---------- Seed data (illustrative) ---------- */
-  var LANES = [
-    { id: 'wellness', href: '/wellness/', code: 'L1', label: 'WELLNESS', name: 'Wellness & Discipline', agent: 'Agent · Wellness & Discipline', score: 88, prev: 80, cadence: 'Daily · 06:00 ET', desc: 'Training, sleep and recovery are scheduled first and protected like board meetings.' },
-    { id: 'warehouse', href: '/warehouse/', code: 'L2', label: 'WAREHOUSE', name: 'Warehouse Ops', agent: 'Agent · Warehouse Ops', score: 92, prev: 85, cadence: 'Daily · rolling', desc: 'One owner per task, bounded batches and a proof-of-run receipt on every cycle.' },
-    { id: 'chaos-capital', href: '/chaos-capital/', code: 'L3', label: 'CAPITAL', name: 'Chaos Capital', agent: 'Agent · Chaos Capital', score: 81, prev: 74, cadence: 'Weekly · Mon', desc: 'A disciplined pipeline from watchlist to close. Every transfer is a T2 sign-off.' },
-    { id: 'legal', href: '/legal/', code: 'L4', label: 'LEGAL', name: 'Legal & Equity', agent: 'Agent · Legal & Equity', score: 76, prev: 69, cadence: 'Weekly · Thu', desc: 'Matters stay counsel-ready with an evidence checklist and a full approval trail.' },
-    { id: 'network', href: '/network/', code: 'L5', label: 'NETWORK', name: 'Network & Arbitrage', agent: 'Agent · Network & Arbitrage', score: 84, prev: 78, cadence: 'Weekly · Fri', desc: 'Tiered follow-up cadence. Warm touches are drafted and held for AJ’s approval.' },
-    { id: 'social', href: '/social/', code: 'L6', label: 'SOCIAL', name: 'Social & Dating', agent: 'Agent · Social & Dating — Separate lane', score: 79, prev: 72, cadence: 'Weekly · Sun', desc: 'A separate lane (by instruction) with an energy budget and boundaries.' }
-  ];
-  var HABITS = [
-    { id: 'train', t: 'Training', sub: '45 min strength or conditioning', w: 25, nn: true },
-    { id: 'sleep', t: 'Sleep target', sub: '7h 30m in bed, screens off', w: 25, nn: true },
-    { id: 'hydro', t: 'Hydration', sub: '3 L water before 18:00', w: 15 },
-    { id: 'morning', t: 'Morning routine', sub: 'Sunlight · plan · no phone 30 min', w: 20 },
-    { id: 'recovery', t: 'Recovery', sub: 'Mobility, sauna or a long walk', w: 15 }
-  ];
-  var HABIT_SEED = { train: true, morning: true };
-  var WH_SEED = [
-    { id: 1, t: 'Confirm inbound pallet window', p: 'P1', o: 'Operator A', s: 'todo', due: 'Today' },
-    { id: 2, t: 'Cycle count · Aisle 4 (sample)', p: 'P1', o: 'Operator B', s: 'doing', due: 'Today' },
-    { id: 3, t: 'Forklift pre-shift safety check', p: 'P2', o: 'Operator A', s: 'todo', due: 'Thu' },
-    { id: 4, t: 'Reorder packing supplies', p: 'P3', o: 'Operator C', s: 'todo', due: 'Fri' },
-    { id: 5, t: 'Dock door 2 maintenance ticket', p: 'P2', o: 'Operator B', s: 'doing', due: 'Wed' },
-    { id: 6, t: 'Archive last week’s receiving logs', p: 'P3', o: 'Operator C', s: 'done', due: 'Mon' },
-    { id: 7, t: 'Update pick-path map', p: 'P2', o: 'Operator A', s: 'done', due: 'Mon' },
-    { id: 8, t: 'Weekly shrink & damage report', p: 'P1', o: 'Operator B', s: 'todo', due: 'Fri' }
-  ];
-  var ROOM = ['Deck & narrative', 'Financial model', 'Cap table', 'Legal review', 'Reference calls', 'Investment memo'];
-  var STAGES = { active: 'Active Room', diligence: 'Diligence', watchlist: 'Watchlist', closed: 'Closed' };
-  var CC_SEED = [
-    { id: 1, n: 'Entity 01', sec: 'AI Infrastructure', st: 'active', r: [1, 1, 1, 1, 1, 0] },
-    { id: 2, n: 'Entity 02', sec: 'Fintech Rails', st: 'diligence', r: [1, 1, 1, 0, 0, 0] },
-    { id: 3, n: 'Entity 03', sec: 'Climate Hardware', st: 'watchlist', r: [1, 0, 0, 0, 0, 0] },
-    { id: 4, n: 'Entity 04', sec: 'Health Data', st: 'diligence', r: [1, 1, 0, 1, 0, 0] },
-    { id: 5, n: 'Entity 05', sec: 'Logistics Software', st: 'active', r: [1, 1, 1, 1, 0, 1] },
-    { id: 6, n: 'Entity 06', sec: 'Consumer Brands', st: 'closed', r: [1, 1, 1, 1, 1, 1] },
-    { id: 7, n: 'Entity 07', sec: 'Real Assets', st: 'watchlist', r: [1, 1, 0, 0, 0, 0] },
-    { id: 8, n: 'Entity 08', sec: 'Vertical SaaS', st: 'diligence', r: [1, 1, 1, 1, 0, 0] },
-    { id: 9, n: 'Entity 09', sec: 'Developer Tools', st: 'closed', r: [1, 1, 1, 1, 1, 1] },
-    { id: 10, n: 'Entity 10', sec: 'Insurtech', st: 'diligence', r: [1, 0, 1, 0, 0, 0] }
-  ];
-  var CHECK = ['Timeline of events', 'Key documents indexed', 'Correspondence exported', 'Parties & roles list', 'Open questions for counsel', 'Approval log attached'];
-  var LEGAL_SEED = [
-    { id: 'a', t: 'Matter A', k: 'Equity documentation', st: 'Active', c: [1, 1, 0, 1, 0, 1] },
-    { id: 'b', t: 'Matter B', k: 'Commercial agreement review', st: 'Review', c: [1, 0, 1, 0, 0, 0] },
-    { id: 'c', t: 'Matter C', k: 'Vendor dispute (sample)', st: 'Prep', c: [1, 1, 1, 0, 1, 0] },
-    { id: 'd', t: 'Matter D', k: 'IP assignment', st: 'Closing', c: [0, 1, 0, 0, 0, 0] }
-  ];
-  var NET_SEED = { score: 4, c: [
-    { id: 1, t: 'Founder · Miami Seed', tier: 'A', cad: 14, last: 18 },
-    { id: 2, t: 'LP · Family Office', tier: 'A', cad: 30, last: 34 },
-    { id: 3, t: 'Advisor · Fintech', tier: 'A', cad: 21, last: 25 },
-    { id: 4, t: 'Investor · Seed Fund', tier: 'B', cad: 30, last: 31 },
-    { id: 5, t: 'Operator · Logistics', tier: 'B', cad: 30, last: 12 },
-    { id: 6, t: 'Banker · Regional', tier: 'B', cad: 45, last: 20 },
-    { id: 7, t: 'Founder · Climate', tier: 'C', cad: 90, last: 40 },
-    { id: 8, t: 'Peer · Founder Circle', tier: 'C', cad: 60, last: 15 }
-  ], intro: [3, 2, 4, 2] };
-  var ACTS = [['dinner', 'Dinner out', -20], ['event', 'Event / party', -30], ['date', 'Date night', -25], ['friends', 'Gym with friends', -10], ['quiet', 'Quiet night in', 15], ['nature', 'Beach / outdoors', 10]];
-  var SOC_SEED = { a: { dinner: true, quiet: true }, days: [0, 0, 1, 0, 0, 1, 0] };
-
-  /* ---------- Derived lane metrics (read saved demo state) ---------- */
-  function habitScore(st, le) { var done = st || {}; if (le) { var nn = HABITS.filter(function (h) { return h.nn; }); return Math.round(nn.filter(function (h) { return done[h.id]; }).length / nn.length * 100); } return HABITS.reduce(function (a, h) { return a + (done[h.id] ? h.w : 0); }, 0); }
-  function roomPct(e) { return Math.round(e.r.reduce(function (a, b) { return a + b; }, 0) / ROOM.length * 100); }
-  function checkPct(m) { return Math.round(m.c.reduce(function (a, b) { return a + b; }, 0) / CHECK.length * 100); }
-  function socEnergy(s) { var e = 70; ACTS.forEach(function (a) { if (s.a[a[0]]) e += a[2]; }); e += 5 - s.days.reduce(function (a, b) { return a + b; }, 0) * 5; return Math.max(0, Math.min(100, e + 15)); }
-  function laneMetric(id) {
-    var le = isLE();
-    if (id === 'wellness') { var sc = habitScore(load('ajw-habits', HABIT_SEED), le); return 'Discipline ' + sc + (le ? '% · survival mode' : ' · streak ' + (sc >= 70 ? 15 : 14) + 'd'); }
-    if (id === 'warehouse') { var w = load('ajw-wh', WH_SEED); var open = w.filter(function (t) { return t.s !== 'done'; }).length; return open + ' open tasks · ' + Math.round((w.length - open) / w.length * 100) + '% done'; }
-    if (id === 'chaos-capital') { var c = load('ajw-cc', CC_SEED); var cnt = function (s) { return c.filter(function (e) { return e.st === s; }).length; }; return cnt('active') + ' active rooms · ' + cnt('diligence') + ' in diligence'; }
-    if (id === 'legal') { var l = load('ajw-legal', LEGAL_SEED); return 'Counsel readiness ' + Math.round(l.reduce(function (a, m) { return a + checkPct(m); }, 0) / l.length) + '%'; }
-    if (id === 'network') { var n = load('ajw-net', NET_SEED); return n.c.filter(function (x) { return x.last > x.cad; }).length + ' overdue · ' + n.score + '/10 touchpoints'; }
-    if (id === 'social') { return store('ajw-social-lock') === '1' ? 'Masked on screen' : 'Energy ' + socEnergy(load('ajw-social', SOC_SEED)) + '% · demo'; }
-    return '';
-  }
-
-  /* ---------- Toast & tooltip ---------- */
-  var toastEl = el('div', { class: 'toast', role: 'status', 'aria-live': 'polite' }); body.appendChild(toastEl);
-  var toastT;
-  function toast(tag, msg) { toastEl.innerHTML = '<span class="mono">' + esc(tag) + '</span><span>' + esc(msg) + '</span>'; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2200); }
-  var tipEl = el('div', { class: 'tip', role: 'tooltip' }); body.appendChild(tipEl);
-  function tip(html, x, y) { tipEl.innerHTML = html; tipEl.classList.add('on'); var w = tipEl.offsetWidth, h = tipEl.offsetHeight; tipEl.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2)) + 'px'; tipEl.style.top = Math.max(8, y - h - 12) + 'px'; }
-  function untip() { tipEl.classList.remove('on'); }
 
   /* ---------- Operating mode (persisted) ---------- */
   function isLE() { return root.classList.contains('le'); }
@@ -130,67 +42,36 @@
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- Menu, spotlight, reveal ---------- */
+  /* ---------- Mobile menu ---------- */
   var mb = $('[data-menu-toggle]'), mm = $('#mobileMenu');
   if (mb && mm) mb.addEventListener('click', function () { var o = mb.getAttribute('aria-expanded') === 'true'; mb.setAttribute('aria-expanded', String(!o)); mm.hidden = o; mb.setAttribute('aria-label', o ? 'Open menu' : 'Close menu'); });
-  d.addEventListener('pointermove', function (e) { var c = e.target.closest && e.target.closest('.spot'); if (!c) return; var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
 
-  /* ---------- Shared SVG helpers ---------- */
-  function sparkline(host, V, labels, opt) {
-    opt = opt || {}; host.innerHTML = '';
-    var W = 400, H = opt.h || 84, P = 6, max = opt.max || Math.max.apply(null, V) + 2, gid = 'sf' + Math.random().toString(36).slice(2, 7);
-    var xs = V.map(function (_, i) { return P + i * (W - 2 * P) / (V.length - 1); }), ys = V.map(function (v) { return H - P - (v / max) * (H - 2 * P); });
-    var path = xs.map(function (x, i) { return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + ys[i].toFixed(1); }).join(' ');
-    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'spark-svg', preserveAspectRatio: 'none', role: 'img', 'aria-label': opt.label || 'Sparkline, illustrative' });
-    svg.style.height = H + 'px';
-    svg.innerHTML = '<defs><linearGradient id="' + gid + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>';
-    [0.33, 0.66].forEach(function (f) { svg.appendChild(sv('line', { x1: 0, x2: W, y1: H * f, y2: H * f, class: 'sg', 'vector-effect': 'non-scaling-stroke' })); });
-    svg.appendChild(sv('path', { d: path + ' L' + xs[xs.length - 1] + ' ' + H + ' L' + xs[0] + ' ' + H + ' Z', fill: 'url(#' + gid + ')' }));
-    svg.appendChild(sv('path', { d: path, class: 'sl', 'vector-effect': 'non-scaling-stroke' }));
-    var cur = sv('line', { y1: 0, y2: H, class: 'cursor', 'vector-effect': 'non-scaling-stroke' }); svg.appendChild(cur);
-    var dots = xs.map(function (x, i) { var c = sv('ellipse', { cx: x, cy: ys[i], rx: 3, ry: 3, class: 'sp' + (opt.lastOn && i === V.length - 1 ? ' on' : ''), 'vector-effect': 'non-scaling-stroke' }); svg.appendChild(c); return c; });
-    host.appendChild(svg);
-    function fix() { var r = svg.getBoundingClientRect(); if (!r.width) return; dots.forEach(function (c) { c.setAttribute('rx', 3.2 * W / r.width); c.setAttribute('ry', 3.2 * H / r.height); }); }
-    fix(); window.addEventListener('resize', fix);
-    function spot(i) { dots.forEach(function (c, j) { c.classList.toggle('on', j === i || (opt.lastOn && j === V.length - 1)); }); if (i < 0) { cur.classList.remove('on'); return; } cur.setAttribute('x1', xs[i]); cur.setAttribute('x2', xs[i]); cur.classList.add('on'); }
-    svg.addEventListener('mousemove', function (e) { var r = svg.getBoundingClientRect(); var i = Math.round(((e.clientX - r.left) / r.width * W - P) / ((W - 2 * P) / (V.length - 1))); i = Math.max(0, Math.min(V.length - 1, i)); spot(i); tip(esc(labels[i]) + ' · <b>' + V[i] + (opt.unit || '') + '</b> · demo', r.left + xs[i] / W * r.width, r.top + ys[i] / H * r.height); });
-    svg.addEventListener('mouseleave', function () { spot(-1); untip(); });
-    return { spot: spot };
-  }
-  function donut(dn, lg, A) {
-    var C = 110, R = 92, r = 64, a0 = -Math.PI / 2, paths = [];
-    A.forEach(function (x) { var a1 = a0 + x[1] / 100 * 2 * Math.PI, g = 0.02, s = a0 + g, e = a1 - g, big = e - s > Math.PI ? 1 : 0;
-      var dd = 'M' + (C + R * Math.cos(s)) + ' ' + (C + R * Math.sin(s)) + ' A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + (C + R * Math.cos(e)) + ' ' + (C + R * Math.sin(e)) + ' L' + (C + r * Math.cos(e)) + ' ' + (C + r * Math.sin(e)) + ' A' + r + ' ' + r + ' 0 ' + big + ' 0 ' + (C + r * Math.cos(s)) + ' ' + (C + r * Math.sin(s)) + ' Z';
-      var p = sv('path', { d: dd, fill: x[2] }); dn.appendChild(p); paths.push(p); a0 = a1; });
-    var ct = sv('text', { x: C, y: C - 2, 'text-anchor': 'middle', 'font-size': '26', fill: 'var(--text)', 'font-family': 'var(--mono)' }); ct.textContent = '100%'; dn.appendChild(ct);
-    var cl = sv('text', { x: C, y: C + 18, 'text-anchor': 'middle', 'font-size': '9', fill: 'var(--dim)', 'font-family': 'var(--mono)', 'letter-spacing': '1.5' }); cl.textContent = 'ILLUSTRATIVE'; dn.appendChild(cl);
-    lg.innerHTML = A.map(function (x, i) { return '<button type="button" data-i="' + i + '"><i style="background:' + x[2] + '"></i><span>' + x[0] + '</span><span class="mono">' + x[1] + '%</span></button>'; }).join('');
-    function on(i) { dn.classList.toggle('dim', i >= 0); paths.forEach(function (p, j) { p.classList.toggle('on', i === j); p.style.transform = i === j ? 'scale(1.04)' : ''; }); $$('button', lg).forEach(function (b, j) { b.classList.toggle('on', i === j); }); ct.textContent = i >= 0 ? A[i][1] + '%' : '100%'; cl.textContent = i >= 0 ? A[i][0].toUpperCase() : 'ILLUSTRATIVE'; }
-    lg.addEventListener('mouseover', function (e) { var b = e.target.closest('button'); if (b) on(+b.getAttribute('data-i')); });
-    lg.addEventListener('focusin', function (e) { var b = e.target.closest('button'); if (b) on(+b.getAttribute('data-i')); });
-    lg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) on(+b.getAttribute('data-i')); });
-    lg.addEventListener('mouseleave', function () { on(-1); });
-    paths.forEach(function (p, i) { p.addEventListener('mouseenter', function () { on(i); }); p.addEventListener('mouseleave', function () { on(-1); }); });
-  }
+  /* ---------- Lane registry (command palette navigation) ---------- */
+  var LANES = [
+    { id: 'wellness', href: '/wellness/', code: 'L1', label: 'WELLNESS', name: 'Wellness & Discipline', agent: 'Agent · Wellness & Discipline', score: 88, prev: 80, cadence: 'Daily · 06:00 ET', desc: 'Training, sleep and recovery are scheduled first and protected like board meetings.' },
+    { id: 'warehouse', href: '/warehouse/', code: 'L2', label: 'WAREHOUSE', name: 'Warehouse Ops', agent: 'Agent · Warehouse Ops', score: 92, prev: 85, cadence: 'Daily · rolling', desc: 'One owner per task, bounded batches and a proof-of-run receipt on every cycle.' },
+    { id: 'chaos-capital', href: '/chaos-capital/', code: 'L3', label: 'CAPITAL', name: 'Chaos Capital', agent: 'Agent · Chaos Capital', score: 81, prev: 74, cadence: 'Weekly · Mon', desc: 'A disciplined pipeline from watchlist to close. Every transfer is a T2 sign-off.' },
+    { id: 'legal', href: '/legal/', code: 'L4', label: 'LEGAL', name: 'Legal & Equity', agent: 'Agent · Legal & Equity', score: 76, prev: 69, cadence: 'Weekly · Thu', desc: 'Matters stay counsel-ready with an evidence checklist and a full approval trail.' },
+    { id: 'network', href: '/network/', code: 'L5', label: 'NETWORK', name: 'Network & Arbitrage', agent: 'Agent · Network & Arbitrage', score: 84, prev: 78, cadence: 'Weekly · Fri', desc: 'Tiered follow-up cadence. Warm touches are drafted and held for AJ’s approval.' },
+    { id: 'social', href: '/social/', code: 'L6', label: 'SOCIAL', name: 'Social & Dating', agent: 'Agent · Social & Dating — Separate lane', score: 79, prev: 72, cadence: 'Weekly · Sun', desc: 'A separate lane (by instruction) with an energy budget and boundaries.' }
+  ];
+
+  var toastEl = el('div', { class: 'toast', role: 'status', 'aria-live': 'polite' }); body.appendChild(toastEl);
+  var toastT;
+  function toast(tag, msg) { toastEl.innerHTML = '<span class="mono">' + esc(tag) + '</span><span>' + esc(msg) + '</span>'; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2200); }
+
 
   /* ---------- ⌘K command palette ---------- */
   $$('[data-cmdk-key]').forEach(function (k) { k.textContent = isMac ? '⌘K' : 'Ctrl K'; });
-  function here(r, fn, href) { return function () { if (route === r && fn) { closeK(); fn(); } else go(href); }; }
   function commands() {
     var list = [{ g: 'Tabs', ic: 'AJ', t: 'Go to AJ', sub: 'The human at the center · wellness KPIs, top moves, lanes', hint: '/', kw: 'home', run: function () { go('/'); } }];
     LANES.forEach(function (l, i) { list.push({ g: 'Tabs', ic: '0' + (i + 1), t: 'Go to ' + l.name, sub: l.agent, hint: l.href, kw: l.label + ' tab lane', run: function () { go(l.href); } }); });
     list.push({ g: 'Mode', ic: isLE() ? 'FC' : 'LE', t: isLE() ? 'Switch to Full Capacity' : 'Switch to Low-Energy Mode', sub: isLE() ? 'Restore all telemetry' : 'Surgical focus · only the 2 highest-leverage moves', hint: 'mode', kw: 'low energy toggle calm surgical full', run: function () { closeK(); setMode(!isLE()); } });
     list.push({ g: 'Wellness', ic: '✓', t: 'Open today’s 5 KPI check-marks', sub: 'Workout · Diet · Cardio · Peptides / Test · Supplements', hint: '/wellness/', kw: 'habit workout gym kpi check diet cardio supplements', run: function () { go('/wellness/'); } });
     list.push({ g: 'Wellness', ic: '▦', t: 'Wellness weekly / monthly / yearly rates', sub: 'Completion matrix, calendar and success rate', hint: '/wellness/', kw: 'weekly monthly yearly rate streak', run: function () { go('/wellness/#matrix'); } });
-    list.push({ g: 'Warehouse', ic: 'OB', t: 'Open operator board', sub: 'Kanban · status moves · filters', hint: '/warehouse/', kw: 'ops tasks kanban', run: function () { go('/warehouse/'); } });
-    list.push({ g: 'Warehouse', ic: 'P1', t: 'Show P1 warehouse tasks', sub: 'Priority filter', hint: '/warehouse/', kw: 'priority urgent', run: here('warehouse', function () { window.ajwPrio && window.ajwPrio('P1'); }, '/warehouse/#P1') });
-    list.push({ g: 'Warehouse', ic: '↺', t: 'Reset warehouse board', sub: 'Restore sample (demo) tasks in this browser', hint: '/warehouse/', kw: 'reset', run: here('warehouse', function () { window.ajwResetBoard && window.ajwResetBoard(); }, '/warehouse/') });
-    ['active', 'diligence', 'watchlist', 'closed'].forEach(function (s) { list.push({ g: 'Chaos Capital', ic: s.slice(0, 2).toUpperCase(), t: 'Filter pipeline: ' + STAGES[s], sub: 'Anonymized entities in ' + STAGES[s], hint: '/chaos-capital/', kw: 'capital stage deals rooms', run: here('chaos-capital', function () { window.ajwStage && window.ajwStage(s); }, '/chaos-capital/#' + s) }); });
-    list.push({ g: 'Legal', ic: 'T2', t: 'Open Approval Gate Simulator (Demo Only)', sub: 'Illustrative only · does not send or block anything', hint: '/legal/#gate', kw: 'gate approval send transfer sign', run: here('legal', function () { $('#gate').scrollIntoView({ behavior: 'smooth' }); }, '/legal/#gate') });
-    list.push({ g: 'Legal', ic: '%', t: 'Evidence readiness checklist', sub: 'Counsel handoff readiness', hint: '/legal/', kw: 'matter counsel evidence', run: function () { go('/legal/#matters'); } });
-    list.push({ g: 'Network', ic: '✓', t: 'Mark next overdue contact touched', sub: 'Clears overdue · bumps touchpoint score', hint: '/network/', kw: 'follow up touch contact', run: here('network', function () { window.ajwTouchNext && window.ajwTouchNext(); }, '/network/#touch') });
-    list.push({ g: 'Network', ic: 'A', t: 'Show Tier A relationships', sub: 'Tier filter', hint: '/network/', kw: 'tier vip', run: here('network', function () { window.ajwTier && window.ajwTier('A'); }, '/network/#A') });
-    list.push({ g: 'Social', ic: '🔒', t: store('ajw-social-lock') === '1' ? 'Unlock social lane' : 'Lock social lane (screen-share)', sub: 'Blur & mask this lane on screen only · no data access changes', hint: '/social/', kw: 'privacy lock hide mask dating', run: function () { closeK(); setLock(store('ajw-social-lock') !== '1'); if (route !== 'social') go('/social/'); } });
+    list.push({ g: 'Warehouse', ic: 'OB', t: 'Open operator board', sub: 'Live board · shared Warehouse Sheet', hint: '/warehouse/', kw: 'ops tasks kanban', run: function () { go('/warehouse/'); } });
+            list.push({ g: 'Legal', ic: '%', t: 'Evidence readiness checklist', sub: 'Evidence readiness from real records', hint: '/legal/', kw: 'matter counsel evidence', run: function () { go('/legal/#matters'); } });
+            list.push({ g: 'Social', ic: '🔒', t: store('ajw-social-lock') === '1' ? 'Unlock social lane' : 'Lock social lane (screen-share)', sub: 'Blur & mask this lane on screen only · no data access changes', hint: '/social/', kw: 'privacy lock hide mask dating', run: function () { closeK(); setLock(store('ajw-social-lock') !== '1'); if (route !== 'social') go('/social/'); } });
     list.push({ g: 'Actions', ic: '↑', t: 'Back to top', sub: 'Scroll to the top', kw: 'top scroll', run: function () { closeK(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
     return list;
   }
@@ -213,8 +94,7 @@
     if (c.g === 'Private links') return 'Google Drive (Owner)';
     if (c.g === 'Portal') return 'Portal · this browser';
     if (c.g === 'Mode') return 'Local setting';
-    if (/Simulator/.test(t)) return 'Demo Simulator';
-    if (/lane \(screen-share\)|Unlock social lane/.test(t)) return 'On-screen only';
+        if (/lane \(screen-share\)|Unlock social lane/.test(t)) return 'On-screen only';
     if (/^(Show|Filter|Reset|Mark next)/.test(t)) return 'Local Preview';
     return 'Navigate';
   }
@@ -260,198 +140,20 @@
   }
 
   /* ================= HOME ================= */
+  /* ================= HOME ================= */
   function initHome() {
-    /* Life Balance Radar removed (AJ, Dec 24 2026). */
-    function metrics() { $$('[data-lane-metric]').forEach(function (s) { s.textContent = laneMetric(s.getAttribute('data-lane-metric')); }); }
-    metrics(); d.addEventListener('ajw:mode', metrics);
-    var heat = $('[data-heat]');
-    var L = [3, 4, 2, 4, 4, 3, 1, 4, 4, 3, 4, 2, 4, 4], V = [6, 8, 5, 9, 10, 7, 3, 9, 11, 8, 10, 6, 11, 12], lv = ['Light', 'Steady', 'Strong', 'Peak'];
-    var df = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' });
-    var dates = L.map(function (_, i) { return df.format(new Date(Date.now() - (13 - i) * 864e5)); });
-    heat.innerHTML = L.map(function (l, i) { return '<button type="button" data-l="' + l + '" data-i="' + i + '"' + (i === 13 ? ' class="today"' : '') + ' aria-label="' + dates[i] + ': ' + lv[l - 1] + ', ' + V[i] + ' moves (demo)"></button>'; }).join('');
-    var sp = sparkline($('[data-spark]'), V, dates, { label: '14-day velocity, illustrative', unit: ' moves' });
-    function show(b) { var i = +b.getAttribute('data-i'), r = b.getBoundingClientRect(); tip(dates[i] + ' · <b>' + lv[L[i] - 1] + '</b> · ' + V[i] + ' moves · demo', r.left + r.width / 2, r.top); sp.spot(i); }
-    heat.addEventListener('mouseover', function (e) { var b = e.target.closest('button'); if (b) show(b); });
-    heat.addEventListener('focusin', function (e) { var b = e.target.closest('button'); if (b) show(b); });
-    heat.addEventListener('mouseleave', function () { untip(); sp.spot(-1); });
+    /* Lane metrics on the home cards come only from the live feed (liveLaneMetrics). No sample metrics. */
   }
 
   /* ================= WELLNESS ================= */
   /* Old habit/discipline-ring tracker replaced by /wellness.js (5-KPI Habit-style tracker, Dec 24 2026). */
   function initWellness() {}
 
-  /* ================= WAREHOUSE ================= */
-  function initWarehouse() {
-    var board = $('[data-board]'); if (!board) return;
-    var state = load('ajw-wh', WH_SEED); if (!Array.isArray(state) || WH_SEED.some(function (x) { return !state.some(function (t) { return t.id === x.id; }); })) state = clone(WH_SEED).concat(Array.isArray(state) ? state.filter(function (t) { return t && t.custom; }) : []);
-    var view = store('ajw-wh-view') || 'kanban', prio = /^#P[123]$/.test(location.hash) ? location.hash.slice(1) : 'all', focus = false;
-    var NEXT = { todo: 'doing', doing: 'done', done: 'todo' }, PREV = { doing: 'todo', done: 'doing', todo: 'todo' }, LBL = { todo: 'Start', doing: 'Complete', done: 'Reopen' };
-    var COLS = [['todo', 'To-Do'], ['doing', 'In Progress'], ['done', 'Done']];
-    function visible() {
-      var v = state.filter(function (t) { return prio === 'all' || t.p === prio; });
-      if (focus || isLE()) { var top = state.filter(function (t) { return t.s !== 'done' && t.p === 'P1'; }).slice(0, 2).map(function (t) { return t.id; }); v = v.filter(function (t) { return top.indexOf(t.id) >= 0; }); }
-      return v;
-    }
-    function render() {
-      var v = visible(); board.classList.toggle('list', view === 'list');
-      board.innerHTML = COLS.map(function (c) {
-        var items = v.filter(function (t) { return t.s === c[0]; });
-        return '<section class="col" data-col="' + c[0] + '" aria-label="' + c[1] + '"><div class="col-h"><span><span class="d"></span>' + c[1] + '</span><span class="mono">' + items.length + '</span></div><div class="tasks">' + (items.length ? items.map(function (t) {
-          return '<article class="task' + (t.s === 'done' ? ' is-done' : '') + '"><div><div class="task-top"><span class="t">' + esc(t.t) + (t.custom ? ' <span class="nn mono wc-prev-tag">PREVIEW · NOT ON LIVE BOARD</span>' : '') + '</span></div><div class="task-meta" style="margin-top:8px"><span class="prio ' + t.p.toLowerCase() + '">' + t.p + '</span><span>' + esc(t.o) + '</span><span>· due ' + esc(t.due) + '</span></div></div><div class="task-act">' + (t.s !== 'todo' ? '<button type="button" data-back="' + esc(t.id) + '" aria-label="Move back">←</button>' : '') + '<button type="button" class="fwd" data-fwd="' + esc(t.id) + '">' + LBL[t.s] + (t.s !== 'done' ? ' →' : '') + '</button></div></article>';
-        }).join('') : '<div class="empty">' + (focus || isLE() ? 'Focus filter active' : 'Nothing here') + '</div>') + '</div></section>';
-      }).join('');
-      var done = state.filter(function (t) { return t.s === 'done'; }).length, pct = Math.round(done / state.length * 100);
-      $('[data-prog-fill]').style.width = pct + '%'; $('[data-prog-txt]').textContent = done + ' / ' + state.length + ' complete · ' + pct + '%';
-      $$('[data-stat]').forEach(function (s) { var k = s.getAttribute('data-stat'); s.textContent = k === 'pct' ? pct + '%' : state.filter(function (t) { return t.s === k; }).length; });
-      $$('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); });
-      $$('[data-prio]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-prio') === prio)); });
-      $('[data-focus]').setAttribute('aria-pressed', String(focus || isLE()));
-    }
-    board.addEventListener('click', function (e) {
-      var f = e.target.closest('[data-fwd]'), b = e.target.closest('[data-back]'), id = f ? f.getAttribute('data-fwd') : b ? b.getAttribute('data-back') : ''; if (!id) return;
-      var t = state.filter(function (x) { return String(x.id) === String(id); })[0]; if (!t) return; t.s = f ? NEXT[t.s] : PREV[t.s]; save('ajw-wh', state); render(); if (t.s === 'done') toast('DONE', t.t);
-    });
-    $$('[data-view]').forEach(function (b) { b.addEventListener('click', function () { view = b.getAttribute('data-view'); store('ajw-wh-view', view); render(); }); });
-    $$('[data-prio]').forEach(function (b) { b.addEventListener('click', function () { prio = b.getAttribute('data-prio'); render(); }); });
-    $('[data-focus]').addEventListener('click', function () { if (isLE()) { setMode(false); focus = false; } else focus = !focus; render(); });
-    function reset() { state = clone(WH_SEED); prio = 'all'; focus = false; save('ajw-wh', state); save('ajw-wh-drafts', []); render(); toast('RESET', 'Sample board restored'); }
-    window.ajwWhAdd = function (t) { state.push(t); save('ajw-wh', state); render(); };
-    window.ajwWhRemove = function (id) { state = state.filter(function (t) { return String(t.id) !== String(id); }); save('ajw-wh', state); render(); };
-    window.ajwWhRemoveCustom = function () { state = state.filter(function (t) { return !t.custom; }); save('ajw-wh', state); render(); };
-    $('[data-reset]').addEventListener('click', reset);
-    window.ajwResetBoard = reset; window.ajwPrio = function (p) { prio = p; render(); };
-    d.addEventListener('ajw:mode', render); render();
-  }
-
-  /* ================= CHAOS CAPITAL ================= */
-  function initChaos() {
-    var list = $('[data-entities]'); if (!list) return;
-    var ents = load('ajw-cc', CC_SEED); if (!Array.isArray(ents) || ents.length !== CC_SEED.length) ents = clone(CC_SEED);
-    var h = location.hash.slice(1), filter = STAGES[h] ? h : 'all', open = null;
-    function render() {
-      var counts = { all: ents.length }; Object.keys(STAGES).forEach(function (s) { counts[s] = ents.filter(function (e) { return e.st === s; }).length; });
-      $('[data-cc-stages]').innerHTML = ['watchlist', 'diligence', 'active', 'closed'].map(function (s, i) { var avg = counts[s] ? Math.round(ents.filter(function (e) { return e.st === s; }).reduce(function (a, e) { return a + roomPct(e); }, 0) / counts[s]) : 0; return '<button type="button" class="cc-stage' + (filter === s ? ' on' : '') + '" data-f="' + s + '"><span class="mono n">0' + (i + 1) + '</span><b>' + STAGES[s] + '</b><span class="big mono">' + counts[s] + '</span><span class="mono dim">avg room ' + avg + '%</span></button>'; }).join('');
-      $$('[data-cc-filter] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === filter)); });
-      var v = ents.filter(function (e) { return filter === 'all' || e.st === filter; });
-      if (isLE()) v = v.filter(function (e) { return e.st === 'active' || e.st === 'diligence'; }).sort(function (a, b) { return roomPct(b) - roomPct(a); }).slice(0, 2);
-      list.innerHTML = (isLE() ? '<div class="le-callout" style="display:block">Low-Energy: showing only the 2 most decision-ready entities.</div>' : '') + v.map(function (e) {
-        var p = roomPct(e), isOpen = open === e.id;
-        return '<div class="entity' + (isOpen ? ' open' : '') + '"><button type="button" class="ent-row" data-open="' + e.id + '" aria-expanded="' + isOpen + '"><span class="ent-id mono">' + e.n + '</span><span class="ent-sec">' + e.sec + '</span><span class="stage-pill st-' + e.st + ' mono">' + STAGES[e.st] + '</span><span class="ent-bar"><i style="width:' + p + '%"></i></span><span class="ent-pct mono">' + p + '%</span></button>' +
-          (isOpen ? '<div class="room">' + ROOM.map(function (r, i) { return '<button type="button" class="room-item' + (e.r[i] ? ' on' : '') + '" data-e="' + e.id + '" data-r="' + i + '" aria-pressed="' + !!e.r[i] + '"><span class="hcheck"><svg viewBox="0 0 24 24" width="12" height="12"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' + r + '</button>'; }).join('') + '</div>' : '') + '</div>';
-      }).join('') + (v.length ? '' : '<div class="empty">No entities in this stage</div>');
-    }
-    function setF(f) { filter = f; open = null; render(); }
-    $('[data-cc-filter]').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) setF(b.getAttribute('data-f')); });
-    $('[data-cc-stages]').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) setF(filter === b.getAttribute('data-f') ? 'all' : b.getAttribute('data-f')); });
-    list.addEventListener('click', function (e) {
-      var r = e.target.closest('[data-r]'); if (r) { var en = ents.filter(function (x) { return x.id === +r.getAttribute('data-e'); })[0]; var i = +r.getAttribute('data-r'); en.r[i] = en.r[i] ? 0 : 1; if (roomPct(en) === 100 && en.st !== 'closed') toast('ROOM COMPLETE', en.n + ' · ready for a T2 decision'); save('ajw-cc', ents); render(); return; }
-      var o = e.target.closest('[data-open]'); if (o) { var id = +o.getAttribute('data-open'); open = open === id ? null : id; render(); }
-    });
-    $('[data-cc-reset]').addEventListener('click', function () { ents = clone(CC_SEED); open = null; filter = 'all'; save('ajw-cc', ents); render(); toast('RESET', 'Sample pipeline restored'); });
-    window.ajwStage = setF;
-    donut($('[data-donut]'), $('[data-alloc-legend]'), [['Core operating', 40, 'var(--accent)'], ['Growth bets', 25, '#7DA6FF'], ['Reserve', 20, '#6FD4B0'], ['Opportunistic', 15, '#8A93A6']]);
-    d.addEventListener('ajw:mode', render); render();
-  }
-
-  /* ================= LEGAL ================= */
-  function initLegal() {
-    var ml = $('[data-matters]'); if (!ml) return;
-    var ms = load('ajw-legal', LEGAL_SEED); if (!Array.isArray(ms) || ms.length !== LEGAL_SEED.length) ms = clone(LEGAL_SEED);
-    var sel = 'a';
-    function render() {
-      ml.innerHTML = ms.map(function (m) { var p = checkPct(m); return '<button type="button" class="matter' + (m.id === sel ? ' on' : '') + '" role="tab" aria-selected="' + (m.id === sel) + '" data-m="' + m.id + '"><span class="mono mt">' + m.t + ' · ' + m.st.toUpperCase() + '</span><b>' + esc(m.k) + '</b><span class="mbar"><i style="width:' + p + '%"></i></span><span class="mono mp">' + p + '% ready</span></button>'; }).join('');
-      var m = ms.filter(function (x) { return x.id === sel; })[0], p = checkPct(m);
-      $('[data-matter-title]').textContent = m.t + ' · ' + m.k;
-      $('[data-ready-pct]').innerHTML = p + '<small>%</small>';
-      $('[data-ready-bar]').style.width = p + '%';
-      $('[data-ready-all]').innerHTML = 'ALL MATTERS<br><b>' + Math.round(ms.reduce(function (a, x) { return a + checkPct(x); }, 0) / ms.length) + '%</b>' + (p === 100 ? '<br><span style="color:var(--sig)">HANDOFF READY ✓</span>' : '');
-      $('[data-checklist]').innerHTML = CHECK.map(function (c, i) { return '<button type="button" class="habit' + (m.c[i] ? ' on' : '') + '" data-c="' + i + '" aria-pressed="' + !!m.c[i] + '"><span class="hcheck" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="htext"><b>' + c + '</b></span><span class="hw mono">' + (m.c[i] ? 'READY' : 'OPEN') + '</span></button>'; }).join('');
-    }
-    ml.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { sel = b.getAttribute('data-m'); render(); } });
-    $('[data-checklist]').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; var m = ms.filter(function (x) { return x.id === sel; })[0], i = +b.getAttribute('data-c'); m.c[i] = m.c[i] ? 0 : 1; save('ajw-legal', ms); render(); if (checkPct(m) === 100) toast('COUNSEL READY', m.t + ' can be handed off'); });
-    $('[data-legal-reset]').addEventListener('click', function () { ms = clone(LEGAL_SEED); save('ajw-legal', ms); render(); toast('RESET', 'Sample matters restored'); });
-    render(); initGate();
-  }
-  function initGate() {
-    var host = $('[data-sim]'); if (!host) return;
-    var A = [{ id: 'note', t: 'Log an internal note', tier: 'T0' }, { id: 'hold', t: 'Place a calendar hold', tier: 'T1' }, { id: 'email', t: 'Send counsel an email', tier: 'T2' }, { id: 'wire', t: 'Move capital (transfer)', tier: 'T2' }, { id: 'sign', t: 'Sign an agreement', tier: 'T2' }, { id: 'acct', t: 'Open a new account', tier: 'T2' }];
-    var acts = $('[data-sim-actions]'), stages = $$('.stage', host), log = $('[data-sim-log]'), bA = $('[data-sim-approve]'), bD = $('[data-sim-deny]'), bR = $('[data-sim-run]');
-    acts.innerHTML = A.map(function (a) { return '<button type="button" class="sim-act" data-a="' + a.id + '" aria-pressed="false"><span>' + esc(a.t) + '</span><span class="tier ' + a.tier.toLowerCase() + '">' + a.tier + '</span></button>'; }).join('');
-    var cur = A[2], timers = [], waiting = false;
-    function line(cls, msg) { log.insertAdjacentHTML('beforeend', '<div><span class="ts">' + nowET() + '</span>  <span class="' + cls + '">' + esc(msg) + '</span></div>'); log.scrollTop = log.scrollHeight; }
-    function setStage(i, cls, txt) { stages[i].className = 'stage ' + (cls || ''); $('.st', stages[i]).textContent = txt; }
-    function reset() { timers.forEach(clearTimeout); timers = []; waiting = false; stages.forEach(function (_, i) { setStage(i, '', 'idle'); }); bA.disabled = true; bD.disabled = true; }
-    function pick(id) { cur = A.filter(function (a) { return a.id === id; })[0]; $$('.sim-act', acts).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-a') === id)); }); reset(); log.innerHTML = ''; line('', '› selected: ' + cur.t + ' [' + cur.tier + ']'); line('', '  press “Run simulation” to route it through the OS'); }
-    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-    function done() { setStage(4, 'ok', 'executed'); line('ok', '✓ executed · proof-of-run entry written'); waiting = false; bA.disabled = true; bD.disabled = true; }
-    function run() {
-      reset(); log.innerHTML = ''; var s = 420; line('', '› intent received: ' + cur.t); setStage(0, 'run', 'drafting…');
-      at(s, function () { setStage(0, 'ok', 'draft staged'); setStage(1, 'run', 'checking…'); line('', '  policy check · lane isolation, address source, batch caps'); });
-      at(s * 2, function () { setStage(1, 'ok', 'policy pass'); setStage(2, 'run', 'classifying…'); line('', '  classified as ' + cur.tier); });
-      at(s * 3, function () {
-        if (cur.tier === 'T0') { setStage(2, 'ok', 'T0 · autonomous'); setStage(3, 'ok', 'not required'); line('ok', '  T0 internal & reversible → no sign-off needed'); at(s, done); }
-        else if (cur.tier === 'T1') { setStage(2, 'ok', 'T1 · notify'); setStage(3, 'ok', 'AJ notified'); line('ok', '  T1 reversible → executes with notification + undo window'); at(s, done); }
-        else { setStage(2, 'block', 'T2 · HARD GATE'); setStage(3, 'hold', 'Awaiting AJ…'); line('warn', '  T2 external / irreversible → BLOCKED until AJ signs off'); line('warn', '  [simulation] nothing is sent or blocked by this page. Awaiting AJ…'); waiting = true; bA.disabled = false; bD.disabled = false; }
-      });
-    }
-    bR.addEventListener('click', run);
-    bA.addEventListener('click', function () { if (!waiting) return; setStage(2, 'ok', 'T2 · signed-off'); setStage(3, 'ok', 'approved by AJ'); line('ok', '  ✓ explicit approval captured (simulated)'); bA.disabled = true; bD.disabled = true; at(450, done); });
-    bD.addEventListener('click', function () { if (!waiting) return; waiting = false; setStage(3, 'block', 'denied'); setStage(4, 'block', 'cancelled'); line('err', '✕ denied · discarded, nothing was sent'); bA.disabled = true; bD.disabled = true; });
-    acts.addEventListener('click', function (e) { var b = e.target.closest('.sim-act'); if (b) pick(b.getAttribute('data-a')); });
-    pick('email');
-  }
-
-  /* ================= NETWORK ================= */
-  function initNetwork() {
-    var cl = $('[data-contacts]'); if (!cl) return;
-    var st = load('ajw-net', NET_SEED); if (!st.c || st.c.length !== NET_SEED.c.length) st = clone(NET_SEED);
-    var h = location.hash.slice(1), tier = /^[ABC]$/.test(h) ? h : 'all';
-    var IS = ['Requested', 'Drafted · T2', 'Sent', 'Meeting'];
-    function render() {
-      var v = st.c.filter(function (c) { return tier === 'all' || c.tier === tier; }).sort(function (a, b) { return (b.last - b.cad) - (a.last - a.cad); });
-      if (isLE()) v = v.filter(function (c) { return c.last > c.cad; }).slice(0, 2);
-      cl.innerHTML = (isLE() ? '<div class="le-callout" style="display:block">Low-Energy: only the 2 most overdue touches today.</div>' : '') + v.map(function (c) {
-        var od = c.last > c.cad, pct = Math.min(100, Math.round(c.last / c.cad * 100));
-        return '<div class="contact' + (od ? ' overdue' : '') + '"><span class="tierb mono t' + c.tier + '">' + c.tier + '</span><div class="c-main"><b>' + esc(c.t) + '</b><span class="mono">every ' + c.cad + 'd · last touch ' + (c.last === 0 ? 'today' : c.last + 'd ago') + '</span><span class="c-bar"><i style="width:' + pct + '%"></i></span></div>' + (od ? '<span class="badge-od mono">OVERDUE ' + (c.last - c.cad) + 'D</span>' : '<span class="badge-ok mono">' + (c.last === 0 ? 'TOUCHED ✓' : 'ON CADENCE') + '</span>') + '<button type="button" class="chip" data-touch="' + c.id + '"' + (c.last === 0 ? ' disabled' : '') + '>Mark Touched</button></div>';
-      }).join('') + (v.length ? '' : '<div class="empty">Nothing overdue</div>');
-      $$('[data-tier-filter] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === tier)); });
-      var od = st.c.filter(function (c) { return c.last > c.cad; }).length;
-      $('[data-touch-score]').innerHTML = st.score + '<small>/ 10</small>'; $('[data-touch-bar]').style.width = Math.min(100, st.score * 10) + '%';
-      var o = $('[data-overdue]'); o.textContent = od ? od + ' overdue' : 'all on cadence ✓'; o.style.color = od ? 'var(--warn)' : 'var(--sig)';
-      $('[data-intro]').innerHTML = IS.map(function (s, i) { return '<div class="istage"><span class="mono n">0' + (i + 1) + '</span><b class="mono">' + st.intro[i] + '</b><span>' + s + '</span>' + (i < 3 ? '<button type="button" class="chip" data-adv="' + i + '"' + (st.intro[i] ? '' : ' disabled') + '>' + (i === 1 ? 'Approve' : 'Advance') + '</button>' : '') + '</div>'; }).join('');
-    }
-    function touch(id) { var c = st.c.filter(function (x) { return x.id === id; })[0]; if (!c || c.last === 0) return; c.last = 0; st.score++; save('ajw-net', st); render(); toast('TOUCHED', c.t + ' · +1 touchpoint'); }
-    cl.addEventListener('click', function (e) { var b = e.target.closest('[data-touch]'); if (b) touch(+b.getAttribute('data-touch')); });
-    $('[data-tier-filter]').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) { tier = b.getAttribute('data-t'); render(); } });
-    $('[data-intro]').addEventListener('click', function (e) { var b = e.target.closest('[data-adv]'); if (!b) return; var i = +b.getAttribute('data-adv'); if (!st.intro[i]) return; st.intro[i]--; st.intro[i + 1]++; save('ajw-net', st); render(); toast(i === 1 ? 'T2 APPROVED' : 'ADVANCED', i === 1 ? 'Intro send approved by AJ (simulated)' : 'Intro moved to ' + IS[i + 1]); });
-    $('[data-intro-add]').addEventListener('click', function () { st.intro[0]++; save('ajw-net', st); render(); toast('REQUESTED', 'Warm intro added to the pipeline'); });
-    $('[data-net-reset]').addEventListener('click', function () { st = clone(NET_SEED); tier = 'all'; save('ajw-net', st); render(); toast('RESET', 'Sample network restored'); });
-    window.ajwTouchNext = function () { var c = st.c.filter(function (x) { return x.last > x.cad; }).sort(function (a, b) { return (b.last - b.cad) - (a.last - a.cad); })[0]; if (c) touch(c.id); else toast('CLEAR', 'Nothing overdue'); };
-    window.ajwTier = function (t) { tier = t; render(); };
-    d.addEventListener('ajw:mode', render); render();
-    if (location.hash === '#touch') window.ajwTouchNext();
-  }
-
   /* ================= SOCIAL ================= */
   function initSocial() {
     var lb = $('[data-lane-lock]'); if (!lb) return;
-    lb.addEventListener('click', function () { var on = store('ajw-social-lock') !== '1'; setLock(on); toast(on ? 'LOCKED' : 'UNLOCKED', on ? 'Social lane masked for screen-share' : 'Demo view restored'); });
+    lb.addEventListener('click', function () { var on = store('ajw-social-lock') !== '1'; setLock(on); toast(on ? 'LOCKED' : 'UNLOCKED', on ? 'Social lane masked for screen-share' : 'Social lane visible on screen'); });
     setLock(store('ajw-social-lock') === '1');
-    var st = load('ajw-social', SOC_SEED), DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    function render() {
-      var e = socEnergy(st), state = e < 30 ? ['DEPLETED · PROTECT', 'var(--danger)'] : e < 55 ? ['STRETCHED', 'var(--warn)'] : e > 85 ? ['RESTED · ROOM FOR MORE', 'var(--sig)'] : ['BALANCED', 'var(--accent)'];
-      $('[data-energy]').innerHTML = e + '<small>%</small>'; var bar = $('[data-energy-bar]'); bar.style.width = e + '%'; bar.style.background = state[1];
-      var es = $('[data-energy-state]'); es.textContent = state[0]; es.style.color = state[1];
-      $('[data-acts]').innerHTML = ACTS.map(function (a) { return '<button type="button" class="chip act' + (st.a[a[0]] ? ' is-on' : '') + '" data-act="' + a[0] + '" aria-pressed="' + !!st.a[a[0]] + '">' + a[1] + ' <span class="mono" style="color:' + (a[2] < 0 ? 'var(--warn)' : 'var(--sig)') + '">' + (a[2] > 0 ? '+' : '') + a[2] + '</span></button>'; }).join('');
-      var n = st.days.reduce(function (a, b) { return a + b; }, 0), cap = isLE() ? 1 : 3;
-      $('[data-days]').innerHTML = DAYS.map(function (x, i) { return '<button type="button" class="day' + (st.days[i] ? ' on' : '') + '" data-day="' + i + '" aria-pressed="' + !!st.days[i] + '"><span class="mono">' + x + '</span><i>' + (st.days[i] ? 'Out' : (i === 6 ? 'Reset' : 'In')) + '</i></button>'; }).join('');
-      var cs = $('[data-cad-status]'); cs.textContent = n + ' outing' + (n === 1 ? '' : 's') + ' planned · ' + (n > cap ? 'over cadence — protect energy' : n >= (isLE() ? 1 : 2) ? 'on cadence ✓' : 'under cadence — add one') + (isLE() ? ' · Low-Energy cap 1' : '');
-      cs.style.color = n > cap ? 'var(--warn)' : n >= (isLE() ? 1 : 2) ? 'var(--sig)' : 'var(--muted)';
-    }
-    $('[data-acts]').addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (!b) return; var k = b.getAttribute('data-act'); st.a[k] = !st.a[k]; save('ajw-social', st); render(); });
-    $('[data-days]').addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (!b) return; var i = +b.getAttribute('data-day'); st.days[i] = st.days[i] ? 0 : 1; save('ajw-social', st); render(); });
-    $('[data-soc-reset]').addEventListener('click', function () { st = clone(SOC_SEED); save('ajw-social', st); render(); toast('RESET', 'Sample week restored'); });
-    d.addEventListener('ajw:mode', render); render();
   }
 
   /* ================= v3 · Operator Gate + Live AJOS telemetry ================= */
@@ -478,8 +180,6 @@
       '<span class="pin-cell" aria-hidden="true"><i></i></span><span class="pin-cell" aria-hidden="true"><i></i></span><span class="pin-cell" aria-hidden="true"><i></i></span><span class="pin-cell" aria-hidden="true"><i></i></span></div>' +
       '<p class="gate-msg mono" id="gateMsg" data-gate-msg aria-live="polite">4 DIGITS · ENTER TO UNLOCK</p>' +
       '<button type="submit" class="btn btn-primary gate-unlock">Unlock Live Mode</button>' +
-      '<div class="gate-divider mono"><span>OR</span></div>' +
-      '<button type="button" class="gate-demo" data-gate-demo>Open Investor Demo</button>' +
       '<p class="gate-foot mono">AJOS v2.0 · ONE HUMAN · SIX LANES<br>SESSION UNLOCK · LOCK ANYTIME FROM THE TOP BAR</p><p class="gate-foot gate-honest">The PIN is a convenience screen in this browser, not access control. The live feed is a public file, which is why it only carries sanitized counts.</p></form>';
     body.appendChild(gateEl);
     var inp = $('#gatePin', gateEl), wrap = $('[data-pin-wrap]', gateEl), msg = $('[data-gate-msg]', gateEl), card = $('.gate-card', gateEl);
@@ -490,7 +190,6 @@
     inp.addEventListener('input', function () { wrap.classList.remove('err'); msg.classList.remove('err'); msg.textContent = '4 DIGITS · ENTER TO UNLOCK'; paint(); if (inp.value.length === 4) setTimeout(function () { if (inp.value.length === 4) tryPin(); }, 120); });
     wrap.addEventListener('click', function () { inp.focus(); });
     card.addEventListener('submit', function (e) { e.preventDefault(); tryPin(); });
-    $('[data-gate-demo]', gateEl).addEventListener('click', function () { enterMode('demo'); });
     gateEl.addEventListener('keydown', function (e) {
       if (e.key === 'Tab') { var f = $$('input,button', gateEl); var i = f.indexOf(d.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
     });
@@ -522,11 +221,9 @@
       var stl = liveData && !feedFresh(liveData) ? 'STALE · ' + fmtAge(feedAgeH(liveData)) + ' OLD · LAST SYNC ' : 'LIVE AJOS · SYNCED ';
       rb.innerHTML = '<span class="tag">' + (liveData ? stl : 'LIVE AJOS · ') + esc(stamp).toUpperCase() + '</span><span>AJ’s own operational counts<span class="txt-long"> · sanitized: no third-party names, contacts, legal or deal identifiers.</span></span>';
     } else {
-      rb.innerHTML = '<span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. Live data stays private.</span></span>' +
-        (m === 'demo' ? '<button type="button" class="ribbon-act mono" data-switch-live>Switch to Live</button>' : '');
-      var sw = $('[data-switch-live]', rb); if (sw) sw.addEventListener('click', function () { showGate(); });
+      rb.innerHTML = '<span class="tag">LIVE AJOS</span><span>AJ’s own operational counts<span class="txt-long"> · unlock with the operator PIN.</span></span>';
     }
-    var ft = $('.foot-inner > span.mono'); if (ft) ft.textContent = m === 'live' ? 'AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED' : 'AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA';
+    var ft = $('.foot-inner > span.mono'); if (ft) ft.textContent = 'AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED';
   }
 
   var liveStatus = 'off';
@@ -646,7 +343,7 @@
     var main = $('#main'); if (!main) return;
     var sec = el('section', { class: 'wrap live-sec' + (route === 'home' ? ' home-live' : ''), 'data-live-panel': '', 'aria-label': 'Live AJOS telemetry' });
     if (!liveData) {
-      sec.innerHTML = '<div class="live-head"><h2>Live AJOS <span class="serif">telemetry.</span></h2></div><article class="card live-err" role="alert"><div class="card-head"><div class="card-title"><span class="ix">ERROR</span>Live feed unavailable</div>' + pv('blocked', 'FEED ERROR') + '</div><p class="live-note">The live AJOS feed could not be loaded' + (liveErr ? ' (' + esc(liveErr.message) + ')' : '') + '. Nothing from AJOS is shown rather than guessing. Demo sections below are illustrative only.</p><button type="button" class="btn btn-sm btn-primary" data-live-retry>Retry live feed</button></article>';
+      sec.innerHTML = '<div class="live-head"><h2>Live AJOS <span class="serif">telemetry.</span></h2></div><article class="card live-err" role="alert"><div class="card-head"><div class="card-title"><span class="ix">ERROR</span>Live feed unavailable</div>' + pv('blocked', 'FEED ERROR') + '</div><p class="live-note">The live AJOS feed could not be loaded' + (liveErr ? ' (' + esc(liveErr.message) + ')' : '') + '. Nothing from AJOS is shown rather than guessing.</p><button type="button" class="btn btn-sm btn-primary" data-live-retry>Retry live feed</button></article>';
     } else {
       var D = liveData, S = D.summary;
       if (route === 'home') {
@@ -711,15 +408,14 @@
       setRibbon('live');
       renderLoading();
       fetchLive().then(function () { if (sget() !== 'live') return; setRibbon('live'); renderLive(); if (announce) toast('LIVE AJOS', liveData ? 'Synced ' + (liveData.updated_at_label || '') : 'Live feed unavailable'); });
-    } else { removeLive(); liveStatus = 'off'; emitLive(); setRibbon('demo'); if (announce) toast('INVESTOR DEMO', 'Sanitized sample view'); }
+    } else { removeLive(); liveStatus = 'off'; emitLive(); setRibbon('locked'); }
   }
 
   /* command palette: portal controls */
   var _commands = commands;
   commands = function () {
     var list = _commands(), m = sget();
-    if (m === 'live') list.push({ g: 'Portal', ic: 'DM', t: 'Switch to Investor Demo', sub: 'Show the sanitized sample view', hint: 'portal', kw: 'demo investor switch mode', run: function () { closeK(); enterMode('demo'); } });
-    else list.push({ g: 'Portal', ic: 'LV', t: 'Switch to Live', sub: 'Enter the operator PIN for Live AJOS Mode', hint: 'portal', kw: 'live pin unlock switch', run: function () { closeK(); showGate(); } });
+    if (m !== 'live') list.push({ g: 'Portal', ic: 'LV', t: 'Switch to Live', sub: 'Enter the operator PIN for Live AJOS Mode', hint: 'portal', kw: 'live pin unlock switch', run: function () { closeK(); showGate(); } });
     if (m === 'live' && liveData) {
       [['Open Chaos Capital Drive', 'chaos_capital', 0], ['Open Warehouse Sheet', 'warehouse', 0], ['Open Evidence Archive', 'legal', 0]].forEach(function (c) {
         var L = driveLinks(liveData, c[1])[c[2]]; if (!L) return;
@@ -731,9 +427,9 @@
   };
   d.addEventListener('keydown', function (e) { if (root.classList.contains('ajw-locked') && (e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
-  (function boot() { var m = sget(); if (m === 'live' || m === 'demo') { hideGate(); applyMode(m, false); } else { setRibbon('locked'); showGate(); } })();
+  (function boot() { var m = sget(); if (m === 'demo') sset(null); if (m === 'live') { hideGate(); applyMode(m, false); } else { setRibbon('locked'); showGate(); } })();
 
-  var INIT = { home: initHome, wellness: initWellness, warehouse: initWarehouse, 'chaos-capital': initChaos, legal: initLegal, network: initNetwork, social: initSocial };
+  var INIT = { home: initHome, wellness: initWellness, social: initSocial };
   if (INIT[route]) INIT[route]();
   if (location.hash === '#cmdk') openK();
 })();

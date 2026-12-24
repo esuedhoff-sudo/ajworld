@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{var _m=sessionStorage.getItem("ajworld_mode");if(_m!=="live"&&_m!=="demo")document.documentElement.classList.add("ajw-locked")}catch(e){document.documentElement.classList.add("ajw-locked")}</script>
+<script>try{var _m=sessionStorage.getItem("ajworld_mode");if(_m!=="live")document.documentElement.classList.add("ajw-locked")}catch(e){document.documentElement.classList.add("ajw-locked")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Legal & Equity — AJ World</title>
-<meta name="description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator (demo only). Illustrative only.">
+<meta name="description" content="Legal & Equity live status: open equity matter, evidence files archived in Drive, counsel assignment and approval hold.">
 <meta name="theme-color" content="#07080B">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="AJ World">
 <meta property="og:title" content="Legal & Equity — AJ World">
-<meta property="og:description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator (demo only). Illustrative only.">
+<meta property="og:description" content="Legal & Equity live status: open equity matter, evidence files archived in Drive, counsel assignment and approval hold.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ajworld.ai/legal/">
 <meta property="og:image" content="https://ajworld.ai/og-card.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="AJ World — one human, six lanes. Founder life &amp; empire operating system.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Legal & Equity — AJ World">
-<meta name="twitter:description" content="Anonymized matter tracker, evidence-readiness checklist and the T0/T1/T2 approval gate simulator (demo only). Illustrative only.">
+<meta name="twitter:description" content="Legal & Equity live status: open equity matter, evidence files archived in Drive, counsel assignment and approval hold.">
 <meta name="twitter:image" content="https://ajworld.ai/og-card.png">
 <link rel="canonical" href="https://ajworld.ai/legal/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38h18' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -35,50 +35,17 @@
 <body data-route="legal">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hud" id="top"><div class="hud-inner"><a class="brand" href="/" aria-label="AJ World — AJ"><span class="brand-mark"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="brand-word">AJ<em>World</em></span><span class="brand-tag mono">AJOS 2.0</span></a><nav class="hud-nav" aria-label="AJ’s lanes"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/" aria-current="page">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><div class="hud-right"><div class="hud-clock mono" title="Miami · Eastern Time"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" title="Daily Execution Rhythm · position in today’s operating cycle"><span class="lbl mono">RHYTHM</span><span class="rhythm-track" aria-hidden="true"><i data-rhythm-fill></i></span><span class="mono" data-rhythm-phase>—</span></div><button type="button" class="mode-pill mono" data-mode-toggle aria-pressed="false" aria-label="Toggle Low-Energy Mode"><span class="mode-dot" aria-hidden="true"></span><span data-mode-label>FULL CAPACITY</span><span data-mode-short>FULL</span></button><button type="button" class="cmdk-btn" data-cmdk-open aria-label="Open command palette"><span class="mono" data-cmdk-key>⌘K</span><span class="cmdk-txt">Command</span></button><button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button></div></div><div class="mobile-menu" id="mobileMenu" hidden><nav aria-label="Mobile"><a href="/"><span>AJ</span><span class="mono">00</span></a><a href="/wellness/"><span>Wellness</span><span class="mono">01</span></a><a href="/warehouse/"><span>Warehouse</span><span class="mono">02</span></a><a href="/chaos-capital/"><span>Chaos Capital</span><span class="mono">03</span></a><a href="/legal/" aria-current="page"><span>Legal</span><span class="mono">04</span></a><a href="/network/"><span>Network</span><span class="mono">05</span></a><a href="/social/"><span>Social</span><span class="mono">06</span></a></nav><div class="mobile-hud"><div class="hud-clock mono" style="display:flex"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" style="display:flex"><span class="lbl mono">RHYTHM</span><span class="mono" data-rhythm-phase>—</span></div></div></div></header>
-<div class="demo-ribbon mono" role="note"><span class="tag">ARCHITECTURE DEMO</span><span>Illustrative telemetry<span class="txt-long"> · every metric, task and chart on this public shell is sample data. Live data stays private.</span></span></div>
+<div class="demo-ribbon live-ribbon mono" role="status"><span class="tag">LIVE AJOS</span><span>AJ’s own operational counts<span class="txt-long"> · sanitized: no third-party names, contacts, legal or deal identifiers.</span></span></div>
 <main id="main">
 
 <section class="wrap page-hero">
   <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Lane 04 · Legal &amp; Equity</p>
   <h1>Counsel-ready.<br><span class="serif">Before it’s urgent.</span></h1>
-  <p class="lede">Anonymized matters with an evidence-readiness checklist you can toggle, plus a teaching simulator of AJ’s approval rule (demo only — it does not stop, send or sign anything; real approvals are a rule AJ’s bots follow).</p>
-  <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Legal & Equity<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Assembles evidence and deadlines privately and hands AJ a counsel-ready readiness score. This public shell runs on illustrative demo data.</div></div><span class="agent-live mono"><i></i>PRIVATE FEED · DEMO VIEW</span></div></div>
-</section>
-<section class="wrap section" id="matters" style="padding-top:48px">
-  <div class="legal-grid">
-    <div class="matters" data-matters role="tablist" aria-label="Matters"></div>
-    <article class="card spot">
-      <div class="card-head"><div class="card-title"><span class="ix">READY</span><span data-matter-title>Matter</span></div><button type="button" class="chip" data-legal-reset>↺ Reset</button></div>
-      <div class="ready-top"><div><div class="big-num" data-ready-pct>0<small>%</small></div><div class="lbl mono" style="margin-top:6px">COUNSEL HANDOFF READINESS</div></div><div class="ready-all mono" data-ready-all></div></div>
-      <div class="pd-bar" style="height:6px"><i data-ready-bar style="width:0"></i></div>
-      <div class="checklist" data-checklist role="group" aria-label="Evidence readiness checklist"></div>
-    </article>
-  </div>
-</section>
-
-<section class="wrap section" id="gate">
-  <div class="section-head"><h2>Approval Gate <span class="serif">Simulator</span> <span class="sim-tag mono">(Demo Only)</span></h2><p>Pick an action and run it. T2 — external sends, transfers, signatures, new accounts — holds at “Awaiting AJ” until approved or denied.</p></div>
-  <div class="sim">
-    <div class="sim-actions" data-sim-actions aria-label="Choose an action"></div>
-    <div class="card spot" data-sim>
-      <div class="card-head"><div class="card-title"><span class="ix">SIM</span>Action pipeline</div><span class="demo-tag">SIMULATION · NOTHING IS SENT</span></div>
-      <div class="pipeline">
-        <div class="stage"><span class="n">01</span><b>Intent</b><div class="st">idle</div></div>
-        <div class="stage"><span class="n">02</span><b>Policy check</b><div class="st">idle</div></div>
-        <div class="stage"><span class="n">03</span><b>Tier gate</b><div class="st">idle</div></div>
-        <div class="stage"><span class="n">04</span><b>AJ sign-off</b><div class="st">idle</div></div>
-        <div class="stage"><span class="n">05</span><b>Execute</b><div class="st">idle</div></div>
-      </div>
-      <div class="sim-log" data-sim-log aria-live="polite"></div>
-      <div class="sim-ctl">
-        <button type="button" class="btn btn-primary btn-sm" data-sim-run>Run simulation</button>
-        <button type="button" class="btn btn-sm btn-approve" data-sim-approve disabled>Approve (simulated)</button>
-        <button type="button" class="btn btn-sm btn-deny" data-sim-deny disabled>Deny</button>
-      </div>
-    </div>
-  </div>
+  <p class="lede">Status of the open equity matter from real records: evidence archived in Drive, counsel handoff, and the approval hold.</p>
+  <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Legal & Equity<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Assembles evidence and deadlines privately and hands AJ a counsel-ready readiness score.</div></div><span class="agent-live mono"><i></i>LIVE FEED · LEGAL</span></div></div>
 </section>
 </main>
-<footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · PUBLIC SHELL · ILLUSTRATIVE DATA</span><nav aria-label="Footer"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
+<footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED</span><nav aria-label="Footer"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
+<script src="/ask-aj.js" defer></script>
 </body>
 </html>

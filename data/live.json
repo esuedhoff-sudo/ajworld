@@ -155,11 +155,6 @@
         "label": "Warehouse Board (Google Sheet)",
         "url": "https://docs.google.com/spreadsheets/d/1QMX4mrj7jwnqGhb8K0Yaq71rplBUF2byn_EdoZLoctI",
         "kind": "sheet"
-      },
-      {
-        "label": "Operator Portal Prototype",
-        "url": "https://cursor.com/canvas/store-58751351-7a58-4fcb-8477-14f4ca0b63a1/139cd201-b81f-4014-8cfa-2f9b434e2df0",
-        "kind": "page"
       }
     ],
     "legal": [

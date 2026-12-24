@@ -1,6 +1,6 @@
 /* AJ World · truth & action layer (staging, Dec 24 2026)
    - HTTP "Not Secure" banner, feed loading / error / stale banners
-   - DEMO / ILLUSTRATIVE fences on every sample section (collapsed in Live Mode where a real panel exists)
+   - No sample/demo sections: every tab shows live synced data or an honest 'not connected yet' note
    - Action-first Home (Live Mode): Today queue (next step · owner · due · status), wellness, decisions, blocked
    - Real Low-Energy Mode on the queue (1–2 feasible moves, deferrals shown without guilt)
    - Per-lane daily panels from the sanitized feed; honest copy about simulator / privacy mask / shared connectors
@@ -39,47 +39,6 @@
     m.insertAdjacentHTML('afterbegin', h);
   }
   d.addEventListener('click', function (e) { if (e.target.closest('[data-live-retry]') && !e.target.closest('[data-live-panel]')) T.retry(); });
-
-  /* ---------- 3. demo fences ---------- */
-  var FENCES = {
-    home: [{ sel: '.home-bento .b-leverage', also: '.home-bento .b-streak', label: 'Sample moves and streak', collapse: true }],
-    warehouse: [{ sel: 'main > section.section:not(.wh-compose-sec):not(.wk-page)', label: 'Illustrative Kanban board', collapse: true, extra: 'Moves here stay in this browser.', liveExtra: 'Real tickets are in the live board panel above.' }],
-    'chaos-capital': [{ sel: '#pipeline', label: 'Anonymized pipeline + allocation chart', collapse: true, extra: 'The allocation percentages are illustrative, not AJ’s real portfolio allocation.' }],
-    legal: [{ sel: '#matters', label: 'Sample matter checklist', collapse: true }, { sel: '#gate', label: 'Teaching demo — Approval Gate Simulator (Demo Only)', collapse: true, sim: true, extra: 'This simulator does not send, sign, transfer or block anything. Real approvals are a rule AJ’s bots follow, not something this site enforces.' }],
-    network: [{ sel: '#queue', label: 'Example follow-ups and intros', collapse: true, extra: 'Requires AJ review before sending — nothing on this page sends a message.' }],
-    social: [{ sel: '.lane-content', label: 'Sample social lane', collapse: false }]
-  };
-  function fences() {
-    var list = FENCES[route] || [], live = mode() === 'live';
-    list.forEach(function (f, i) {
-      var sec = $(f.sel); if (!sec) return;
-      var extraNodes = f.also ? $$(f.also) : [];
-      var id = 'demo-' + route + '-' + i;
-      sec.id = sec.id || id; sec.setAttribute('data-demo-section', '');
-      var fence = $('[data-fence="' + id + '"]');
-      if (!fence) {
-        fence = el('div', { class: 'demo-fence' + (f.sim ? ' sim' : ''), 'data-fence': id });
-        sec.insertAdjacentElement('beforebegin', fence);
-        $$('.demo-tag', sec).concat(extraNodes.reduce(function (a, n) { return a.concat($$('.demo-tag', n)); }, [])).forEach(function (t) {
-          if (t.hasAttribute('data-pv-done')) return; t.setAttribute('data-pv-done', '');
-          t.innerHTML = '<span aria-hidden="true">◇ </span>' + (f.sim ? 'SIMULATOR (DEMO ONLY) · ' : 'DEMO · ') + t.innerHTML;
-          t.classList.add('pv-demo-tag');
-        });
-      }
-      var key = 'ajw-fence-' + id, open;
-      try { open = sessionStorage.getItem(key); } catch (e) { open = null; }
-      var collapsed = live && f.collapse && open !== '1';
-      fence.innerHTML = pv('demo', f.sim ? 'SIMULATOR (DEMO ONLY)' : 'DEMO / ILLUSTRATIVE') + '<span class="df-txt"><b>' + esc(f.label) + '</b> — sample data, not AJ’s real records.' + (f.extra ? ' ' + esc(f.extra) : '') + (live && f.liveExtra ? ' ' + esc(f.liveExtra) : '') + '</span>' +
-        (live && f.collapse ? '<button type="button" class="btn btn-sm" data-fence-toggle="' + id + '" aria-expanded="' + !collapsed + '" aria-controls="' + esc(sec.id) + '">' + (collapsed ? 'Show illustrative preview' : 'Hide illustrative preview') + '</button>' : '');
-      [sec].concat(extraNodes).forEach(function (n) { n.hidden = collapsed; n.classList.toggle('is-demo', true); });
-    });
-  }
-  d.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-fence-toggle]'); if (!b) return;
-    var id = b.getAttribute('data-fence-toggle'), open = b.getAttribute('aria-expanded') !== 'true';
-    try { sessionStorage.setItem('ajw-fence-' + id, open ? '1' : '0'); } catch (x) {}
-    fences(); var nb = $('[data-fence-toggle="' + id + '"]'); if (nb) nb.focus();
-  });
 
   /* ---------- helpers ---------- */
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -158,29 +117,36 @@
           '<div class="tbl-wrap"><table class="live-table t-table"><caption class="sr-only">Warehouse tickets</caption><thead><tr><th scope="col">Ticket</th><th scope="col">Status</th><th scope="col">Owner</th><th scope="col">Priority</th><th scope="col">Due</th></tr></thead><tbody>' +
           (w.tickets || []).map(function (t) { return '<tr><td class="mono">' + esc(t.id) + '</td><td>' + statusPill(t.status === 'To-Do' ? 'open' : t.status === 'Done' ? 'done' : 'pending').replace('Open', 'To-Do').replace('Pending', esc(t.status)) + '</td><td>' + esc(t.owner || w.owner_label || '—') + '</td><td>' + esc(t.priority || 'Unset') + '</td><td>' + esc(t.due || 'Unset') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
           '<p class="recon">' + (sc ? (sc.matches_feed && sc.ids_match ? pv('live', 'RECONCILED') : pv('stale', 'MISMATCH')) + ' Sheet check (read-only) ' + esc(sc.observed_label) + ': ' + sc.rows + ' rows · ' + sc.todo + ' To-Do · IDs ' + (sc.ids_match ? 'match' : 'do not match') + ' the feed.' : pv('unverified', 'SHEET NOT CHECKED') + ' The shared Sheet has not been cross-checked in this feed.') + '</p>' +
-          '<p class="live-note"><b>Needs dates:</b> priority set on ' + (w.priority_set || 0) + ' of ' + w.tickets_total + ', due date on ' + (w.due_set || 0) + ' of ' + w.tickets_total + '. Next step: AJ sets priority + due for each ticket (owner: AJ). Status words: To-Do · In Progress · Done (the illustrative board uses the same words). Ticket titles stay private.</p>' +
+          '<p class="live-note"><b>Needs dates:</b> priority set on ' + (w.priority_set || 0) + ' of ' + w.tickets_total + ', due date on ' + (w.due_set || 0) + ' of ' + w.tickets_total + '. Next step: AJ sets priority + due for each ticket (owner: AJ). Status words: To-Do · In Progress · Done. Ticket titles stay private.</p>' +
+          '<p class="live-note watcher-note" data-needs-order-note><b>Needs Order watcher:</b> @Warehouse Ops Bot watches the shared Sheet for any row flagged <b>Needs Order</b>, checks the board for duplicates, pulls 2–3 priced supplier options, and sends AJ an approval summary. It never buys or messages vendors without AJ’s approval. Say or type <b>“we need to order …”</b> in the Ask AJ AI bar below to prepare a Needs Order ticket.</p>' +
           (link ? '<a class="btn btn-sm btn-primary" href="' + esc(link.url) + '" target="_blank" rel="noopener noreferrer">Open live Sheet ↗ <span class="sr-only">(owner login, new tab)</span></a>' : '') + srcLine(D, 'warehouse_board'));
       }
       if (route === 'chaos-capital' && Lx.chaos_capital) {
         var c = Lx.chaos_capital, b1 = c.batch1 || {};
         h += cardH('ROOMS', 'Data-room completeness', T.liveBadge(D),
           '<dl class="q-meta wide"><div><dt>Active rooms</dt><dd>' + c.data_rooms_active + ' of ' + c.target_rooms + ' target</dd></div><div><dt>Task/status docs (Batch 1)</dt><dd>' + (b1.rooms_with_tasks_doc != null ? b1.rooms_with_tasks_doc : '—') + ' rooms</dd></div><div><dt>Rooms with open items</dt><dd>' + (b1.rooms_with_open_items != null ? b1.rooms_with_open_items : '—') + '</dd></div><div><dt>Rooms still to review</dt><dd>' + (b1.rooms_remaining != null ? b1.rooms_remaining : '—') + '</dd></div><div><dt>Rooms with ≥1 file</dt><dd>' + c.rooms_populated + ' / ' + c.data_rooms_active + '</dd></div><div><dt>Wave 5 pending</dt><dd>' + c.wave5_pending + ' (awaiting AJ)</dd></div></dl>' +
-          '<p class="live-note"><b>Next step:</b> approve Batch 2 (next 10 rooms) in Grok Bot chat · <b>Owner:</b> AJ · <b>Status:</b> ' + statusPill('awaiting') + '. The allocation chart below is DEMO / ILLUSTRATIVE, not the real portfolio.</p>' + srcLine(D, 'room_matrix'));
+          '<p class="live-note"><b>Next step:</b> approve Batch 2 (next 10 rooms) in Grok Bot chat · <b>Owner:</b> AJ · <b>Status:</b> ' + statusPill('awaiting') + '.</p>' + srcLine(D, 'room_matrix'));
       }
       if (route === 'legal' && Lx.legal) {
         var g = Lx.legal;
         var chk = [[g.evidence_files_archived > 0, 'Evidence archived privately', g.evidence_files_archived + ' files'], [/prepared/.test(g.counsel_brief || ''), 'Counsel handoff brief', 'prepared (private)'], [!!g.counsel_assigned, 'Personal counsel assigned', g.counsel_assigned ? 'assigned' : 'unassigned']];
         var done = chk.filter(function (x) { return x[0]; }).length;
+        var llinks = (D.drive_links || {}).legal || [];
+        var llink = llinks[0] ? '<p class="live-note"><a class="btn btn-sm btn-primary" href="' + esc(llinks[0].url) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(llinks[0].label) + ' ↗ <span class="sr-only">(owner login, new tab)</span></a></p>' : '';
+        h += cardH('MATTER', 'C-001 · open equity matter · observed facts', T.liveBadge(D),
+          '<dl class="q-meta wide"><div><dt>Matter</dt><dd>C-001 · open equity matter</dd></div><div><dt>Evidence in Drive</dt><dd>' + g.evidence_files_archived + ' files (private archive)</dd></div><div><dt>DocuSign Batch 2</dt><dd>Strictly ON HOLD</dd></div><div><dt>Personal counsel</dt><dd>' + (g.counsel_assigned ? 'assigned' : 'Waiting on personal counsel name') + '</dd></div><div><dt>Counsel handoff brief</dt><dd>' + esc(g.counsel_brief || '—') + '</dd></div><div><dt>Approval rule</dt><dd>T2 · AJ approval required (a rule AJ’s bots follow, not enforced by this site)</dd></div></dl>' +
+          llink + '<p class="live-note"><b>Next step:</b> AJ names personal counsel · <b>Owner:</b> AJ · <b>Status:</b> ' + statusPill('awaiting') + '. DocuSign Batch 2 stays on hold until AJ decides.</p>');
         h += cardH('READY', 'Evidence readiness · from real records', T.liveBadge(D),
           '<ul class="truth-list chk">' + chk.map(function (x) { return '<li>' + (x[0] ? '<span class="st-txt st-done"><span aria-hidden="true">✓ </span>Done</span>' : '<span class="st-txt st-overdue"><span aria-hidden="true">✕ </span>Missing</span>') + ' ' + esc(x[1]) + ' — ' + esc(x[2]) + '</li>'; }).join('') + '</ul>' +
-          '<p class="live-note"><b>Readiness:</b> ' + done + ' of ' + chk.length + ' evidence-backed steps. <b>Next step:</b> assign personal counsel · <b>Owner:</b> AJ · <b>Status:</b> ' + statusPill('awaiting') + '. The T0/T1/T2 widget below is a <b>Simulator (Demo Only)</b>.</p>');
+          '<p class="live-note"><b>Readiness:</b> ' + done + ' of ' + chk.length + ' evidence-backed steps. <b>Next step:</b> assign personal counsel · <b>Owner:</b> AJ · <b>Status:</b> ' + statusPill('awaiting') + '.</p>');
       }
       if (route === 'network' && Lx.network) {
         var n = Lx.network;
         h += cardH('REGISTER', 'Real register counts', T.liveBadge(D),
           '<dl class="q-meta wide"><div><dt>Contacts indexed</dt><dd>' + n.contacts_indexed + '</dd></div><div><dt>Tiers unassigned</dt><dd>' + n.tiers_unassigned + '</dd></div><div><dt>Tier A / B / C</dt><dd>' + n.tiers.A + ' / ' + n.tiers.B + ' / ' + n.tiers.C + '</dd></div></dl>' +
           '<p class="review-stamp">' + pv('blocked', 'REQUIRES AJ REVIEW BEFORE SENDING') + ' Every outbound message is drafted for AJ’s review first; this site cannot send anything.</p>' +
-          '<p class="live-note"><b>Next step:</b> tag 10 contacts A/B/C in Grok Bot chat · <b>Owner:</b> AJ. The follow-ups below are examples, not real contacts.</p>' + srcLine(D, 'network_register'));
+          '<p class="live-note"><b>Next step:</b> tag 10 contacts A/B/C in Grok Bot chat · <b>Owner:</b> AJ.</p>' +
+          '<p class="live-note" data-network-private>Private searchable contacts unlock once the authenticated backend is connected. Until then this page shows register counts only; contact names stay in private AJOS.</p>' + srcLine(D, 'network_register'));
       }
     }
     if (!h) return;
@@ -199,7 +165,7 @@
     if (j < 0) return; e.preventDefault(); tabs[j].click(); setTimeout(function () { var n = $('[data-wk-view="' + tabs[j].getAttribute('data-wk-view') + '"]') || tabs[j]; n.focus(); }, 0);
   });
 
-  function all() { feedBanner(); fences(); renderToday(); lanePanel(); }
+  function all() { feedBanner(); renderToday(); lanePanel(); }
   d.addEventListener('ajw:live', function () { setTimeout(all, 0); });
   d.addEventListener('ajw:mode', function () { setTimeout(function () { renderToday(); }, 0); });
   all();

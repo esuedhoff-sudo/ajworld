@@ -1,6 +1,6 @@
 /* AJ World · Wellness & Discipline 5-KPI tracker (Habit-app style mechanics, AJ World dark theme)
    Live AJOS Mode renders data/live.json -> wellness_kpis (from AJOS wellness_log.json).
-   Investor Demo Mode renders a deterministic 90-day sample history.
+   No demo/sample history: only the real AJOS log is rendered.
    Check-mark clicks are a LOCAL BROWSER PREVIEW only. Nothing here writes to AJOS. */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function mode() { try { var m = sessionStorage.getItem('ajworld_mode'); return m === 'live' ? 'live' : 'demo'; } catch (e) { return 'demo'; } }
+  function mode() { return 'live'; } /* demo mode removed: always render the real AJOS log */
 
   /* ---------- dates (calendar math in UTC to avoid TZ drift) ---------- */
   var DAY = 864e5;
@@ -67,25 +67,9 @@
       .then(function (j) { live = j && j.wellness_kpis ? j.wellness_kpis : null; liveState = live ? 'ok' : 'err'; render(); })
       .catch(function () { live = null; liveState = 'err'; render(); });
   }
-  function demoDays(today) {
-    var out = {}, start = add(today, -89);
-    var seed = 20261224;
-    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
-    for (var i = 0; i < 90; i++) {
-      var ds = add(start, i), w = dow(ds), trend = 0.62 + 0.25 * (i / 89), row = { logged: true };
-      CORE_IDS.forEach(function (k, j) { var p = trend - (j === 2 ? 0.12 : 0) - ((w >= 5) ? 0.08 : 0); row[k] = rnd() < p; });
-      if (i === 89) { row.workout = true; row.diet = true; row.cardio = false; row.peptides_test = true; row.supplements = true; }
-      if (i > 70 && i < 80) CORE_IDS.forEach(function (k) { row[k] = rnd() < 0.9; });
-      if (SCHED[0].days.indexOf(w) >= 0) row.shot_test = rnd() < 0.85;
-      QUOTA.forEach(function (q) { row[q.id] = rnd() < (q.target / 6.2); });
-      row.mood = 2 + Math.floor(rnd() * 4);
-      out[ds] = row;
-    }
-    return { days: out, start: start };
-  }
   function baseData() {
     var today = todayET();
-    if (mode() === 'live') {
+    {
       var days = {}, start = '2026-12-24';
       if (live) {
         start = live.tracking_start || start;
@@ -93,8 +77,6 @@
       }
       return { days: days, start: start, today: today, live: true, ready: liveState === 'ok' };
     }
-    var dm = demoDays(today);
-    return { days: dm.days, start: dm.start, today: today, live: false, ready: true };
   }
   function pkey() { return 'ajw-wk-preview-' + mode(); }
   function preview() { var p = lsGet(pkey()); return p && typeof p === 'object' ? p : {}; }
@@ -162,16 +144,15 @@
   function srcBadge(B) {
     var T = window.AJWT, L = window.AJW_LIVE;
     if (!T) return '';
-    if (!B.live) return T.pv('demo', 'DEMO · SAMPLE DATA');
     var feed = L && L.data;
     return (feed ? T.liveBadge(feed) : T.pv('unverified', 'LIVE FEED NOT LOADED')) + (previewCount() ? ' ' + T.pv('local', 'LOCAL PREVIEW · ' + previewCount() + ' day(s)') : '');
   }
   function srcNote(B) {
     if (B.live) {
       var pc = previewCount();
-      return '<div class="wk-note" data-wk-note><span class="mono wk-note-tag">LIVE AJOS</span><span>Source: AJOS wellness log via the sanitized live feed. Check-marks you tap here are a <b>local preview in this browser only</b> (Undo available) — production saves from this site are <b>blocked</b> until an authenticated backend exists. To save for real, use <b>Copy for Grok Bot</b> or tell Grok Bot e.g. <b>“log today: workout, diet, supplements”</b>.' + (pc ? ' <button type="button" class="wk-link" data-wk-clear>Clear ' + pc + ' local preview day' + (pc > 1 ? 's' : '') + '</button>' : '') + '</span></div>';
+      return '<div class="wk-note" data-wk-note><span class="mono wk-note-tag">LIVE AJOS</span><span>Source: AJOS wellness log via the sanitized live feed. Check-marks you tap here are kept <b>in this browser only</b> (Undo available). <b>Live cross-device saves activate once the private backend is connected.</b> To save for real, use <b>Copy for Grok Bot</b> or tell Grok Bot e.g. <b>“log today: workout, diet, supplements”</b>.' + (pc ? ' <button type="button" class="wk-link" data-wk-clear>Clear ' + pc + ' local preview day' + (pc > 1 ? 's' : '') + '</button>' : '') + '</span></div>';
     }
-    return '<div class="wk-note" data-wk-note><span class="mono wk-note-tag">INVESTOR DEMO</span><span>Illustrative 90-day sample history. Check-marks are saved in this browser only.</span></div>';
+    return '';
   }
 
   /* ---------- ring helpers ---------- */
@@ -334,7 +315,7 @@
       var ds = add(ws, i), r = M[ds], mv = !B.live && r && r.mood ? r.mood : 0;
       h += '<span class="wk-mood' + (mv ? ' has' : '') + (ds === B.today ? ' today' : '') + '"><i>' + (mv ? FACE[mv] : '') + '</i><small>' + WD1[i] + '</small></span>';
     }
-    h += '</div>' + (B.live ? '<p class="wk-fine">Moods aren’t tracked in AJOS yet, so this strip stays empty in Live Mode.</p>' : '<p class="wk-fine">Sample moods (demo only).</p>') + '</div>';
+    h += '</div>' + '<p class="wk-fine">Moods aren’t tracked in AJOS yet, so this strip stays empty.</p>' + '</div>';
     return h;
   }
 
