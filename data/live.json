@@ -2,8 +2,8 @@
   "schema": "ajworld-live/1",
   "mode": "live",
   "sanitized": true,
-  "updated_at_et": "2026-12-24T00:35:15-05:00",
-  "updated_at_label": "Dec 24, 12:35 AM ET",
+  "updated_at_et": "2026-12-24T00:46:31-05:00",
+  "updated_at_label": "Dec 24, 12:46 AM ET",
   "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
   "last_ajos_activity_et": "Dec 23, 9:16 PM ET",
   "summary": {
@@ -104,6 +104,72 @@
       "gate": "T1"
     }
   ],
+  "drive_links": {
+    "note": "Owner-only links. Google sign-in is required on click. Rendered only in Live AJOS Mode.",
+    "home": [
+      {
+        "label": "AJOS Data Rooms (Root)",
+        "url": "https://drive.google.com/drive/folders/14k1ms0e1_K2wBYKopeMAsxZsZQlE48YE",
+        "kind": "drive"
+      },
+      {
+        "label": "Chaos Capital Rooms",
+        "url": "https://drive.google.com/drive/folders/14lfw0oipx4q_Ttv3oJDF9yoqH0PPmiUc",
+        "kind": "drive"
+      },
+      {
+        "label": "Warehouse Board (Sheet)",
+        "url": "https://docs.google.com/spreadsheets/d/1QMX4mrj7jwnqGhb8K0Yaq71rplBUF2byn_EdoZLoctI",
+        "kind": "sheet"
+      },
+      {
+        "label": "Legal Evidence Archive",
+        "url": "https://drive.google.com/drive/folders/1kEf-f8je2IcnLhm2R9sgX330ALVGmOch",
+        "kind": "drive"
+      },
+      {
+        "label": "Grok Command Page",
+        "url": "https://cursor.com/canvas/store-58751351-7a58-4fcb-8477-14f4ca0b63a1/a46644d1-7762-476a-918c-108424aa8113",
+        "kind": "page"
+      }
+    ],
+    "chaos_capital": [
+      {
+        "label": "Chaos Capital Root",
+        "url": "https://drive.google.com/drive/folders/14lfw0oipx4q_Ttv3oJDF9yoqH0PPmiUc",
+        "kind": "drive"
+      },
+      {
+        "label": "Portfolio Companies (35 Active Rooms)",
+        "url": "https://drive.google.com/drive/folders/1TFDg9jr7eXiQVi4s3AskAVz5MJMVYoOV",
+        "kind": "drive"
+      },
+      {
+        "label": "Executed Archive (18 Private PDFs)",
+        "url": "https://drive.google.com/drive/folders/1ZgislmKzNxxCjeTtukxZMkSzU1_VI2TZ",
+        "kind": "drive"
+      }
+    ],
+    "warehouse": [
+      {
+        "label": "Warehouse Board (Google Sheet)",
+        "url": "https://docs.google.com/spreadsheets/d/1QMX4mrj7jwnqGhb8K0Yaq71rplBUF2byn_EdoZLoctI",
+        "kind": "sheet"
+      },
+      {
+        "label": "Operator Portal Prototype",
+        "url": "https://cursor.com/canvas/store-58751351-7a58-4fcb-8477-14f4ca0b63a1/139cd201-b81f-4014-8cfa-2f9b434e2df0",
+        "kind": "page"
+      }
+    ],
+    "legal": [
+      {
+        "label": "Evidence Archive (5 Private Files)",
+        "url": "https://drive.google.com/drive/folders/1kEf-f8je2IcnLhm2R9sgX330ALVGmOch",
+        "kind": "drive"
+      }
+    ]
+  },
   "lanes": {
     "wellness": {
       "agent": "Agent · Wellness & Discipline",

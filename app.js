@@ -655,6 +655,21 @@
     return [];
   }
 
+  /* ---------- Owner-only quick links (Live Mode only) ---------- */
+  var LINK_OK = /^https:\/\/(drive\.google\.com\/drive\/folders\/|docs\.google\.com\/spreadsheets\/d\/|cursor\.com\/canvas\/)[A-Za-z0-9_\-\/]+$/;
+  var LINK_ICON = {
+    drive: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 3h6l6 10.5-3 5.5H6l-3-5.5L9 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 3l6 10.5M15 3L9 13.5M3 13.5h18" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+    sheet: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16M4 15h16M10 9v12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+    page: '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h18M7 13h6M7 16h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+  };
+  var EXT = '<svg class="dl-ext" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function driveLinks(D, key) { var L = D && D.drive_links && D.drive_links[key]; return Array.isArray(L) ? L.filter(function (x) { return x && LINK_OK.test(x.url || ''); }) : []; }
+  function driveBar(D, key, title) {
+    var L = driveLinks(D, key); if (!L.length) return '';
+    return '<div class="drive-bar" data-drive-bar="' + key + '"><div class="drive-head"><span class="drive-title mono">' + esc(title) + '</span><span class="drive-note mono">OWNER LOGIN REQUIRED · OPENS IN A NEW TAB</span></div><div class="drive-links">' +
+      L.map(function (x) { return '<a class="drive-link" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="dl-ic">' + (LINK_ICON[x.kind] || LINK_ICON.drive) + '</span><span>' + esc(x.label) + '</span>' + EXT + '</a>'; }).join('') + '</div></div>';
+  }
+
   function renderLive() {
     removeLive();
     root.classList.add('ajw-live');
@@ -677,10 +692,12 @@
           kpi('PRIVATE ARCHIVE', S.private_archive_pdfs, 'PDFs') +
           kpi('OPEN TO DO', S.todo_open_remaining, 'remaining after pass 1') +
           kpi('LEDGER RUNS', D.ops.ledger_runs, D.ops.ledger_ok + ' ok · ' + D.ops.ledger_partial + ' partial · ' + D.ops.ledger_blocked + ' blocked') +
-          '</div><div class="live-grid">' + card('DECIDE', 'Open decisions for AJ', D.open_decisions.length + ' OPEN', decisionsHTML(D)) + card('ROUTINES', 'Routine status', S.active_routines + ' ACTIVE', routinesHTML(D)) + '</div>';
+          '</div><div class="live-grid">' + card('DECIDE', 'Open decisions for AJ', D.open_decisions.length + ' OPEN', decisionsHTML(D)) + card('ROUTINES', 'Routine status', S.active_routines + ' ACTIVE', routinesHTML(D)) + '</div>' + driveBar(D, 'home', 'PRIVATE VAULT & DRIVE QUICK-OPEN');
       } else {
         var parts = laneLive(D, route);
-        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live AJOS · synced ' + esc(D.updated_at_label) + '</p><h2>Live lane <span class="serif">telemetry.</span></h2></div><span class="live-privacy mono">SANITIZED · NO THIRD-PARTY DATA</span></div><div class="live-grid' + (parts.length < 2 ? ' one' : '') + '">' + parts.join('') + '</div>';
+        var BAR_TITLES = { 'chaos-capital': ['chaos_capital', 'GOOGLE DRIVE DATA ROOMS (OWNER LOGIN REQUIRED)'], warehouse: ['warehouse', 'LIVE OPERATIONS SOURCES'], legal: ['legal', 'PRIVATE EVIDENCE VAULT'] };
+        var bt = BAR_TITLES[route];
+        sec.innerHTML = '<div class="live-head"><div><p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live AJOS · synced ' + esc(D.updated_at_label) + '</p><h2>Live lane <span class="serif">telemetry.</span></h2></div><span class="live-privacy mono">SANITIZED · NO THIRD-PARTY DATA</span></div>' + (bt ? driveBar(D, bt[0], bt[1]) : '') + '<div class="live-grid' + (parts.length < 2 ? ' one' : '') + '">' + parts.join('') + '</div>';
       }
     }
     var anchor = route === 'home' ? $('.home-bento', main) : $('.page-hero', main);
@@ -731,6 +748,12 @@
     var list = _commands(), m = sget();
     if (m === 'live') list.push({ g: 'Portal', ic: 'DM', t: 'Switch to Investor Demo', sub: 'Show the sanitized sample view', hint: 'portal', kw: 'demo investor switch mode', run: function () { closeK(); enterMode('demo'); } });
     else list.push({ g: 'Portal', ic: 'LV', t: 'Switch to Live', sub: 'Enter the operator PIN for Live AJOS Mode', hint: 'portal', kw: 'live pin unlock switch', run: function () { closeK(); showGate(); } });
+    if (m === 'live' && liveData) {
+      [['Open Chaos Capital Drive', 'chaos_capital', 0], ['Open Warehouse Sheet', 'warehouse', 0], ['Open Evidence Archive', 'legal', 0]].forEach(function (c) {
+        var L = driveLinks(liveData, c[1])[c[2]]; if (!L) return;
+        list.push({ g: 'Private links', ic: '↗', t: c[0], sub: L.label + ' · owner login required · new tab', hint: 'live', kw: 'drive sheet archive vault open link', run: function () { closeK(); window.open(L.url, '_blank', 'noopener,noreferrer'); } });
+      });
+    }
     list.push({ g: 'Portal', ic: 'LK', t: 'Lock Portal', sub: 'Return to the operator gate', hint: 'portal', kw: 'lock logout gate pin', run: function () { closeK(); lockPortal(); } });
     return list;
   };
