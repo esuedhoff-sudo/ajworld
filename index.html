@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AJ World</title>
+  <meta name="description" content="AJ World — the public face of AJOS v2.0, an executive operating system built around six life pillars, calm prioritization, and private-by-design command access.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="AJ World">
+  <meta property="og:description" content="An executive operating system built around six pillars, calm prioritization, and private-by-design command access.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ajworld.ai/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://ajworld.ai/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Cpath d='M14 46 32 14l18 32' fill='none' stroke='%23c9a96e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 37h18' stroke='%23c9a96e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="AJ World home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28"><path d="M14 46 32 14l18 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 37h18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">AJ <span>World</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pillars">Pillars</a>
+        <a href="#preview">Command Preview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#principles">Principles</a>
+      </nav>
+      <button class="btn btn-ghost" type="button" data-open-private>
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Private Access
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow"><span class="dot"></span> AJOS v2.0 · Executive Operating System</p>
+        <h1>One calm command center<br><span class="grad">for everything that matters.</span></h1>
+        <p class="lede">AJ World organizes life and work across six pillars, surfaces the few decisions that actually move things forward, and keeps every operational detail private by design.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#preview">Explore the Command Preview</a>
+          <a class="btn btn-ghost" href="#pillars">See the six pillars</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>6</dt><dd>Life &amp; work pillars</dd></div>
+          <div><dt>1–2</dt><dd>Priorities in Low-Energy Mode</dd></div>
+          <div><dt>3</dt><dd>Approval tiers before anything goes out</dd></div>
+          <div><dt>0</dt><dd>Operational data on the public site</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- PILLARS -->
+    <section class="section" id="pillars">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The Pillars</p>
+          <h2>Six lanes. One owner. Clear boundaries.</h2>
+          <p class="muted">Each pillar has its own lane, cadence, and rules. Select a pillar to see how AJOS frames it.</p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-tabs" role="tablist" aria-label="AJOS pillars" id="pillarTabs"></div>
+          <article class="pillar-panel" role="tabpanel" id="pillarPanel" aria-live="polite" tabindex="0">
+            <div class="pillar-panel-head">
+              <span class="pillar-index" id="pillarIndex">01</span>
+              <div>
+                <h3 id="pillarName">Wellness &amp; Discipline</h3>
+                <p class="muted" id="pillarTagline"></p>
+              </div>
+            </div>
+            <p class="pillar-desc" id="pillarDesc"></p>
+            <ul class="pillar-points" id="pillarPoints"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMAND PREVIEW -->
+    <section class="section section-alt" id="preview">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Interactive Showcase</p>
+          <h2>Command Preview</h2>
+          <p class="muted">A public demonstration of the AJOS interface using illustrative sample items only. No live or operational data is loaded here.</p>
+        </div>
+
+        <div class="console" id="console">
+          <div class="console-bar">
+            <div class="console-title">
+              <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>ajworld.ai · Command Preview</span>
+            </div>
+            <div class="console-controls">
+              <span class="chip chip-demo">Sample data</span>
+              <label class="switch">
+                <input type="checkbox" id="lowEnergy" role="switch" aria-describedby="lowEnergyState">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span class="switch-label">Low-Energy Mode</span>
+              </label>
+              <span class="chip" id="lowEnergyState">Off</span>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <aside class="console-side" aria-label="Preview pillars">
+              <p class="side-label">Pillars</p>
+              <div class="side-nav" id="previewNav"></div>
+            </aside>
+
+            <div class="console-main">
+              <div class="calm-note" id="calmNote" hidden>
+                <strong>Low-Energy Mode is on.</strong> The view narrows to the 1–2 highest-leverage items. Everything else waits — no guilt.
+              </div>
+
+              <div class="console-main-head">
+                <div>
+                  <h3 id="previewTitle">Today</h3>
+                  <p class="muted" id="previewCaption"></p>
+                </div>
+                <div class="segmented" role="group" aria-label="Preview view">
+                  <button type="button" data-view="today" aria-pressed="true">Today</button>
+                  <button type="button" data-view="pillar" aria-pressed="false">Pillar</button>
+                  <button type="button" data-view="gates" aria-pressed="false">Approvals</button>
+                </div>
+              </div>
+
+              <div id="previewContent" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="console-foot">
+            <span><span class="lock-ico" aria-hidden="true">●</span> Public preview · illustrative items only</span>
+            <button class="link-btn" type="button" data-open-private>Open private command access →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Architecture</p>
+          <h2>How AJOS v2.0 is built</h2>
+          <p class="muted">A simple, durable design: a small live working layer, long-term records kept apart, and human approval before anything leaves the system.</p>
+        </div>
+        <div class="arch-grid">
+          <article class="card">
+            <span class="card-kicker">01 · Hot State</span>
+            <h3>Live working layer</h3>
+            <p>The small set of things in motion right now: today's priorities, open decisions, and the current run. Kept lean so the day stays legible.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">02 · Cold Storage</span>
+            <h3>Long-term records</h3>
+            <p>Reference material and history live in separate, organized archives, away from the daily view and never exposed publicly.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">03 · Send Gate</span>
+            <h3>Approval before action</h3>
+            <p>Outbound messages, signatures, and transfers are tiered. Anything consequential waits for explicit human approval.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">04 · Proof of Run</span>
+            <h3>Accountable execution</h3>
+            <p>Every automated run leaves a record of what it did. Repeated failures trip a circuit breaker that pauses the work instead of looping.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">05 · Batch Limits</span>
+            <h3>Bounded by design</h3>
+            <p>Each run handles a capped amount of work. Limits keep automation predictable and reviewable.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">06 · One Owner</span>
+            <h3>Single source of truth</h3>
+            <p>Each kind of information has exactly one owner system, with one-way sync, so nothing drifts into conflicting copies.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section class="section section-alt" id="principles">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Principles</p>
+          <h2>Built for focus, not noise</h2>
+        </div>
+        <div class="principles">
+          <div class="principle"><span>01</span><h3>Push, don't chase</h3><p>The system brings the next decision forward with clear KPIs and streaks, so momentum is visible.</p></div>
+          <div class="principle"><span>02</span><h3>Calm on hard days</h3><p>Low-Energy Mode narrows the day to 1–2 highest-leverage items. The rest waits, without guilt.</p></div>
+          <div class="principle"><span>03</span><h3>Quiet by default</h3><p>Workers stay quiet unless something needs a decision. Fewer notifications, more signal.</p></div>
+          <div class="principle"><span>04</span><h3>Private by design</h3><p>Operational, personal, financial, and legal details never appear on the public surface.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE ACCESS -->
+    <section class="section" id="private">
+      <div class="wrap">
+        <div class="private-card">
+          <div class="private-copy">
+            <p class="eyebrow">Private Command Access</p>
+            <h2>The command center lives behind the door.</h2>
+            <p class="muted">ajworld.ai is the public face of AJ World. The live AJOS command center — priorities, records, and decisions — is private and is not served from this site.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-private>Private Command Access</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand-text small">AJ <span>World</span></span>
+      <span class="muted">ajworld.ai · AJOS v2.0</span>
+      <span class="muted">Public preview · No operational data</span>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="privateModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privateTitle" aria-describedby="privateDesc">
+      <button class="modal-close" type="button" aria-label="Close" data-close-private>×</button>
+      <div class="modal-lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <h2 id="privateTitle">Private Command Access</h2>
+      <p id="privateDesc" class="muted">This public portal does not host or connect to the AJOS command center. Operational data stays in private systems and is never loaded here.</p>
+      <ul class="modal-list">
+        <li><span class="status status-ok">Public</span> Pillar overview, architecture, and interactive preview</li>
+        <li><span class="status status-lock">Private</span> Live priorities, records, and decisions</li>
+        <li><span class="status status-lock">Private</span> Personal, financial, and legal information</li>
+      </ul>
+      <p class="modal-note">Authorized access happens through AJ's private channels, not through this website.</p>
+      <button class="btn btn-primary btn-block" type="button" data-close-private>Back to the public preview</button>
+    </div>
+  </div>
+</body>
+</html>
