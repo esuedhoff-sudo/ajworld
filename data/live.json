@@ -2,10 +2,10 @@
   "schema": "ajworld-live/2-staging",
   "mode": "live",
   "sanitized": true,
-  "updated_at_et": "2026-12-24T18:28:38-05:00",
-  "updated_at_label": "Dec 24, 6:28 PM ET",
+  "updated_at_et": "2026-12-24T21:26:08-05:00",
+  "updated_at_label": "Dec 24, 9:26 PM ET",
   "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
-  "last_ajos_activity_et": "Dec 24, 6:06 PM ET",
+  "last_ajos_activity_et": "Dec 24, 7:08 PM ET",
   "summary": {
     "specialist_agents_live": 6,
     "active_routines": 5,
@@ -19,8 +19,8 @@
     "private_archive_pdfs": 18
   },
   "ops": {
-    "ledger_runs": 27,
-    "ledger_ok": 22,
+    "ledger_runs": 28,
+    "ledger_ok": 23,
     "ledger_partial": 4,
     "ledger_blocked": 1,
     "todo_drain_batches": 4
@@ -46,9 +46,9 @@
       "id": "plaud_sync",
       "name": "Plaud Transcript Sync",
       "schedule": "Weekdays · 7:00 PM ET",
-      "status": "blocked",
-      "last_run_et": "Dec 23, 6:53 PM ET",
-      "note": "Needs a fresh sign-in before it can run"
+      "status": "ok",
+      "last_run_et": "Dec 24, 7:08 PM ET",
+      "note": "Last run completed"
     },
     {
       "id": "wellness",
@@ -294,8 +294,8 @@
       ],
       "sync": "One-way drain from the operator's shared sheet",
       "sheet_check": {
-        "observed_et": "2026-12-24T18:28:38-05:00",
-        "observed_label": "Dec 24, 6:28 PM ET",
+        "observed_et": "2026-12-24T21:26:08-05:00",
+        "observed_label": "Dec 24, 9:26 PM ET",
         "rows": 4,
         "todo": 4,
         "ids_match": true,
@@ -411,14 +411,6 @@
   },
   "blocked": [
     {
-      "kind": "routine",
-      "name": "Plaud Transcript Sync",
-      "status": "blocked",
-      "needs": "AJ re-signs in to the recorder web app on the box",
-      "owner": "AJ",
-      "next_step": "Say 'reconnect Plaud' in Grok Bot chat"
-    },
-    {
       "kind": "connection",
       "name": "Email (Chaos Capital mailbox)",
       "status": "needsAuth",
@@ -474,8 +466,8 @@
       "id": "run_ledger",
       "label": "Routine run ledger",
       "method": "AJOS file read",
-      "source_modified_et": "2026-12-24T18:05:08-05:00",
-      "source_modified_label": "Dec 24, 6:05 PM ET",
+      "source_modified_et": "2026-12-24T19:06:18-05:00",
+      "source_modified_label": "Dec 24, 7:06 PM ET",
       "status": "ok"
     },
     {
@@ -506,8 +498,8 @@
       "id": "warehouse_sheet",
       "label": "Warehouse shared Sheet (read-only check)",
       "method": "read-only Sheets range read (counts only)",
-      "source_modified_et": "2026-12-24T18:28:38-05:00",
-      "source_modified_label": "Dec 24, 6:28 PM ET",
+      "source_modified_et": "2026-12-24T21:26:08-05:00",
+      "source_modified_label": "Dec 24, 9:26 PM ET",
       "status": "ok"
     }
   ]
