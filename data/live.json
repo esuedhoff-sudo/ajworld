@@ -2,10 +2,10 @@
   "schema": "ajworld-live/2-staging",
   "mode": "live",
   "sanitized": true,
-  "updated_at_et": "2026-12-25T09:28:57-05:00",
-  "updated_at_label": "Dec 25, 9:28 AM ET",
+  "updated_at_et": "2026-12-25T12:31:28-05:00",
+  "updated_at_label": "Dec 25, 12:31 PM ET",
   "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
-  "last_ajos_activity_et": "Dec 24, 7:08 PM ET",
+  "last_ajos_activity_et": "Dec 25, 10:40 AM ET",
   "summary": {
     "specialist_agents_live": 6,
     "active_routines": 5,
@@ -19,8 +19,8 @@
     "private_archive_pdfs": 18
   },
   "ops": {
-    "ledger_runs": 28,
-    "ledger_ok": 23,
+    "ledger_runs": 29,
+    "ledger_ok": 24,
     "ledger_partial": 4,
     "ledger_blocked": 1,
     "todo_drain_batches": 4
@@ -294,8 +294,8 @@
       ],
       "sync": "One-way drain from the operator's shared sheet",
       "sheet_check": {
-        "observed_et": "2026-12-25T09:28:57-05:00",
-        "observed_label": "Dec 25, 9:28 AM ET",
+        "observed_et": "2026-12-25T12:31:28-05:00",
+        "observed_label": "Dec 25, 12:31 PM ET",
         "rows": 4,
         "todo": 4,
         "ids_match": true,
@@ -466,8 +466,8 @@
       "id": "run_ledger",
       "label": "Routine run ledger",
       "method": "AJOS file read",
-      "source_modified_et": "2026-12-24T19:06:18-05:00",
-      "source_modified_label": "Dec 24, 7:06 PM ET",
+      "source_modified_et": "2026-12-25T10:30:46-05:00",
+      "source_modified_label": "Dec 25, 10:30 AM ET",
       "status": "ok"
     },
     {
@@ -498,8 +498,8 @@
       "id": "warehouse_sheet",
       "label": "Warehouse shared Sheet (read-only check)",
       "method": "read-only Sheets range read (counts only)",
-      "source_modified_et": "2026-12-25T09:28:57-05:00",
-      "source_modified_label": "Dec 25, 9:28 AM ET",
+      "source_modified_et": "2026-12-25T12:31:28-05:00",
+      "source_modified_label": "Dec 25, 12:31 PM ET",
       "status": "ok"
     }
   ]
