@@ -860,4 +860,41 @@ for(let n=0;n<steps;n++){let a=x+dist*(f*Math.sin(yaw)+side*Math.cos(yaw))/steps
 dirty=true}
 let target=elevate(x,y)+5.3;if(Math.abs(target-eye)>.002){eye+=(target-eye)*Math.min(1,dt*14);dirty=true}let moving=!!(f||side||turn||up||mouse);if(!sized){watchSize();if(!sized){requestAnimationFrame(loop);return}}if(reduced!==moving)resize(moving);if(dirty)render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop)
+</script><script id="ajw-walk-bridge">
+/* AJ World postMessage bridge (Dec 25 2026): lets the parent /warehouse/ page drive the real on-scene controls.
+   Accepts messages only from the same-origin parent window. Commands: goto, stairs, corner, photos, home, map, help, close, controls, fx, pose, state. */
+(function(){
+  if(window.parent===window)return;
+  var $=function(i){return document.getElementById(i)};
+  var FX={reset:'',brighter:'brightness(1.3) contrast(1.03)',moody:'brightness(.68) contrast(1.22) saturate(.8)',warm:'sepia(.3) saturate(1.3) brightness(1.06) hue-rotate(-10deg)',daylight:'brightness(1.18) saturate(1.1) contrast(1.04) hue-rotate(6deg)',contrast:'contrast(1.45) saturate(1.12)'};
+  var cur='reset';
+  function names(){return destinations.map(function(d){return d[0]})}
+  function st(){return {place:($('place')||{}).textContent||'',x:x,y:y,yaw:yaw,pitch:pitch,map:!$('atlas').hidden,photos:!$('compare').hidden,controls:!document.body.classList.contains('quiet'),fx:cur}}
+  var target=location.origin&&location.origin!=='null'?location.origin:'*';
+  function reply(m){m.source='ajw-walk';try{parent.postMessage(m,target)}catch(e){}}
+  addEventListener('message',function(e){
+    if(e.source!==parent)return; if(target!=='*'&&e.origin!==location.origin)return;
+    var m=e.data; if(!m||m.target!=='ajw-walk')return;
+    var ok=true,info='';
+    try{switch(m.cmd){
+      case 'goto':var q=String(m.name||'').toLowerCase().trim(),N=names().map(function(n){return n.toLowerCase()}),i=N.indexOf(q);
+        if(i<0)i=N.findIndex(function(n){return n.indexOf(q)===0});if(i<0)i=N.findIndex(function(n){return n.indexOf(q)>=0});
+        if(i<0){ok=false;info='No destination named "'+m.name+'"'}else{jumpTo(i);info=destinations[i][0]}break;
+      case 'stairs':$('stairBtn').click();info='Stair view';break;
+      case 'corner':$('corner').click();info='Behind dinosaur';break;
+      case 'photos':$('photoBtn').click();info=$('compare').hidden?'Photo compare closed':'Photo compare open';break;
+      case 'home':$('home').click();info='Front door';break;
+      case 'map':$('toggle').click();info=$('atlas').hidden?'Map hidden':'Map shown';break;
+      case 'help':$('help').click();info='Help open';break;
+      case 'close':if($('popup').open)$('popup').close();info='Closed';break;
+      case 'controls':document.body.classList.toggle('quiet');info=document.body.classList.contains('quiet')?'On-scene controls hidden':'On-scene controls shown';break;
+      case 'fx':if(!(m.fx in FX)){ok=false;info='Unknown lighting preset';break}cur=m.fx;$('view').style.filter=FX[m.fx];$('view').style.transition='filter .45s ease';info=m.fx;break;
+      case 'pose':if(![m.x,m.y,m.yaw].every(isFinite)){ok=false;info='Bad pose';break}hidePhoto();x=+m.x;y=+m.y;yaw=+m.yaw;pitch=isFinite(m.pitch)?+m.pitch:-.055;eye=elevate(x,y)+5.3;keys={};dirty=true;info='Pose restored';break;
+      case 'state':break;
+      default:ok=false;info='Unknown command';
+    }}catch(err){ok=false;info=String(err&&err.message||err)}
+    setTimeout(function(){reply({type:'result',id:m.id,cmd:m.cmd,ok:ok,info:info,state:st()})},m.cmd==='state'?0:90);
+  });
+  reply({type:'ready',destinations:names(),state:st()});
+})();
 </script></html>

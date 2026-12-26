@@ -28,7 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/ui-overhaul.css?v=20261225v2">
+<link rel="stylesheet" href="/ui-overhaul.css?v=20261225v3">
+<link rel="stylesheet" href="/warehouse/wh-ops.css?v=20261225v3">
 <script src="/app.js" defer></script>
 <script src="/persist.js" defer></script>
 <script src="/truth.js" defer></script>
@@ -44,16 +45,52 @@
     <div>
       <p class="ux-walk-eyebrow mono"><span class="ux-breathe" aria-hidden="true"></span>WAREHOUSE · 3D · CORNER WALK</p>
       <h2 id="walkTitle">3D Warehouse <span class="serif">Walkthrough.</span></h2>
-      <p class="ux-walk-sub">Walk the floor from the corner: drag to look around, use the on-scene controls to move.</p>
+      <p class="ux-walk-sub">Drag to look, WASD to walk — or type a command below: jump rooms, change the light, drop task pins.</p>
     </div>
     <div class="ux-walk-actions">
       <button type="button" class="btn btn-sm btn-primary" id="walkFull" aria-controls="walkFrame">Fullscreen</button>
-      <a class="btn btn-sm btn-ghost" href="./walkthrough-corner-walk.html" target="_blank" rel="noopener">Open in New Tab ↗</a>
+      <a class="btn btn-sm btn-ghost" href="/warehouse/walkthrough-corner-walk.html" target="_blank" rel="noopener">Open in New Tab ↗</a>
     </div>
   </div>
   <div class="ux-walk-stage" id="walkStage">
-    <iframe id="walkFrame" src="./walkthrough-corner-walk.html" title="AJ Warehouse 3D walkthrough (Corner Walk)" allow="fullscreen" loading="eager"></iframe>
+    <iframe id="walkFrame" src="/warehouse/walkthrough-corner-walk.html" title="AJ Warehouse 3D walkthrough (Corner Walk)" allow="fullscreen" loading="eager"></iframe>
+    <div class="wh-pins" id="walkPins" aria-label="Pins in this view"></div>
+    <div class="wh-capture" id="walkCapture" hidden><span class="wh-cap-txt mono"><span data-cap-txt>Click to drop a pin</span> <button type="button" data-cap-cancel>Cancel</button></span></div>
+    <div class="wh-loader" id="walkLoader" role="status" aria-live="polite">
+      <div class="wh-loader-in">
+        <span class="wh-loader-ring" aria-hidden="true"></span>
+        <p class="wh-loader-t">Loading 3D Warehouse Walkthrough…</p>
+        <p class="wh-loader-s mono">~17 MB · photo-textured scene · <span data-walk-secs>0s</span></p>
+        <div class="wh-loader-bar" aria-hidden="true"><i></i></div>
+        <p class="wh-loader-slow" data-walk-slow hidden>Slow connection? It’s still coming in. You can also <a href="/warehouse/walkthrough-corner-walk.html" target="_blank" rel="noopener">open it in a new tab ↗</a>.</p>
+      </div>
+    </div>
     <span class="ux-walk-corner mono" aria-hidden="true">LIVE 3D · WEBGL</span>
+  </div>
+  <div class="wh-prompt-wrap">
+    <form class="wh-prompt" id="walkPrompt" autocomplete="off">
+      <span class="wh-prompt-lbl mono">WALK&nbsp;›</span>
+      <input id="walkPromptInput" type="text" list="walkDestList" maxlength="240" enterkeyhint="go" placeholder="Try “stairs”, “kitchen”, “warm”, “pin: leak under bar sink”" aria-label="Walkthrough command">
+      <datalist id="walkDestList"></datalist>
+      <button type="button" class="btn btn-sm btn-ghost wh-drop-btn" data-walk-drop>📍 Drop Pin</button>
+      <button type="submit" class="btn btn-sm btn-primary">Run</button>
+    </form>
+    <div class="wh-chips" aria-label="Quick prompts">
+      <button type="button" class="wh-chip" data-walk-cmd="front door">Front Door</button>
+      <button type="button" class="wh-chip" data-walk-cmd="stairs">Stairs</button>
+      <button type="button" class="wh-chip" data-walk-cmd="behind dinosaur">Behind Dinosaur</button>
+      <button type="button" class="wh-chip" data-walk-cmd="map">Toggle Map</button>
+      <button type="button" class="wh-chip" data-walk-cmd="photos">Photos</button>
+      <button type="button" class="wh-chip" data-walk-cmd="warm" data-walk-fx="warm" aria-pressed="false">Warm Studio Light</button>
+      <button type="button" class="wh-chip" data-walk-cmd="moody" data-walk-fx="moody" aria-pressed="false">Moody</button>
+      <button type="button" class="wh-chip" data-walk-cmd="daylight" data-walk-fx="daylight" aria-pressed="false">Daylight</button>
+      <button type="button" class="wh-chip" data-walk-cmd="reset" data-walk-fx="reset" aria-pressed="false">Reset Light</button>
+      <button type="button" class="wh-chip wh-chip-gold" data-walk-cmd="drop maintenance pin">Drop Maintenance Pin</button>
+    </div>
+    <p class="wh-prompt-status mono" id="walkPromptStatus" role="status" aria-live="polite">Connecting to the 3D viewer…</p>
+    <div class="wh-askoffer" id="walkAskOffer" hidden></div>
+    <div class="wh-dest" id="walkDest"></div>
+    <div class="wh-pinlist" id="walkPinList"></div>
   </div>
   <p class="ux-walk-tip mono">Blank scene in Brave? Allow scripts for ajworld.ai in Shields, then reload.</p>
   <script>
@@ -67,8 +104,24 @@
       else window.open(frame.src,'_blank','noopener');
     });
     document.addEventListener('fullscreenchange',function(){btn.textContent=document.fullscreenElement===stage?'Exit Fullscreen':'Fullscreen'});
+    frame.addEventListener('load',function(){var l=document.getElementById('walkLoader');if(l){l.classList.add('is-done');setTimeout(function(){l.hidden=true},600)}});
   })();
   </script>
+</section>
+
+<section class="wrap wh-ops" id="whOps" aria-label="Warehouse Ops Command Center">
+  <div id="whQuestions"></div>
+  <div class="wh-board card" id="whBoard"><div class="wh-loading"><span class="wh-spin" aria-hidden="true"></span>Loading the live Warehouse board…</div></div>
+  <div class="wh-std-h">
+    <p class="wh-eyebrow mono">OPERATING STANDARDS &amp; TRACKERS · TEMPLATES, NOT LIVE COUNTS</p>
+    <h3>Run the building <span class="serif">like a showroom.</span></h3>
+    <p class="wh-fine">Cadences, par levels and zones AJ and Larry work from. Everything you tick here stays in this browser until you send it to Larry through Ask AJ AI.</p>
+  </div>
+  <div class="wh-trackers">
+    <div class="card wh-tr wh-tr-maint" id="whMaint"></div>
+    <div class="card wh-tr wh-tr-sup" id="whSup"></div>
+    <div class="card wh-tr wh-tr-zones" id="whZones"></div>
+  </div>
 </section>
 
 <section class="wrap page-hero">
@@ -81,6 +134,7 @@
 </main>
 <footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED</span><nav aria-label="Footer"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
 <script src="/ask-aj.js" defer></script>
-<script src="/ui-overhaul.js?v=20261225v2" defer></script>
+<script src="/ui-overhaul.js?v=20261225v3" defer></script>
+<script src="/warehouse/wh-ops.js?v=20261225v3" defer></script>
 </body>
 </html>
