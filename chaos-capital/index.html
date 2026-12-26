@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chaos Capital — AJ World</title>
-<meta name="description" content="Chaos Capital live data-room status: active rooms, completeness, Batch 1 findings and Drive folders.">
+<meta name="description" content="Chaos Capital portfolio: every company, data room status, position, lifecycle, strategy and live status.">
 <meta name="theme-color" content="#07080B">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="AJ World">
 <meta property="og:title" content="Chaos Capital — AJ World">
-<meta property="og:description" content="Chaos Capital live data-room status: active rooms, completeness, Batch 1 findings and Drive folders.">
+<meta property="og:description" content="Chaos Capital portfolio: every company, data room status, position, lifecycle, strategy and live status.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ajworld.ai/chaos-capital/">
 <meta property="og:image" content="https://ajworld.ai/og-card.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="AJ World — one human, six lanes. Founder life &amp; empire operating system.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chaos Capital — AJ World">
-<meta name="twitter:description" content="Chaos Capital live data-room status: active rooms, completeness, Batch 1 findings and Drive folders.">
+<meta name="twitter:description" content="Chaos Capital portfolio: every company, data room status, position, lifecycle, strategy and live status.">
 <meta name="twitter:image" content="https://ajworld.ai/og-card.png">
 <link rel="canonical" href="https://ajworld.ai/chaos-capital/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080B'/%3E%3Cpath d='M14 48 32 14l18 34' fill='none' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 38h18' stroke='%23D9B77E' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/ui-overhaul.css?v=20261225v3">
+<link rel="stylesheet" href="/chaos-capital/capital-ops.css?v=20261225v5">
 <script src="/app.js" defer></script>
 <script src="/persist.js" defer></script>
 <script src="/truth.js" defer></script>
@@ -36,18 +37,20 @@
 <body data-route="chaos-capital">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hud" id="top"><div class="hud-inner"><a class="brand" href="/" aria-label="AJ World — AJ"><span class="brand-mark"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="brand-word">AJ<em>World</em></span><span class="brand-tag mono">AJOS 2.0</span></a><nav class="hud-nav" aria-label="AJ’s lanes"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/" aria-current="page">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><div class="hud-right"><div class="hud-clock mono" title="Miami · Eastern Time"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" title="Daily Execution Rhythm · position in today’s operating cycle"><span class="lbl mono">RHYTHM</span><span class="rhythm-track" aria-hidden="true"><i data-rhythm-fill></i></span><span class="mono" data-rhythm-phase>—</span></div><button type="button" class="mode-pill mono" data-mode-toggle aria-pressed="false" aria-label="Toggle Low-Energy Mode"><span class="mode-dot" aria-hidden="true"></span><span data-mode-label>FULL CAPACITY</span><span data-mode-short>FULL</span></button><button type="button" class="cmdk-btn" data-cmdk-open aria-label="Open command palette"><span class="mono" data-cmdk-key>⌘K</span><span class="cmdk-txt">Command</span></button><button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button></div></div><div class="mobile-menu" id="mobileMenu" hidden><nav aria-label="Mobile"><a href="/"><span>AJ</span><span class="mono">00</span></a><a href="/wellness/"><span>Wellness</span><span class="mono">01</span></a><a href="/warehouse/"><span>Warehouse</span><span class="mono">02</span></a><a href="/chaos-capital/" aria-current="page"><span>Chaos Capital</span><span class="mono">03</span></a><a href="/legal/"><span>Legal</span><span class="mono">04</span></a><a href="/network/"><span>Network</span><span class="mono">05</span></a><a href="/social/"><span>Social</span><span class="mono">06</span></a></nav><div class="mobile-hud"><div class="hud-clock mono" style="display:flex"><span class="live-dot" aria-hidden="true"></span><span class="lbl">MIA</span><time data-clock>--:--:--</time><span class="lbl">ET</span></div><div class="hud-rhythm" style="display:flex"><span class="lbl mono">RHYTHM</span><span class="mono" data-rhythm-phase>—</span></div></div></div></header>
-<div class="demo-ribbon live-ribbon mono" role="status"><span class="tag">LIVE AJOS</span><span>AJ’s own operational counts<span class="txt-long"> · sanitized: no third-party names, contacts, legal or deal identifiers.</span></span></div>
+<div class="demo-ribbon live-ribbon mono" role="status"><span class="tag">LIVE AJOS</span><span>AJ’s own operational counts<span class="txt-long"> · portfolio companies &amp; positions shown at AJ’s request · no third-party contact details.</span></span></div>
 <main id="main">
 
 <section class="wrap page-hero">
   <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Lane 03 · Chaos Capital</p>
   <h1>Patient capital.<br><span class="serif">Relentless diligence.</span></h1>
-  <p class="lede">Live data-room status for the Chaos Capital portfolio: active rooms, completeness, Batch 1 findings and Drive folders. Company names and amounts stay private.</p>
+  <p class="lede">Live data-room status for the Chaos Capital portfolio: active rooms, completeness, Batch 1 findings and Drive folders. Every portfolio company with its data room, position, lifecycle, strategy and status, straight from the AJOS data rooms.</p>
   <div class="hero-agent"><div class="agent"><span class="agent-ic"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div class="agent-body"><div class="agent-name mono">Agent · Chaos Capital<span class="agent-owner">LANE OWNER</span></div><div class="agent-feed"><b>How it feeds this tab:</b> Tracks data-room completeness and stage changes privately; every capital move surfaces to AJ as a T2 ask.</div></div><span class="agent-live mono"><i></i>LIVE FEED · DATA ROOMS</span></div></div>
 </section>
 </main>
 <footer class="foot"><div class="wrap foot-inner"><span class="mono">AJ WORLD · AJOS v2.0 · LIVE AJOS TELEMETRY · SANITIZED</span><nav aria-label="Footer"><a href="/">AJ</a><a href="/wellness/">Wellness</a><a href="/warehouse/">Warehouse</a><a href="/chaos-capital/">Chaos Capital</a><a href="/legal/">Legal</a><a href="/network/">Network</a><a href="/social/">Social</a></nav><span>Press <kbd data-cmdk-key>⌘K</kbd> anywhere</span></div></footer>
+<script src="/status-controls.js?v=20261225v5" defer></script>
 <script src="/ask-aj.js" defer></script>
 <script src="/ui-overhaul.js?v=20261225v3" defer></script>
+<script src="/chaos-capital/capital-ops.js?v=20261225v5" defer></script>
 </body>
 </html>
