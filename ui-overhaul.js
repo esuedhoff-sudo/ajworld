@@ -16,6 +16,8 @@
   function el(tag, attrs, html) { var n = d.createElement(tag); for (var k in (attrs || {})) n.setAttribute(k, attrs[k]); if (html != null) n.innerHTML = html; return n; }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('ux');
+  /* swallow benign view-transition aborts on fast navigation */
+  ['pagereveal', 'pageswap'].forEach(function (t) { window.addEventListener(t, function (e) { var v = e.viewTransition; if (v) { ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (v[k] && v[k].catch) v[k].catch(function () {}); }); } }); });
 
   var IC = {
     home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
@@ -43,31 +45,48 @@
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   function openCmdk() { d.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: !isMac, metaKey: isMac, bubbles: true, cancelable: true })); }
 
-  /* ---------- 1. Shell: rail + dock ---------- */
+  /* ---------- 1. Shell: always-visible top tab bar (v2) ---------- */
+  var TABS = [
+    { r: 'home', href: '/', label: 'Home' }, { r: 'wellness', href: '/wellness/', label: 'Wellness' }, { r: 'warehouse', href: '/warehouse/', label: 'Warehouse' },
+    { r: 'chaos-capital', href: '/chaos-capital/', label: 'Capital' }, { r: 'legal', href: '/legal/', label: 'Legal' }, { r: 'network', href: '/network/', label: 'Network' }, { r: 'social', href: '/social/', label: 'Social' }
+  ];
+  function etClock() { try { return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date()); } catch (e) { return ''; } }
   function buildRail() {
-    var rail = el('aside', { class: 'ux-rail', 'aria-label': 'AJ World navigation' });
-    rail.innerHTML = '<a class="ux-brand" href="/" aria-label="AJ World — Command"><span class="ux-brand-mark"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="ux-brand-word">AJ<em>World</em></span><span class="ux-brand-tag">AJOS 2.0</span></a>' +
-      '<button type="button" class="ux-search" data-ux-cmdk><span class="ux-search-ic">' + icon('cmd', 15) + '</span><span>Search</span><kbd>' + (isMac ? '⌘K' : 'Ctrl K') + '</kbd></button>' +
-      '<p class="ux-rail-h">Lanes</p><nav class="ux-nav" aria-label="AJ’s lanes">' + NAV.map(function (n) {
+    var top = el('div', { class: 'ux-top', 'data-ux-top': '' });
+    top.innerHTML = '<div class="ux-top-row">' +
+      '<a class="ux-brand" href="/" aria-label="AJ World — Home"><span class="ux-brand-mark"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M14 48 32 14l18 34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38h18" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="ux-brand-word">AJ <em>WORLD</em></span><span class="ux-breathe" title="Live AJOS feed" aria-hidden="true"></span></a>' +
+      '<nav class="ux-tabs" aria-label="AJ’s lanes">' + TABS.map(function (n, i) {
         var on = n.r === route;
-        return '<a href="' + n.href + '" class="ux-nav-a' + (on ? ' is-on' : '') + '"' + (on ? ' aria-current="page"' : '') + '><span class="ux-nav-ic">' + icon(n.r) + '</span><span class="ux-nav-l">' + esc(n.label) + '</span><span class="ux-badge" data-ux-badge="' + n.r + '" hidden></span><span class="ux-nav-code">' + n.code + '</span></a>';
+        return '<a href="' + n.href + '" class="ux-tab' + (on ? ' is-on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' aria-keyshortcuts="' + (i + 1) + '" title="' + esc(n.label) + ' · press ' + (i + 1) + '"><span class="ux-tab-ic">' + icon(n.r, 15) + '</span><span class="ux-tab-l">' + esc(n.label) + '</span><span class="ux-badge" data-ux-badge="' + n.r + '" hidden></span></a>';
       }).join('') + '</nav>' +
-      '<div class="ux-rail-foot"><div class="ux-clock"><span class="ux-live-dot" aria-hidden="true"></span><span class="ux-clock-l">MIA</span><time data-clock>--:--:--</time><span class="ux-clock-l">ET</span></div>' +
-      '<div class="ux-rhythm" title="Daily Execution Rhythm · position in today’s operating cycle"><span class="ux-rhythm-track" aria-hidden="true"><i data-rhythm-fill></i></span><span class="ux-rhythm-l">Rhythm · <b data-rhythm-phase>—</b></span></div>' +
-      '<div class="ux-rail-acts"><button type="button" class="ux-act" data-ux-mode aria-label="Toggle Low-Energy Mode">' + icon('moon', 15) + '<span>Low-E</span></button><button type="button" class="ux-act" data-ux-lock aria-label="Lock portal">' + icon('lock', 15) + '<span>Lock</span></button></div></div>';
-    body.insertBefore(rail, body.firstChild);
-    var dock = el('nav', { class: 'ux-dock', 'aria-label': 'Lanes (mobile)' });
-    var D5 = NAV.slice(0, 4);
-    dock.innerHTML = D5.map(function (n) { var on = n.r === route; return '<a href="' + n.href + '" class="ux-dock-a' + (on ? ' is-on' : '') + '"' + (on ? ' aria-current="page"' : '') + '><span class="ux-dock-ic">' + icon(n.r, 20) + '<span class="ux-badge ux-badge-dot" data-ux-badge="' + n.r + '" hidden></span></span><span class="ux-dock-l">' + n.dock + '</span></a>'; }).join('') +
-      '<button type="button" class="ux-dock-a' + (['legal', 'network', 'social'].indexOf(route) >= 0 ? ' is-on' : '') + '" data-ux-more aria-label="More lanes and commands"><span class="ux-dock-ic">' + icon('more', 20) + '</span><span class="ux-dock-l">' + (['legal', 'network', 'social'].indexOf(route) >= 0 ? NAV.filter(function (n) { return n.r === route; })[0].dock : 'More') + '</span></button>';
-    body.appendChild(dock);
-    rail.addEventListener('click', function (e) {
+      '<div class="ux-top-r">' +
+        '<button type="button" class="ux-search" data-ux-cmdk aria-label="Search and commands"><span class="ux-search-ic">' + icon('cmd', 14) + '</span><span class="ux-search-t">Search</span><kbd>' + (isMac ? '⌘K' : 'Ctrl K') + '</kbd></button>' +
+        '<span class="ux-clock" title="Miami · Eastern Time"><time data-ux-clock>' + esc(etClock()) + '</time><span class="ux-clock-l">ET</span></span>' +
+        '<button type="button" class="ux-act" data-ux-mode aria-pressed="false" aria-label="Toggle Low-Energy Mode" title="Low-Energy Mode">' + icon('moon', 15) + '<span class="ux-act-t">Low-E</span></button>' +
+        '<button type="button" class="ux-act" data-ux-lock aria-label="Lock portal" title="Lock portal · press L">' + icon('lock', 15) + '<span class="ux-act-t">Lock</span></button>' +
+      '</div></div><div class="ux-top-sub" data-ux-sub></div>';
+    var hud = $('.hud');
+    if (hud && hud.parentNode) hud.parentNode.insertBefore(top, hud.nextSibling); else body.insertBefore(top, body.firstChild);
+    top.addEventListener('click', function (e) {
       if (e.target.closest('[data-ux-cmdk]')) openCmdk();
       if (e.target.closest('[data-ux-mode]')) { var m = $('.hud [data-mode-toggle]'); if (m) m.click(); }
       if (e.target.closest('[data-ux-lock]')) { var l = $('[data-portal-lock]'); if (l) l.click(); }
     });
-    dock.addEventListener('click', function (e) { if (e.target.closest('[data-ux-more]')) openCmdk(); });
-    root.classList.add('ux-shell');
+    function syncMode() { var b = $('[data-ux-mode]', top); if (b) b.setAttribute('aria-pressed', String(root.classList.contains('le'))); }
+    syncMode(); d.addEventListener('ajw:mode', function () { setTimeout(syncMode, 0); });
+    setInterval(function () { var t = $('[data-ux-clock]', top); if (t) t.textContent = etClock(); }, 15000);
+    var on = $('.ux-tab.is-on', top), nav = $('.ux-tabs', top);
+    if (on && nav && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
+    /* 1–7 jump lanes, L locks (never while typing or inside a dialog) */
+    d.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      var a = d.activeElement || {}; if (/INPUT|TEXTAREA|SELECT/.test(a.tagName || '') || a.isContentEditable) return;
+      if (root.classList.contains('ajw-locked')) return;
+      var k = $('.cmdk'); if (k && !k.hidden) return;
+      if (/^[1-7]$/.test(e.key)) { var t = TABS[+e.key - 1]; if (t && t.r !== route) { e.preventDefault(); location.href = t.href; } }
+      else if (e.key === 'l' || e.key === 'L') { var l = $('[data-portal-lock]'); if (l) { e.preventDefault(); l.click(); } }
+    });
+    root.classList.add('ux-topnav');
   }
 
   /* ---------- 2. Viz helpers (real values only) ---------- */
@@ -193,12 +212,12 @@
   var mini = null, io = null;
   function buildMini() {
     if (mini) { mini.remove(); mini = null; } if (io) { io.disconnect(); io = null; }
-    var hud = $('.hud-inner'); if (!hud || !strip) return;
+    var hud = $('[data-ux-sub]'); if (!hud || !strip) return;
     var items = route === 'home' ? $$('.ux-pulse li', strip).slice(0, 3).map(function (li) { return [$('b', li).textContent, $('span', li).textContent, li.className]; }) : [];
     $$('.ux-ring', strip).slice(0, route === 'home' ? 1 : 3).forEach(function (r) { items.push([$('.ux-ring-c b', r).textContent, $('.ux-ring-l', r).textContent, '']); });
     if (!items.length) return;
     mini = el('div', { class: 'ux-mini', 'aria-hidden': 'true' }, items.map(function (x) { return '<span class="' + esc(x[2]) + '"><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</span>'; }).join(''));
-    hud.insertBefore(mini, hud.firstChild.nextSibling);
+    hud.appendChild(mini);
     if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (mini) mini.classList.toggle('is-on', !en.isIntersecting && en.boundingClientRect.top < 0); }); }, { threshold: 0 }); io.observe(strip); }
   }
 
@@ -299,9 +318,54 @@
     return out;
   };
 
+  /* ---------- 8. A+ bento: featured cards, micro-viz on real data, spotlight ---------- */
+  function microViz() {
+    var D = (window.AJW_LIVE || {}).data; if (!D || !D.summary || root.classList.contains('ajw-locked')) return;
+    var Lz = D.lanes || {}, S = D.summary, O = D.ops || {};
+    /* telemetry tiles: widen the two richest, add real ratios */
+    $$('.live-kpis .live-kpi').forEach(function (t) {
+      if (t.hasAttribute('data-ux-mv')) return;
+      var k = (($('.k', t) || {}).textContent || '').trim().toUpperCase(), h = '';
+      if (k === 'TO DO DRAINED' && num(S.todo_drained_pass1) != null && num(S.todo_open_remaining) != null) { var tot = S.todo_drained_pass1 + S.todo_open_remaining; h = bar(S.todo_drained_pass1, tot, 'Backlog drained', Math.round(S.todo_drained_pass1 / tot * 100) + '% of ' + tot); t.classList.add('ux-kpi-wide'); }
+      else if (k === 'LEDGER RUNS' && num(O.ledger_runs) != null) { h = seg([{ l: 'OK', v: O.ledger_ok, t: 'sig' }, { l: 'Partial', v: O.ledger_partial, t: 'warn' }, { l: 'Blocked', v: O.ledger_blocked, t: 'red' }], 'Proof-of-Run ledger'); t.classList.add('ux-kpi-wide'); }
+      else if (k === 'DATA ROOMS' && Lz.chaos_capital) h = bar(Lz.chaos_capital.rooms_populated, Lz.chaos_capital.data_rooms_active, 'Populated', Lz.chaos_capital.rooms_populated + '/' + Lz.chaos_capital.data_rooms_active);
+      else if (k === 'NETWORK CONTACTS' && Lz.network) { var tr = Lz.network.contacts_indexed - Lz.network.tiers_unassigned; h = bar(tr, Lz.network.contacts_indexed, 'Tiered', tr + '/' + Lz.network.contacts_indexed); }
+      else if (k === 'WAREHOUSE BOARD' && Lz.warehouse) h = bar(Lz.warehouse.done, Lz.warehouse.tickets_total, 'Done', Lz.warehouse.done + '/' + Lz.warehouse.tickets_total);
+      t.setAttribute('data-ux-mv', '');
+      if (h) t.insertAdjacentHTML('beforeend', '<div class="ux-mv">' + h + '</div>');
+    });
+    /* lane cards: one live micro-viz each */
+    var wt = wellToday(D);
+    var LV = {
+      wellness: wt ? bar(wt.done, wt.max, 'Core check-marks today', wt.done + '/' + wt.max) : '',
+      warehouse: Lz.warehouse ? seg([{ l: 'To-do', v: Lz.warehouse.todo, t: 'gold' }, { l: 'Doing', v: Lz.warehouse.in_progress, t: 'info' }, { l: 'Done', v: Lz.warehouse.done, t: 'sig' }], 'Warehouse board') : '',
+      'chaos-capital': Lz.chaos_capital ? bar(Lz.chaos_capital.rooms_populated, Lz.chaos_capital.data_rooms_active, 'Rooms populated', Lz.chaos_capital.rooms_populated + '/' + Lz.chaos_capital.data_rooms_active) : '',
+      legal: Lz.legal ? '<div class="ux-chips"><span class="ux-chip ' + (Lz.legal.counsel_assigned ? 'tone-sig' : 'tone-warn') + '">Counsel ' + (Lz.legal.counsel_assigned ? 'assigned' : 'unassigned') + '</span><span class="ux-chip">' + esc(Lz.legal.open_matters) + ' open matter</span><span class="ux-chip">' + esc(Lz.legal.evidence_files_archived) + ' evidence files</span></div>' : '',
+      network: Lz.network ? bar(Lz.network.contacts_indexed - Lz.network.tiers_unassigned, Lz.network.contacts_indexed, 'Contacts tiered', (Lz.network.contacts_indexed - Lz.network.tiers_unassigned) + '/' + Lz.network.contacts_indexed) : '',
+      social: '<div class="ux-chips"><span class="ux-chip">No telemetry published · by design</span></div>'
+    };
+    $$('.lanes .lane-card[data-lane]').forEach(function (c) {
+      var id = c.getAttribute('data-lane'), h = LV[id], ex = $('.ux-mv', c);
+      if (!h) return; if (ex) { if (ex.getAttribute('data-h') === h) return; ex.remove(); }
+      var m = el('div', { class: 'ux-mv' }, h); m.setAttribute('data-h', h);
+      var ag = $('.agent', c); if (ag) c.insertBefore(m, ag); else c.appendChild(m);
+    });
+  }
+  function bento() {
+    var q = $('.today-grid .q-card'); if (q) q.classList.add('ux-feat');
+    $$('.live-sec:not(.home-live) .live-grid').forEach(function (g) { var f = g.firstElementChild; if (f && f.classList.contains('card')) f.classList.add('ux-feat'); });
+    $$('.truth-lane .card').slice(0, 1).forEach(function (c) { c.classList.add('ux-feat'); });
+    var lanes = $('.lanes'); if (lanes) lanes.classList.add('ux-bento-lanes');
+    $$('.card, .lane-card, .live-kpi').forEach(function (c) { if (!$(':scope > .ux-sheen', c)) c.insertAdjacentHTML('afterbegin', '<i class="ux-sheen" aria-hidden="true"></i>'); });
+  }
+  if (!reduce) d.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.card, .lane-card, .live-kpi'); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
   /* ---------- boot + keep in sync ---------- */
   buildRail();
-  function sync() { renderStrip(); renderBadges(); enhanceTables(); enhanceLists(); }
+  function sync() { renderStrip(); renderBadges(); enhanceTables(); enhanceLists(); bento(); microViz(); }
   d.addEventListener('ajw:live', function () { setTimeout(sync, 0); });
   d.addEventListener('ajw:mode', function () { setTimeout(sync, 0); });
   sync(); enhanceGate();
@@ -309,7 +373,7 @@
   new MutationObserver(function () {
     if (pending) return; pending = true;
     requestAnimationFrame(function () {
-      pending = false; enhanceGate(); enhanceTables(); enhanceLists();
+      pending = false; enhanceGate(); enhanceTables(); enhanceLists(); bento(); microViz();
       var m = $('#main'); if (strip && m && m.firstElementChild !== strip && strip.parentNode === m) m.insertBefore(strip, m.firstChild);
       if (!strip && window.AJW_LIVE && window.AJW_LIVE.data && !root.classList.contains('ajw-locked')) { renderStrip(); renderBadges(); }
       if (strip && root.classList.contains('ajw-locked')) { renderStrip(); renderBadges(); }
