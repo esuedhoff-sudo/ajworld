@@ -47,10 +47,13 @@
     var secs = $('[data-walk-secs]', loader), slow = $('[data-walk-slow]', loader);
     loadTick = setInterval(function () { var s = Math.round((Date.now() - t0) / 1000); if (secs) secs.textContent = s + 's'; if (s >= 20 && slow) slow.hidden = false; }, 500);
   }
+  setTimeout(hideLoader, 15000); // hard safety: never leave the overlay covering the 3D view
   if (frame) {
     frame.addEventListener('load', function () { setTimeout(hideLoader, 250); if (!bridge.ready) send('state'); });
     try { if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && /corner walk/i.test(frame.contentDocument.title)) hideLoader(); } catch (e) {}
   }
+  // Handshake: the viewer may finish before this deferred script attaches its listeners, so ping until it answers.
+  (function () { var tries = 0, t = setInterval(function () { if (bridge.ready || ++tries > 40) { clearInterval(t); return; } try { if (frame && frame.contentDocument && frame.contentDocument.readyState === 'complete') send('state'); } catch (e) { send('state'); } }, 750); })();
   function send(cmd, extra, cb) {
     if (!frame || !frame.contentWindow) return false;
     var id = ++bridge.seq, m = { target: 'ajw-walk', cmd: cmd, id: id };
@@ -61,9 +64,12 @@
   window.addEventListener('message', function (e) {
     if (!frame || e.source !== frame.contentWindow) return;
     var m = e.data; if (!m || m.source !== 'ajw-walk') return;
+    if (m.type === 'frame') { hideLoader(); if (m.first || m.renderer === 'cpu') setStatus('3D view live · ' + (m.renderer === 'webgl2' ? 'GPU (WebGL2)' : 'CPU-safe') + ' renderer · first frame ' + ((m.ms || 0) / 1000).toFixed(1) + 's', 'ok'); return; }
+    if (m.type === 'error') { hideLoader(); setStatus('3D viewer error: ' + (m.info || 'unknown') + ' — try Open in New Tab.', 'warn'); return; }
     if (m.type === 'ready') { bridge.ready = true; bridge.dest = m.destinations || []; bridge.state = m.state; hideLoader(); renderDestChips(); setStatus('3D viewer connected · ' + bridge.dest.length + ' destinations ready', 'ok'); renderPins(); return; }
     if (m.type === 'result') {
       bridge.ready = true; bridge.state = m.state || bridge.state;
+      if (!bridge.dest.length && m.destinations && m.destinations.length) { bridge.dest = m.destinations; hideLoader(); renderDestChips(); setStatus('3D viewer connected · ' + bridge.dest.length + ' destinations ready' + (m.renderer ? ' · ' + (m.renderer === 'webgl2' ? 'GPU (WebGL2)' : 'CPU-safe') + ' renderer' : ''), 'ok'); }
       var cb = bridge.cb[m.id]; if (cb) { delete bridge.cb[m.id]; cb(m); }
       renderPins();
     }
