@@ -73,6 +73,7 @@
             list.push({ g: 'Legal', ic: '%', t: 'Evidence readiness checklist', sub: 'Evidence readiness from real records', hint: '/legal/', kw: 'matter counsel evidence', run: function () { go('/legal/#matters'); } });
             list.push({ g: 'Social', ic: '🔒', t: store('ajw-social-lock') === '1' ? 'Unlock social lane' : 'Lock social lane (screen-share)', sub: 'Blur & mask this lane on screen only · no data access changes', hint: '/social/', kw: 'privacy lock hide mask dating', run: function () { closeK(); setLock(store('ajw-social-lock') !== '1'); if (route !== 'social') go('/social/'); } });
     list.push({ g: 'Actions', ic: '↑', t: 'Back to top', sub: 'Scroll to the top', kw: 'top scroll', run: function () { closeK(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+    if (window.AJW_UX_CMDS) { try { list = list.concat(window.AJW_UX_CMDS()); } catch (e) {} }
     return list;
   }
   function fuzzy(q, s) {
