@@ -2,8 +2,8 @@
   "schema": "ajworld-live/2-staging",
   "mode": "live",
   "sanitized": true,
-  "updated_at_et": "2026-12-26T00:28:37-05:00",
-  "updated_at_label": "Dec 26, 12:28 AM ET",
+  "updated_at_et": "2026-12-26T03:33:04-05:00",
+  "updated_at_label": "Dec 26, 3:33 AM ET",
   "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
   "last_ajos_activity_et": "Dec 25, 7:01 PM ET",
   "summary": {
@@ -294,8 +294,8 @@
       ],
       "sync": "One-way drain from the operator's shared sheet",
       "sheet_check": {
-        "observed_et": "2026-12-26T00:28:37-05:00",
-        "observed_label": "Dec 26, 12:28 AM ET",
+        "observed_et": "2026-12-26T03:33:04-05:00",
+        "observed_label": "Dec 26, 3:33 AM ET",
         "rows": 5,
         "todo": 5,
         "ids_match": false,
@@ -498,8 +498,8 @@
       "id": "warehouse_sheet",
       "label": "Warehouse shared Sheet (read-only check)",
       "method": "read-only Sheets range read (counts only)",
-      "source_modified_et": "2026-12-26T00:28:37-05:00",
-      "source_modified_label": "Dec 26, 12:28 AM ET",
+      "source_modified_et": "2026-12-26T03:33:04-05:00",
+      "source_modified_label": "Dec 26, 3:33 AM ET",
       "status": "ok"
     }
   ]
