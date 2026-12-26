@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'"><title>AJ · Warehouse corner walk</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#1d2626;color:#fff;font:14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow:hidden;user-select:none}
-#view{width:100vw;height:100dvh;display:block;cursor:grab;touch-action:none}#view:active{cursor:grabbing}
+#view{width:100vw;height:100vh;height:100dvh;display:block;cursor:grab;touch-action:none}#view:active{cursor:grabbing}
 header,footer,#atlas,#guide,#artbtn{position:fixed;display:flex;align-items:center;gap:8px;z-index:2}header{top:0;left:0;right:0;padding:16px 20px;background:linear-gradient(#101919dc,transparent);padding-bottom:48px;pointer-events:none}header>*{pointer-events:auto}b{font-size:18px;letter-spacing:-.5px}button,select,.pill,#guide{font:inherit;border:1px solid #ffffff35;border-radius:10px;padding:10px 14px;background:#132524e8;color:#fff;backdrop-filter:blur(8px);cursor:pointer;touch-action:none}button:hover,button.active,select:hover{background:#39766b}select{max-width:220px}small{font:600 10px ui-monospace,monospace;letter-spacing:1.4px;color:#c0eedf}#atlas{right:20px;top:84px;flex-direction:column;background:#132524e8;border:1px solid #ffffff40;border-radius:14px;padding:10px;gap:6px}#map{width:136px;height:252px}footer{left:20px;bottom:20px;right:20px;justify-content:space-between;pointer-events:none}footer>*{pointer-events:auto}.pad{display:grid;grid-template-columns:repeat(3,46px);gap:4px}.pad button{padding:0;height:44px;font-size:21px}.pad small{text-align:center;align-self:center}#guide{bottom:23px;left:50%;transform:translateX(-50%);cursor:default;font-size:12px;text-align:center;pointer-events:none}#artbtn{bottom:96px;left:50%;transform:translateX(-50%);background:#f0f7cd;color:#192e28;font-weight:600}dialog{background:#172d2b;color:white;border:1px solid #47605b;border-radius:16px;max-width:min(92vw,560px);max-height:92dvh;padding:22px}dialog::backdrop{background:#081914ba}dialog img{max-height:60dvh;max-width:100%;display:block;margin:12px auto}dialog button{float:right}h2{font-size:20px}#dot{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;width:6px;height:6px;background:white;border:1px solid #0009;border-radius:50%}[hidden]{display:none!important}
 @media(max-width:780px),(max-height:560px){header{padding:8px;gap:4px}header b{font-size:14px}header small,#guide{display:none}button,select{font-size:12px;padding:8px}#atlas{top:60px;right:8px;padding:6px}#map{width:85px;height:157px}footer{left:8px;right:8px;bottom:8px}.pad{grid-template-columns:repeat(3,38px)}.pad button{height:38px}#artbtn{bottom:105px;white-space:nowrap}select{max-width:130px}}
 #compare{position:fixed;right:16px;top:76px;z-index:3;padding:12px;background:#112725ee;border:1px solid #ffffff45;border-radius:13px;width:min(26vw,34vh,320px);text-align:center}.strip{display:flex;align-items:center;justify-content:space-between}#compare button{padding:5px 9px}#ref{width:100%;display:block;cursor:zoom-in;margin:7px 0}#caption{font-weight:600;margin:4px 0 8px}#photoBtn{background:#196958}@media(max-width:730px){#compare{width:150px;top:55px;right:5px;padding:6px;font-size:11px}#compare button{padding:4px}#compare small{font-size:8px}header b{display:none}header{padding:4px}header button,select{padding:6px;font-size:11px}#jump{max-width:98px}}@media(max-height:550px){#compare{width:130px;font-size:10px;top:47px;padding:4px}#ref{max-height:35vh;object-fit:contain}#compare button{padding:3px;font-size:10px}}body.quiet header,body.quiet footer,body.quiet #atlas,body.quiet #guide,body.quiet #artbtn,body.quiet #compare,body.quiet #dot{display:none!important}#atlas{top:78px;right:18px;background:#142021db}#map{width:100px;height:185px}#guide{background:#111c1bcd}#compare{max-height:calc(100dvh - 92px);overflow:auto}#ref{max-height:50vh;object-fit:contain}#artbtn{font-size:13px}header{background:linear-gradient(#101811b0,transparent)}.pad{opacity:.76}.pad:hover{opacity:1}#place{color:#dcf2e6}button,select,#guide{border-radius:12px}#guide{white-space:nowrap}@media(max-width:940px){#guide{display:none}}@media(max-width:570px){header{flex-wrap:wrap}#map{width:73px;height:136px}header button,header select{padding:5px 7px;font-size:10px}}</style>
@@ -24,13 +24,15 @@ window.ajwProgress=function(){if(failed||!window.AJW_RENDERER)return;var n=typeo
 window.ajwFrame=function(r){if(window.AJW_RENDERER===r)return;var first=!window.AJW_RENDERER;window.AJW_RENDERER=r;document.documentElement.setAttribute("data-renderer",r);failed=false;window.ajwProgress();
 post({type:"frame",renderer:r,first:first,ms:Math.round(performance.now()-window.AJW_T0),gpuError:window.gpuError||null})};
 window.ajwFail=function(e){if(failed)return;failed=true;try{dirty=false}catch(_){}console.error("[walkthrough] render failed",e);say("The 3D view hit an error ("+String(e&&e.message||e).slice(0,120)+"). Reload the page, or add ?renderer=cpu to the address.","err");post({type:"error",info:String(e&&e.message||e)})};
-addEventListener("error",function(ev){if(window.AJW_RENDERER)return;failed=true;say("3D viewer failed to start: "+String(ev.message||"script error").slice(0,140)+". Reload, or try ?renderer=cpu.","err");post({type:"error",info:String(ev.message||"")})});
+addEventListener("error",function(ev){var msg=String(ev.message||"script error").slice(0,160)+(ev.lineno?" (line "+ev.lineno+(ev.colno?":"+ev.colno:"")+")":"");(window.AJW_ERRORS=window.AJW_ERRORS||[]).push(msg);if(window.AJW_RENDERER||failed)return;failed=true;say("3D viewer failed to start: "+msg+". Reload, or try ?renderer=cpu.","err");post({type:"error",info:msg})});
+/* compat: Array/TypedArray .at (Safari<15.4), <dialog> (Safari<15.4) */
+function atP(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return n<0||n>=this.length?undefined:this[n]}if(!Array.prototype.at)Object.defineProperty(Array.prototype,"at",{value:atP,writable:true,configurable:true});try{var TA=Object.getPrototypeOf(Int8Array.prototype);if(!TA.at)Object.defineProperty(TA,"at",{value:atP,writable:true,configurable:true})}catch(e){}if(window.HTMLDialogElement===undefined||!HTMLDialogElement.prototype.showModal){var DP=(window.HTMLDialogElement||HTMLElement).prototype;if(!DP.showModal)DP.showModal=function(){this.setAttribute("open","");this.style.position="fixed";this.style.zIndex=30};if(!DP.close)DP.close=function(){this.removeAttribute("open")}}
 setTimeout(function(){if(window.AJW_RENDERER||failed||document.visibilityState!=="visible")return;try{if(typeof ajwGpuFail=="function")ajwGpuFail("No frame after 6s")}catch(e){}},6000);
 setTimeout(function(){if(window.AJW_RENDERER||failed||document.visibilityState!=="visible")return;say("Still starting the 3D view… if this stays, reload or open with ?renderer=cpu.","err")},14000);
 })();
 </script>
 <script>
-const photos=null;const AJW_V='20261225v4',AJW_ASSETS='walkthrough-assets/',AJW_TEX_COUNT=51;const photoURL=id=>AJW_ASSETS+'photos/'+id+'.jpg?v='+AJW_V;
+const photos=null;const AJW_V='20261225v5',AJW_ASSETS='walkthrough-assets/',AJW_TEX_COUNT=51;const photoURL=id=>AJW_ASSETS+'photos/'+id+'.jpg?v='+AJW_V;
 const artworks=[
 ['Eye mural · outside',4,4,-.2,12,0,1,6, .24,.38,.38,.45],
 ['Monochrome portrait · entry',34,28.8,8,0,4,3.4,2.8,.635,.36,.312,.12],
@@ -63,7 +65,8 @@ const artworks=[
 ['Curtain wall · end panel',5107,24,83.75,3.5,0,11.6,6,79,113,94,116,94,139,80,136],
 ['Turf entrance · leaning canvas',5111,43.64,41,0,6,.1,7,123,164,186,176,191,248,130,277]
 ];
-const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),pi=Math.PI,ctx=view.getContext('2d',{alpha:false}),mc=map.getContext('2d');
+const $E=i=>document.getElementById(i),view=$E('view'),map=$E('map'),jump=$E('jump'),home=$E('home'),toggle=$E('toggle'),compare=$E('compare'),atlas=$E('atlas'),artbtn=$E('artbtn'),place=$E('place'),details=$E('details'),popup=$E('popup'),closebtn=$E('closebtn'),help=$E('help'),ref=$E('ref'),caption=$E('caption'),number=$E('number'),photoBtn=$E('photoBtn'),prevShot=$E('prevShot'),nextShot=$E('nextShot'),backShot=$E('backShot'),exitShot=$E('exitShot');
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),pi=Math.PI,ctx=view.getContext('2d',{alpha:false})||view.getContext('2d'),mc=map.getContext('2d');
 let polys=[],blocks=[],boundaries=[],mode=0,hidden=[],tall={checked:true},dirty=true;
 const rgb=c=>[parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4),16)];
 let seed=12831;
@@ -191,7 +194,7 @@ for(let j of [60,63.5,67,70.5,73.92])box(49.55,j,1.72,.1,6.1,'252324')
 for(let j of [24,33.6]){round(j,47,.56,.19,'c1a266');round(j,47,.09,2.92,'c1a266');oval(j,47,3.1,.23,.23,.23,'c1a266')}
 for(let i=0;i<20;i++){let f=i/20,q=(i+1)/20;rod([24+f*9.6,47,3-1.1*Math.sin(f*pi)],[24+q*9.6,47,3-1.1*Math.sin(q*pi)],.084,velvet)}
 for(let x of [27,30.2]){box(x,45,.86,.09,1.06,ink,3);box(x+.14,45.1,.6,.03,.12,'ff4934',3.31)}
-for(let y of [50.9,76.8]){for(let X of [8.1]){face([[X,y,3],[X+5.5,y,3],[X+5.5,y,11],[X,y,11]],'abced3');polys.at(-1).glass=true}}
+for(let y of [50.9,76.8]){for(let X of [8.1]){face([[X,y,3],[X+5.5,y,3],[X+5.5,y,11],[X,y,11]],'abced3');polys[polys.length-1].glass=true}}
 for(let y of [55,67,78])rod([1.28,y-10,11.12],[1.28,y+1,11.12],.55,'babcbd')
 for(let y of [48,59,70,81]){box(5.9,y-5,.12,11,.09,ink,11.81);for(let j=0;j<4;j++){round(6,y-2+j*.65,.17,.4,'c8c6bf',11.38);round(6,y-2+j*.65,.145,.05,'fffdec',11.33)}}
 screen(2.22,67.14,6,2.08,1.3);screen(2.22,69.42,6,2.17,1.3);
@@ -307,7 +310,7 @@ function stairs(){
 const walk=typeof polys!=='undefined', turf='49754a',metal='bcc7c7',stone='eeeae1';
 function guard(a,b,rail=2.95){
 let c=[b[0],b[1],b[2]+rail],d=[a[0],a[1],a[2]+rail];
-if(walk){face([a,b,c,d],'a5cccb');polys.at(-1).glass=true}
+if(walk){face([a,b,c,d],'a5cccb');polys[polys.length-1].glass=true}
 rod(a,b,.083,'869296');rod(d,c,.075,metal);rod(a,d,.023,'9bbac0');rod(b,c,.023,'9bbac0');
 if(walk)rod([d[0],d[1],d[2]+.048],[c[0],c[1],c[2]+.048],.026,'f2f4ef')
 }
@@ -508,7 +511,7 @@ for(let j=0;j<15;j++){let dz=j/14;rod([18,68+dz*9.5,9.2+dz*3.37],[18,68+dz*9.5,8
 for(let i of [0,1]){let x=19+i*.84;rod([x,66,.28],[x,66.56,4.8],.09,'49392c')}
 for(let i=0;i<4;i++){let a=i*pi*.5;rod([18.8+Math.cos(a)*1.7,55+Math.sin(a)*1.7,0],[18.8+Math.cos(a)*1.7,55+Math.sin(a)*1.7,.45],.064,chrome)}
 hoop(18.8,55,.52,1.78,.135,'232e47');
-for(let i=0;i<5;i++){let X=14.84,Y=51.55+i*6.38;face([[X,Y,3.11],[X,Y+6.38,3.11],[X,Y+6.38,5.96],[X,Y,5.96]],'9ec7cb');polys.at(-1).glass=true}
+for(let i=0;i<5;i++){let X=14.84,Y=51.55+i*6.38;face([[X,Y,3.11],[X,Y+6.38,3.11],[X,Y+6.38,5.96],[X,Y,5.96]],'9ec7cb');polys[polys.length-1].glass=true}
 }
 
 scene();detail();dressing();finishing();polys.sort((a,b)=>(a.glass?1:0)-(b.glass?1:0));
@@ -563,7 +566,7 @@ for(let i=0;i<n;i++){let u=i/(n-1);a.tex[j*n+i]=raw[Math.floor((t+(b-t)*u)*c.hei
 }else{c.width=c.height=n;g.drawImage(pic,a[8]*pic.width,a[9]*pic.height,a[10]*pic.width,a[11]*pic.height,0,0,n,n);a.tex=new Uint32Array(g.getImageData(0,0,n,n).data.buffer)}
 dirty=true}
 function texFallback(a){if(a.fb)return;a.fb=1;let pic=new Image();pic.onload=()=>{try{texFromPhoto(a,pic);ajwTex()}catch(e){console.warn('[walkthrough] texture',e)}};pic.src=photoURL(a[1])}
-let ajwTexDone=0;function ajwTex(){ajwTexDone++;if(window.ajwProgress)ajwProgress()}
+let ajwTexDone=0;function ajwTex(){ajwTexDone++;if(window.ajwProgress)window.ajwProgress()}
 allTex.forEach((a,i)=>{if(allTex.length!==AJW_TEX_COUNT){texFallback(a);return}let pic=new Image();pic.decoding='async';pic.onload=()=>{try{let n=texSize,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=c.height=n;g.drawImage(pic,0,0,n,n);a.tex=new Uint32Array(g.getImageData(0,0,n,n).data.buffer);dirty=true;ajwTex()}catch(e){texFallback(a)}};pic.onerror=()=>texFallback(a);pic.src=AJW_ASSETS+'tex/'+i+'.jpg?v='+AJW_V})
 function elevate(a,b){
 if(a<15&&b>=40&&b<=106)return 3;
@@ -811,21 +814,21 @@ function ajwFrameOK(){let full=ajwTexDone>=allTex.length;if(ajwChecks>=3&&(ajwCh
 let sn,cs,sp,cp;
 function render(){
 sn=Math.sin(yaw);cs=Math.cos(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);
-if(gpu){try{look=gpu.draw();if(!ajwFrameOK())throw Error('GPU produced a blank frame');ajwFrame('webgl2');artbtn.hidden=!look;if(look)artbtn.textContent='Inspect · '+look[0];drawMap();dirty=false;return}catch(e){ajwGpuFail(String(e&&e.message||e))}}
+if(gpu){try{look=gpu.draw();if(!ajwFrameOK())throw Error('GPU produced a blank frame');window.ajwFrame('webgl2');artbtn.hidden=!look;if(look)artbtn.textContent='Inspect · '+look[0];drawMap();dirty=false;return}catch(e){ajwGpuFail(String(e&&e.message||e))}}
 buf.fill(0xfff4dec2);depth.fill(0);hit.fill(0);
 for(let poly of polys){
 let P=[],inside=0;
 for(let t of poly.p){let u=t[0]-x,v=t[1]-y,h=t[2]-eye,d=u*sn+v*cs,Z=d*cp+h*sp;
 P.push([u*cs-v*sn,h*cp-d*sp,Z,t[3]||0,t[4]||0]);if(Z>=.055)inside++}
 if(!inside)continue;
-if(inside<P.length){let out=[],a=P.at(-1);for(let b of P){if((a[2]>=.055)!=(b[2]>=.055)){let f=(.055-a[2])/(b[2]-a[2]);out.push(a.map((v,i)=>v+(b[i]-v)*f))}if(b[2]>=.055)out.push(b);a=b}P=out}
+if(inside<P.length){let out=[],a=P[P.length-1];for(let b of P){if((a[2]>=.055)!=(b[2]>=.055)){let f=(.055-a[2])/(b[2]-a[2]);out.push(a.map((v,i)=>v+(b[i]-v)*f))}if(b[2]>=.055)out.push(b);a=b}P=out}
 let y1=M,y2=0,x1=N,x2=0;
 for(let t of P){let r=1/t[2];t[0]=N/2+F*t[0]*r;t[1]=M/2-F*t[1]*r;t[2]=r;t[3]*=r;t[4]*=r;y1=Math.min(y1,t[1]);y2=Math.max(y2,t[1]);x1=Math.min(x1,t[0]);x2=Math.max(x2,t[0])}
 y2=Math.min(M,y2);if(y2<=y1||x2<=x1||x1>=N||x2<=0)continue;
 let art=poly.art,tex=art?.tex,id=art?artworks.indexOf(art)+1:0,[R,G,B]=poly.col;
 let floor=poly.flat&&poly.bottom>=0&&poly.bottom<=.04,wallSide=poly.span>=4,eyeY=eye-poly.bottom;
 for(let j=Math.max(0,Math.ceil(y1));j<y2;j++){
-let l=Infinity,r=-Infinity,ld,rd,lu,lv,ru,rv,a=P.at(-1);
+let l=Infinity,r=-Infinity,ld,rd,lu,lv,ru,rv,a=P[P.length-1];
 for(let b of P){if((a[1]>j)!=(b[1]>j)){let f=(j-a[1])/(b[1]-a[1]),X=a[0]+(b[0]-a[0])*f,d=a[2]+(b[2]-a[2])*f;
 if(X<l){l=X;ld=d;lu=a[3]+(b[3]-a[3])*f;lv=a[4]+(b[4]-a[4])*f}if(X>r){r=X;rd=d;ru=a[3]+(b[3]-a[3])*f;rv=a[4]+(b[4]-a[4])*f}}a=b}
 if(l>=r)continue;
@@ -839,7 +842,7 @@ shade*=.94+((k*6971%83)/1400)}
 if(wallSide){let h=eyeY+(sp+cp*(M/2-j)/F)/d;shade*=.88+.12*Math.min(1,h*.42,(poly.span-h)*.48)}
 buf[k]=0xff000000|((B*shade)<<16)|((G*shade)<<8)|(R*shade)
 }}}
-ctx.putImageData(im,0,0);ajwFrame('cpu');
+ctx.putImageData(im,0,0);window.ajwFrame('cpu');
 let a=artworks[hit[Math.floor(M/2)*N+Math.floor(N/2)]-1];
 look=a;artbtn.hidden=!a;if(a)artbtn.textContent='Inspect · '+a[0];
 drawMap();dirty=false
@@ -883,9 +886,11 @@ if(f||side||turn||up){yaw+=turn*dt*1.75;pitch=clamp(pitch+up*dt*1.3,-1.25,1.25);
 let dist=dt*(keys.shift?10:5.8)/Math.max(1,Math.hypot(f,side)),steps=Math.ceil(dist/.15);
 for(let n=0;n<steps;n++){let a=x+dist*(f*Math.sin(yaw)+side*Math.cos(yaw))/steps,b=y+dist*(f*Math.cos(yaw)-side*Math.sin(yaw))/steps;if(free(a,y))x=a;if(free(x,b))y=b}
 dirty=true}
-let target=elevate(x,y)+5.3;if(Math.abs(target-eye)>.002){eye+=(target-eye)*Math.min(1,dt*14);dirty=true}let moving=!!(f||side||turn||up||mouse);if(!sized){watchSize();if(!sized){requestAnimationFrame(loop);return}}if(reduced!==moving)resize(moving);if(dirty){try{render()}catch(e){ajwFail(e)}}requestAnimationFrame(loop)}
+let target=elevate(x,y)+5.3;if(Math.abs(target-eye)>.002){eye+=(target-eye)*Math.min(1,dt*14);dirty=true}let moving=!!(f||side||turn||up||mouse);if(!sized){watchSize();if(!sized){requestAnimationFrame(loop);return}}if(reduced!==moving)resize(moving);if(dirty){try{render()}catch(e){window.ajwFail(e)}}requestAnimationFrame(loop)}
 requestAnimationFrame(loop)
-</script><script id="ajw-walk-bridge">
+
+/* bridge merged into the main script (v5) */
+try{
 /* AJ World postMessage bridge (Dec 25 2026): lets the parent /warehouse/ page drive the real on-scene controls.
    Accepts messages only from the same-origin parent window. Commands: goto, stairs, corner, photos, home, map, help, close, controls, fx, pose, state. */
 (function(){
@@ -894,7 +899,7 @@ requestAnimationFrame(loop)
   var FX={reset:'',brighter:'brightness(1.3) contrast(1.03)',moody:'brightness(.68) contrast(1.22) saturate(.8)',warm:'sepia(.3) saturate(1.3) brightness(1.06) hue-rotate(-10deg)',daylight:'brightness(1.18) saturate(1.1) contrast(1.04) hue-rotate(6deg)',contrast:'contrast(1.45) saturate(1.12)'};
   var cur='reset';
   function names(){return destinations.map(function(d){return d[0]})}
-  function st(){return {place:($('place')||{}).textContent||'',x:x,y:y,yaw:yaw,pitch:pitch,map:!$('atlas').hidden,photos:!$('compare').hidden,controls:!document.body.classList.contains('quiet'),fx:cur}}
+  function st(){try{return {place:($('place')||{}).textContent||'',x:x,y:y,yaw:yaw,pitch:pitch,map:!$('atlas').hidden,photos:!$('compare').hidden,controls:!document.body.classList.contains('quiet'),fx:cur}}catch(e){return {error:String(e&&e.message||e)}}}
   var target=location.origin&&location.origin!=='null'?location.origin:'*';
   function reply(m){m.source='ajw-walk';if(!m.destinations)m.destinations=names();m.renderer=window.AJW_RENDERER||null;try{parent.postMessage(m,target)}catch(e){}}
   addEventListener('message',function(e){
@@ -922,4 +927,5 @@ requestAnimationFrame(loop)
   });
   reply({type:'ready',destinations:names(),state:st()});
 })();
+}catch(e){console.warn('[walkthrough] bridge init failed',e)}
 </script></html>
