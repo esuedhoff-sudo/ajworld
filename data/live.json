@@ -2,8 +2,8 @@
   "schema": "ajworld-live/2-staging",
   "mode": "live",
   "sanitized": true,
-  "updated_at_et": "2026-12-30T21:25:01-05:00",
-  "updated_at_label": "Dec 30, 9:25 PM ET",
+  "updated_at_et": "2026-12-31T00:25:28-05:00",
+  "updated_at_label": "Dec 31, 12:25 AM ET",
   "source": "AJOS hot state · sanitized operational telemetry · no third-party data",
   "last_ajos_activity_et": "Dec 30, 7:01 PM ET",
   "summary": {
@@ -167,7 +167,7 @@
   },
   "wellness_kpis": {
     "tracking_start": "2026-12-24",
-    "today": "2026-12-30",
+    "today": "2026-12-31",
     "kpis": [
       {
         "id": "workout",
@@ -294,8 +294,8 @@
       ],
       "sync": "One-way drain from the operator's shared sheet",
       "sheet_check": {
-        "observed_et": "2026-12-30T21:25:01-05:00",
-        "observed_label": "Dec 30, 9:25 PM ET",
+        "observed_et": "2026-12-31T00:25:28-05:00",
+        "observed_label": "Dec 31, 12:25 AM ET",
         "rows": 5,
         "todo": 5,
         "ids_match": false,
@@ -498,8 +498,8 @@
       "id": "warehouse_sheet",
       "label": "Warehouse shared Sheet (read-only check)",
       "method": "read-only Sheets range read (counts only)",
-      "source_modified_et": "2026-12-30T21:25:01-05:00",
-      "source_modified_label": "Dec 30, 9:25 PM ET",
+      "source_modified_et": "2026-12-31T00:25:28-05:00",
+      "source_modified_label": "Dec 31, 12:25 AM ET",
       "status": "ok"
     }
   ]
